@@ -80,9 +80,9 @@
       "operatingSystem": "macOS 14 or later",
       "processorRequirements": "Apple Silicon (arm64)",
       "softwareRequirements": "macOS 14 Sonoma or later on an Apple Silicon Mac",
-      "softwareVersion": "0.56.0",
-      "downloadUrl": "https://github.com/enzo-prism/midas/releases/download/v0.56.0-midas.1/Midas-0.56.0-macos-arm64.zip",
-      "releaseNotes": "https://github.com/enzo-prism/midas/releases/tag/v0.56.0-midas.1",
+      "softwareVersion": "0.56.1",
+      "downloadUrl": "https://github.com/enzo-prism/midas/releases/download/v0.56.1-midas.1/Midas-0.56.1-macos-arm64.zip",
+      "releaseNotes": "https://github.com/enzo-prism/midas/releases/tag/v0.56.1-midas.1",
       "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/enzo-prism/midas/blob/main/docs/MIDAS_SETUP.md" },
       "image": { "@id": "https://midas-ai.dev/#og-image" },
       "license": "https://github.com/enzo-prism/midas/blob/main/LICENSE",
@@ -98,7 +98,7 @@
         "Usage limits, percentages left, and reset times in the Mac menu bar",
         "Claude 5-hour and weekly limits with saved limit resets",
         "Codex 5-hour and weekly limits with reset credits",
-        "Cursor usage, including the shared weekly pool on unified plans",
+        "Grok Bot (shared Cursor account), including the weekly pool on unified plans",
         "Gemini quota pinned to one Google account",
         "Estimated AI spend at public API rates, kept separate from billed spend",
         "Daily comparisons of usage by provider across weeks or months",
@@ -145,11 +145,11 @@
   <section class="hero" data-section="hero" aria-labelledby="hero-title">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-head wrap">
-      <a class="release-tag mono" data-cta="release_notes" data-cta-location="hero" href="https://github.com/enzo-prism/midas/releases/tag/v0.56.0-midas.1" target="_blank" rel="noopener noreferrer"><span class="status-dot"></span>MIDAS 0.56.0<span class="tag-divider">/</span>NEW DESIGN <i data-lucide="arrow-up-right"></i></a>
+      <a class="release-tag mono" data-cta="release_notes" data-cta-location="hero" href="https://github.com/enzo-prism/midas/releases/tag/v0.56.1-midas.1" target="_blank" rel="noopener noreferrer"><span class="status-dot"></span>MIDAS 0.56.1<span class="tag-divider">/</span>GROK BOT <i data-lucide="arrow-up-right"></i></a>
       <h1 id="hero-title">Your AI usage.<br />One <span class="gold-text">glance.</span></h1>
-      <p class="lede">Midas tracks Claude, Codex, Cursor, and Gemini usage limits, reset times, and estimated AI spend from your Mac’s menu bar.</p>
+      <p class="lede">Midas tracks Claude, Codex, Grok Bot, and Gemini usage limits, reset times, and estimated AI spend from your Mac’s menu bar.</p>
       <div class="hero-actions">
-        <a class="button button-primary download-link" data-cta="download" data-cta-location="hero" href="https://github.com/enzo-prism/midas/releases/download/v0.56.0-midas.1/Midas-0.56.0-macos-arm64.zip"><i data-lucide="download"></i> Download for Mac</a>
+        <a class="button button-primary download-link" data-cta="download" data-cta-location="hero" href="https://github.com/enzo-prism/midas/releases/download/v0.56.1-midas.1/Midas-0.56.1-macos-arm64.zip"><i data-lucide="download"></i> Download for Mac</a>
         <a class="button button-ghost" data-cta="source" data-cta-location="hero" href="https://github.com/enzo-prism/midas" target="_blank" rel="noopener noreferrer">View source <i data-lucide="arrow-up-right"></i></a>
       </div>
       <p class="compatibility mono"><span>FREE &amp; OPEN SOURCE</span><span>APPLE SILICON</span><span>macOS 14+</span><span>SIGNED &amp; NOTARIZED</span></p>
@@ -205,9 +205,9 @@
               <div class="prow-meta"><span>Weekly · 81% left</span><span>resets in 4d</span></div>
             </li>
             <li class="prow" data-row="cursor">
-              <div class="prow-head"><img src="/providers/cursor.svg" alt="" /><span>Cursor</span><b class="mono-digits" data-spend="cursor">$42.80</b></div>
+              <div class="prow-head"><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><span>Grok Bot</span><b class="mono-digits" data-spend="cursor">$42.80</b></div>
               <div class="pbar"><span style="--fill:64%"></span></div>
-              <div class="prow-meta"><span>Cursor Models · 64% left</span><span>resets in 9d</span></div>
+              <div class="prow-meta"><span>First-party models · 64% left</span><span>resets in 9d</span></div>
             </li>
             <li class="prow" data-row="meta">
               <div class="prow-head"><img class="preserve-color" src="/providers/meta.svg" alt="" /><span>Meta</span><b class="mono-digits" data-spend="meta">$19.40</b></div>
@@ -232,8 +232,8 @@
   <!-- PROVIDERS -->
   <section class="providers" data-section="providers" aria-label="Supported providers">
     <p class="mono section-kicker">WORKS WITH THE TOOLS YOU ALREADY PAY FOR <a data-cta="provider_list" data-cta-location="providers" href="/providers">50+ PROVIDERS <i data-lucide="arrow-right"></i></a></p>
-    <div class="provider-marquee" role="img" aria-label="Provider logos: Codex, Cursor, Meta, Claude, Gemini, GitHub Copilot, OpenRouter, Grok, Perplexity, Mistral, DeepSeek, Ollama, Kimi, MiniMax, Warp, Amp, Augment, Windsurf, OpenCode, z.ai">
-      <div class="provider-track"><ul class="provider-set"><li><img src="/providers/codex.svg" alt="" />Codex</li><li><img src="/providers/cursor.svg" alt="" />Cursor</li><li><img class="preserve-color" src="/providers/meta.svg" alt="" />Meta</li><li><img src="/providers/claude.svg" alt="" />Claude</li><li><img src="/providers/gemini.svg" alt="" />Gemini</li><li><img src="/providers/copilot.svg" alt="" />Copilot</li><li><img src="/providers/openrouter.svg" alt="" />OpenRouter</li><li><img src="/providers/grok.svg" alt="" />Grok</li><li><img src="/providers/perplexity.svg" alt="" />Perplexity</li><li><img src="/providers/mistral.svg" alt="" />Mistral</li><li><img src="/providers/deepseek.svg" alt="" />DeepSeek</li><li><img src="/providers/ollama.svg" alt="" />Ollama</li><li><img src="/providers/kimi.svg" alt="" />Kimi</li><li><img src="/providers/minimax.svg" alt="" />MiniMax</li><li><img src="/providers/warp.svg" alt="" />Warp</li><li><img src="/providers/amp.svg" alt="" />Amp</li><li><img src="/providers/augment.svg" alt="" />Augment</li><li><img src="/providers/windsurf.svg" alt="" />Windsurf</li><li><img src="/providers/opencode.svg" alt="" />OpenCode</li><li><img src="/providers/zai.svg" alt="" />z.ai</li></ul><ul class="provider-set" aria-hidden="true"><li><img src="/providers/codex.svg" alt="" />Codex</li><li><img src="/providers/cursor.svg" alt="" />Cursor</li><li><img class="preserve-color" src="/providers/meta.svg" alt="" />Meta</li><li><img src="/providers/claude.svg" alt="" />Claude</li><li><img src="/providers/gemini.svg" alt="" />Gemini</li><li><img src="/providers/copilot.svg" alt="" />Copilot</li><li><img src="/providers/openrouter.svg" alt="" />OpenRouter</li><li><img src="/providers/grok.svg" alt="" />Grok</li><li><img src="/providers/perplexity.svg" alt="" />Perplexity</li><li><img src="/providers/mistral.svg" alt="" />Mistral</li><li><img src="/providers/deepseek.svg" alt="" />DeepSeek</li><li><img src="/providers/ollama.svg" alt="" />Ollama</li><li><img src="/providers/kimi.svg" alt="" />Kimi</li><li><img src="/providers/minimax.svg" alt="" />MiniMax</li><li><img src="/providers/warp.svg" alt="" />Warp</li><li><img src="/providers/amp.svg" alt="" />Amp</li><li><img src="/providers/augment.svg" alt="" />Augment</li><li><img src="/providers/windsurf.svg" alt="" />Windsurf</li><li><img src="/providers/opencode.svg" alt="" />OpenCode</li><li><img src="/providers/zai.svg" alt="" />z.ai</li></ul></div>
+    <div class="provider-marquee" role="img" aria-label="Provider logos: Codex, Grok Bot, Meta, Claude, Gemini, GitHub Copilot, OpenRouter, Grok, Perplexity, Mistral, DeepSeek, Ollama, Kimi, MiniMax, Warp, Amp, Augment, Windsurf, OpenCode, z.ai">
+      <div class="provider-track"><ul class="provider-set"><li><img src="/providers/codex.svg" alt="" />Codex</li><li><img class="preserve-color" src="/providers/grok-bot.png" alt="" />Grok Bot</li><li><img class="preserve-color" src="/providers/meta.svg" alt="" />Meta</li><li><img src="/providers/claude.svg" alt="" />Claude</li><li><img src="/providers/gemini.svg" alt="" />Gemini</li><li><img src="/providers/copilot.svg" alt="" />Copilot</li><li><img src="/providers/openrouter.svg" alt="" />OpenRouter</li><li><img src="/providers/grok.svg" alt="" />Grok</li><li><img src="/providers/perplexity.svg" alt="" />Perplexity</li><li><img src="/providers/mistral.svg" alt="" />Mistral</li><li><img src="/providers/deepseek.svg" alt="" />DeepSeek</li><li><img src="/providers/ollama.svg" alt="" />Ollama</li><li><img src="/providers/kimi.svg" alt="" />Kimi</li><li><img src="/providers/minimax.svg" alt="" />MiniMax</li><li><img src="/providers/warp.svg" alt="" />Warp</li><li><img src="/providers/amp.svg" alt="" />Amp</li><li><img src="/providers/augment.svg" alt="" />Augment</li><li><img src="/providers/windsurf.svg" alt="" />Windsurf</li><li><img src="/providers/opencode.svg" alt="" />OpenCode</li><li><img src="/providers/zai.svg" alt="" />z.ai</li></ul><ul class="provider-set" aria-hidden="true"><li><img src="/providers/codex.svg" alt="" />Codex</li><li><img class="preserve-color" src="/providers/grok-bot.png" alt="" />Grok Bot</li><li><img class="preserve-color" src="/providers/meta.svg" alt="" />Meta</li><li><img src="/providers/claude.svg" alt="" />Claude</li><li><img src="/providers/gemini.svg" alt="" />Gemini</li><li><img src="/providers/copilot.svg" alt="" />Copilot</li><li><img src="/providers/openrouter.svg" alt="" />OpenRouter</li><li><img src="/providers/grok.svg" alt="" />Grok</li><li><img src="/providers/perplexity.svg" alt="" />Perplexity</li><li><img src="/providers/mistral.svg" alt="" />Mistral</li><li><img src="/providers/deepseek.svg" alt="" />DeepSeek</li><li><img src="/providers/ollama.svg" alt="" />Ollama</li><li><img src="/providers/kimi.svg" alt="" />Kimi</li><li><img src="/providers/minimax.svg" alt="" />MiniMax</li><li><img src="/providers/warp.svg" alt="" />Warp</li><li><img src="/providers/amp.svg" alt="" />Amp</li><li><img src="/providers/augment.svg" alt="" />Augment</li><li><img src="/providers/windsurf.svg" alt="" />Windsurf</li><li><img src="/providers/opencode.svg" alt="" />OpenCode</li><li><img src="/providers/zai.svg" alt="" />z.ai</li></ul></div>
     </div>
     <nav class="tracker-links wrap" aria-label="Usage trackers"><a href="/claude"><img src="/providers/claude.svg" alt="" />Claude usage</a><a href="/codex"><img src="/providers/codex.svg" alt="" />Codex limits</a><a href="/cursor"><img src="/providers/cursor.svg" alt="" />Cursor usage</a><a href="/gemini"><img src="/providers/gemini.svg" alt="" />Gemini quota</a><a href="/ai-spend"><i data-lucide="coins"></i>AI spend</a></nav>
   </section>
@@ -248,18 +248,18 @@
           <span class="total-label mono">AI SPEND · THIS MONTH</span>
           <div class="total-big mono-digits" data-count="391.35" data-prefix="$">$391.35</div>
           <div class="share-bar"><span style="--w:47.6%" class="s1"></span><span style="--w:36.5%" class="s2"></span><span style="--w:10.9%" class="s3"></span><span style="--w:5%" class="s4"></span></div>
-          <ul class="share-legend"><li><img src="/providers/codex.svg" alt="" />$186.40</li><li><img src="/providers/claude.svg" alt="" />$142.75</li><li><img src="/providers/cursor.svg" alt="" />$42.80</li><li><img class="preserve-color" src="/providers/meta.svg" alt="" />$19.40</li></ul>
+          <ul class="share-legend"><li><img src="/providers/codex.svg" alt="" />$186.40</li><li><img src="/providers/claude.svg" alt="" />$142.75</li><li><img class="preserve-color" src="/providers/grok-bot.png" alt="" />$42.80</li><li><img class="preserve-color" src="/providers/meta.svg" alt="" />$19.40</li></ul>
         </div>
       </article>
 
       <article class="card card-limits" data-reveal>
-        <div class="card-copy"><h3>5-hour and weekly limits.</h3><p>Claude and Cursor meters, each with its own reset.</p></div>
+        <div class="card-copy"><h3>5-hour and weekly limits.</h3><p>Claude and Grok Bot meters, each with its own reset.</p></div>
         <ul class="meters" aria-hidden="true">
           <li><span class="meter-name"><img src="/providers/claude.svg" alt="" />5-hour</span><span class="meter-time mono-digits" data-countdown="8047">2:14:07</span><span class="meter"><span style="--fill:58%"></span></span></li>
           <li><span class="meter-name"><img src="/providers/claude.svg" alt="" />Weekly</span><span class="meter-time mono">4d</span><span class="meter"><span style="--fill:81%"></span></span></li>
-          <li><span class="meter-name"><img src="/providers/cursor.svg" alt="" />Cursor Models</span><span class="meter-time mono">9d</span><span class="meter"><span style="--fill:64%"></span></span></li>
-          <li><span class="meter-name"><img src="/providers/cursor.svg" alt="" />Other Models</span><span class="meter-time mono">9d</span><span class="meter"><span style="--fill:88%"></span></span></li>
-          <li><span class="meter-name"><img src="/providers/grok.svg" alt="" />Grok Bot</span><span class="meter-time mono">6d</span><span class="meter low"><span style="--fill:9%"></span></span></li>
+          <li><span class="meter-name"><img class="preserve-color" src="/providers/grok-bot.png" alt="" />First-party models</span><span class="meter-time mono">9d</span><span class="meter"><span style="--fill:64%"></span></span></li>
+          <li><span class="meter-name"><img class="preserve-color" src="/providers/grok-bot.png" alt="" />Other Models</span><span class="meter-time mono">9d</span><span class="meter"><span style="--fill:88%"></span></span></li>
+          <li><span class="meter-name"><img src="/providers/grok-bot.png" class="preserve-color" alt="" />Grok Bot</span><span class="meter-time mono">6d</span><span class="meter low"><span style="--fill:9%"></span></span></li>
         </ul>
       </article>
 
@@ -309,7 +309,7 @@
 
       <article class="card card-update" data-reveal>
         <div class="card-copy"><h3>Signed updates.</h3><p>Notarized, delivered in-app.</p></div>
-        <div class="update-sheet" aria-hidden="true"><span class="pixel-crown"><svg viewBox="0 0 25 22" width="25" height="22" focusable="false" aria-hidden="true"><defs><linearGradient id="crown-gold-u" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D5"/><stop offset=".38" stop-color="#F1D67A"/><stop offset=".72" stop-color="#C9A227"/><stop offset="1" stop-color="#8A6D1B"/></linearGradient></defs><path d="M0 0h3v5.7h7V0h5v5.7h7V0h3v16.5H0z M0 19.4h25V22H0z" fill="url(#crown-gold-u)"/><circle cx="12.5" cy="12" r="1.6" fill="#FFF6D8"/></svg></span><div><b>Midas 0.56.0</b><span class="progress"><span></span></span></div><span class="sheet-button">Install &amp; Restart</span></div>
+        <div class="update-sheet" aria-hidden="true"><span class="pixel-crown"><svg viewBox="0 0 25 22" width="25" height="22" focusable="false" aria-hidden="true"><defs><linearGradient id="crown-gold-u" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D5"/><stop offset=".38" stop-color="#F1D67A"/><stop offset=".72" stop-color="#C9A227"/><stop offset="1" stop-color="#8A6D1B"/></linearGradient></defs><path d="M0 0h3v5.7h7V0h5v5.7h7V0h3v16.5H0z M0 19.4h25V22H0z" fill="url(#crown-gold-u)"/><circle cx="12.5" cy="12" r="1.6" fill="#FFF6D8"/></svg></span><div><b>Midas 0.56.1</b><span class="progress"><span></span></span></div><span class="sheet-button">Install &amp; Restart</span></div>
       </article>
       </div>
     </div>
@@ -331,7 +331,7 @@
           <span class="bm-item bm-orbit"><span class="bm-money">$391</span><span class="orbit-ring big" style="--pct:72"><img src="/providers/codex.svg" alt="" /></span></span>
           <span class="bm-item bm-ledger"><span class="bm-money">≈$391.35</span></span>
           <span class="bm-item bm-focus"><img src="/providers/codex.svg" alt="" /><span>72%</span><span class="bm-bar"><span></span></span></span>
-          <span class="bm-item bm-constellation"><img src="/providers/codex.svg" alt="" /><span>72</span><img src="/providers/cursor.svg" alt="" /><span>64</span><img class="preserve-color" src="/providers/meta.svg" alt="" /><span class="bm-dash">—</span></span>
+          <span class="bm-item bm-constellation"><img src="/providers/codex.svg" alt="" /><span>72</span><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><span>64</span><img class="preserve-color" src="/providers/meta.svg" alt="" /><span class="bm-dash">—</span></span>
           <i data-lucide="wifi"></i><i data-lucide="battery-full"></i><span class="bm-clock">9:41</span>
         </div>
         <p class="mode-caption" id="mode-caption">Your total, plus one ring for your favorite’s weekly allowance.</p>
@@ -386,12 +386,12 @@
   <section class="updates wrap section" data-section="updates" id="updates" aria-labelledby="updates-title">
     <div class="section-head section-head-row" data-reveal><div><span class="eyebrow mono">05 / SHIPPING</span><h2 id="updates-title">Recently shipped.</h2></div><a class="text-link" data-cta="releases" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases" target="_blank" rel="noopener noreferrer">All releases <i data-lucide="arrow-up-right"></i></a></div>
     <ol class="update-list">
-      <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.56.0-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.56.0</span><span class="latest-pill">LATEST</span></span><h3>A new Overview and provider breakdown</h3><span class="update-date mono">DEC 12, 2026</span></a></li>
+      <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.56.1-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.56.1</span><span class="latest-pill">LATEST</span></span><h3>Grok Bot name and app icon</h3><span class="update-date mono">DEC 12, 2026</span></a></li>
+      <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.56.0-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.56.0</span></span><h3>A new Overview and provider breakdown</h3><span class="update-date mono">DEC 12, 2026</span></a></li>
       <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.55.0-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.55.0</span></span><h3>Account limits and daily comparisons</h3><span class="update-date mono">DEC 12, 2026</span></a></li>
       <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.54.0-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.54.0</span></span><h3>Usage dashboard and local history</h3><span class="update-date mono">DEC 11, 2026</span></a></li>
       <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.53.0-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.53.0</span></span><h3>Monthly usage across providers</h3><span class="update-date mono">DEC 11, 2026</span></a></li>
       <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.52.2-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.52.2</span></span><h3>Reliable Gemini rolling usage</h3><span class="update-date mono">DEC 6, 2026</span></a></li>
-      <li data-reveal><a class="update-source" data-cta="release_notes" data-cta-location="updates" href="https://github.com/enzo-prism/midas/releases/tag/v0.52.1-midas.1" target="_blank" rel="noopener noreferrer"><span class="update-meta mono"><span class="update-version">0.52.1</span></span><h3>ElevenLabs stays signed in</h3><span class="update-date mono">NOV 25, 2026</span></a></li>
     </ol>
   </section>
 
@@ -403,7 +403,7 @@
       <details><summary>Is Midas free?<i data-lucide="plus"></i></summary><p>Yes. Midas is free and open source under the MIT license, with no Midas account or subscription. Download it from GitHub Releases.</p></details>
       <details><summary>Is AI Spend my bill?<i data-lucide="plus"></i></summary><p>No. AI Spend is your recorded usage priced at public API rates: what the same tokens would cost through the API. Missing estimates are left out, never counted as $0, and billed API spend stays separate. <a href="/ai-spend">How estimates work</a>.</p></details>
       <details><summary>What leaves my Mac?<i data-lucide="plus"></i></summary><p>Midas connects directly to your providers to read usage. It does not upload your prompts or conversation text. Optional Sync shares numeric usage through your own private hub or folder; login credentials are never synced.</p></details>
-      <details><summary>Which AI providers does Midas support?<i data-lucide="plus"></i></summary><p>Guided setup covers Codex, Claude, Cursor, Gemini, and Meta, including separate personal and work accounts. 50+ more, from OpenRouter to Copilot, live in Settings → Providers. <a href="/providers">See every provider</a>.</p></details>
+      <details><summary>Which AI providers does Midas support?<i data-lucide="plus"></i></summary><p>Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta, including separate personal and work accounts. 50+ more, from OpenRouter to Copilot, live in Settings → Providers. <a href="/providers">See every provider</a>.</p></details>
       <details><summary>Which Macs does Midas run on?<i data-lucide="plus"></i></summary><p>Apple Silicon Macs running macOS 14 Sonoma or later. Midas is a native Mac app; there is no Windows or Linux app.</p></details>
       <details><summary>Can I track several accounts?<i data-lucide="plus"></i></summary><p>Yes. Add separate personal and work accounts for Claude and Codex. Each refreshes independently. Open Limits to sort accounts by next reset or percentage left. To rename one, open Settings → Providers, choose the provider, then edit Account labels. Names save automatically on this Mac.</p></details>
       <details><summary>How is DGX Spark valued?<i data-lucide="plus"></i></summary><p>Recorded local tokens are compared with <a href="https://lyceum.technology/models/qwen/qwen3.8-flash-next/" target="_blank" rel="noopener noreferrer">a named hosted API rate</a>. It’s an API-equivalent estimate, not a bill or a savings claim; unknown usage stays unpriced.</p></details>
@@ -417,7 +417,7 @@
     <canvas id="ascii-crown"></canvas>
     <div class="wrap download-inner" data-reveal>
       <h2 id="download-title">Stop guessing.</h2>
-      <a class="button button-primary button-large download-link" data-cta="download" data-cta-location="download" href="https://github.com/enzo-prism/midas/releases/download/v0.56.0-midas.1/Midas-0.56.0-macos-arm64.zip"><i data-lucide="download"></i> Download Midas 0.56.0</a>
+      <a class="button button-primary button-large download-link" data-cta="download" data-cta-location="download" href="https://github.com/enzo-prism/midas/releases/download/v0.56.1-midas.1/Midas-0.56.1-macos-arm64.zip"><i data-lucide="download"></i> Download Midas 0.56.1</a>
       <p class="compatibility mono"><span>APPLE SILICON</span><span>macOS 14+</span><span>SIGNED &amp; NOTARIZED</span><span>MIT</span></p>
       <ol class="install-steps">
         <li><span class="step-icon"><i data-lucide="file-archive"></i></span><span>Unzip</span></li>

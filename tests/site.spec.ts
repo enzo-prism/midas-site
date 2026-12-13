@@ -104,8 +104,12 @@ test('feature bento keeps its live components honest', async ({ page }) => {
   await features.scrollIntoViewIfNeeded();
   await expect(features).toContainText('ESTIMATE ≠ YOUR BILL');
   await expect(features).toContainText('5-hour and weekly limits');
-  await expect(features).toContainText('Cursor Models');
+  await expect(features).toContainText('First-party models');
   await expect(features).toContainText('Grok Bot');
+  const bot = page.locator('[data-row="cursor"] .prow-head');
+  await expect(bot).toContainText('Grok Bot');
+  await expect(bot.locator('img')).toHaveAttribute('src', '/providers/grok-bot.png');
+  await expect(bot.locator('img')).toHaveCSS('filter', 'none');
   await expect(features).toContainText('never averaged');
   await expect(features).toContainText('Billed stays separate');
   await expect(features).toContainText('Liquid Glass on macOS 26');
@@ -206,13 +210,13 @@ test('updates list releases newest-first with source links', async ({ page }) =>
   await page.getByRole('navigation').getByRole('link', { name: 'Updates' }).click();
   const entries = page.locator('.update-list > li');
   await expect(entries).toHaveCount(6);
-  await expect(entries.first()).toContainText('0.56.0');
-  await expect(entries.nth(1)).toContainText('0.55.0');
-  await expect(entries.first().getByRole('heading', { name: 'A new Overview and provider breakdown', exact: true })).toBeVisible();
+  await expect(entries.first()).toContainText('0.56.1');
+  await expect(entries.nth(1)).toContainText('0.56.0');
+  await expect(entries.first().getByRole('heading', { name: 'Grok Bot name and app icon', exact: true })).toBeVisible();
   await expect(entries.first()).toContainText('DEC 12, 2026');
   await expect(entries.first().locator('.latest-pill')).toHaveText('LATEST');
   await expect(page.locator('.latest-pill')).toHaveCount(1);
-  await expect(entries.first().locator('.update-source')).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/tag/v0.56.0-midas.1');
+  await expect(entries.first().locator('.update-source')).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/tag/v0.56.1-midas.1');
   for (const entry of await entries.all()) {
     await expect(entry.locator('.update-source')).toHaveAttribute('href', /enzo-prism\/midas\/releases\/tag\//);
   }
@@ -238,10 +242,10 @@ test('download CTAs use versioned Midas arm64 app ZIP URLs', async ({ page }) =>
   const links = page.locator('a.download-link');
   expect(await links.count()).toBeGreaterThanOrEqual(2);
   for (const link of await links.all()) {
-    await expect(link).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/download/v0.56.0-midas.1/Midas-0.56.0-macos-arm64.zip');
+    await expect(link).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/download/v0.56.1-midas.1/Midas-0.56.1-macos-arm64.zip');
   }
-  await expect(page.locator('.release-tag')).toContainText('MIDAS 0.56.0');
-  await expect(page.locator('#download .download-link')).toContainText('Download Midas 0.56.0');
+  await expect(page.locator('.release-tag')).toContainText('MIDAS 0.56.1');
+  await expect(page.locator('#download .download-link')).toContainText('Download Midas 0.56.1');
   await expect(page.locator('body')).toContainText('APPLE SILICON');
 });
 
@@ -286,7 +290,7 @@ test('structured app data matches the visible free signed Mac download', async (
   expect(app.name).toBe('Midas');
   expect(app.operatingSystem).toBe('macOS 14 or later');
   expect(app.processorRequirements).toContain('Apple Silicon');
-  expect(app.softwareVersion).toBe('0.56.0');
+  expect(app.softwareVersion).toBe('0.56.1');
   expect(app.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
   expect(app.downloadUrl).toBe(await page.locator('a.download-link').first().getAttribute('href'));
   expect(app.aggregateRating).toBeUndefined();
