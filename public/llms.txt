@@ -2,7 +2,7 @@
 
 > Midas is a free, open-source macOS menu-bar app that shows AI usage limits, reset times, and estimated AI spend at public API rates for Claude, Codex, Cursor, Gemini, and 50+ other AI providers. It is made by Prism, MIT-licensed, and runs on Apple Silicon Macs with macOS 14 or later.
 
-Key facts (current release: Midas 0.56.1, December 12, 2026):
+Key facts (current release: Midas 0.57.0, December 12, 2026):
 
 - Price: free. No Midas account or subscription. Download from GitHub Releases.
 - Platform: native macOS app for Apple Silicon, macOS 14 Sonoma or later. No Windows or Linux app.
@@ -15,12 +15,12 @@ Key facts (current release: Midas 0.56.1, December 12, 2026):
 - AI Spend is an estimate: recorded tokens priced at public API rates (Cursor usage is valued from Cursor's own reported costs). It is never a bill or a savings claim. Missing data is excluded and marked partial, never counted as $0. Billed API spend from an Anthropic Admin API key is labeled billed and kept separate. Currencies are never converted.
 - Privacy: Midas reads usage directly from each provider. It does not upload prompts or conversation text. Optional sync shares only numeric usage through the user's own private Tailscale hub or iCloud Drive folder.
 - Origin: Midas started as a fork of CodexBar by Peter Steinberger and is now developed and shipped separately by Prism.
-- Click the crown in the menu bar panel to open Overview. The provider breakdown shows shares of estimated API value when estimates cover the same period and currency and at least two providers have positive amounts.
+- Midas uses a monochrome design with Liquid Glass navigation on macOS 26 and opaque controls on earlier versions or with Reduce Transparency. Click the crown or the provider ring to open Overview. The provider breakdown shows shares of estimated API value when estimates cover the same period and currency and at least two providers have positive amounts.
 - The Cursor connection appears as Grok Bot in Midas. The account, history and sign-in at cursor.com stay the same. The standalone Grok provider remains separate.
 - Limits sorts accounts by next reset or remaining percentage. The full window adds search and an even pace per hour or day. Stale readings stay separate.
 - Monthly history compares recorded tokens and estimated spend across providers. Filter by provider and compare two weeks or months day by day. The current month compares matching days of the previous month. The dashboard spans daily through lifetime views as data accumulates.
 - Value compares estimated API usage with monthly plan prices you enter. Billed charges stay separate. History & alerts offers local retention controls, encrypted backups, and CSV or JSON exports.
-- Supported providers: 53 in Midas 0.56.1. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
+- Supported providers: 53 in Midas 0.57.0. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
 
 ## Pages
 
@@ -34,7 +34,7 @@ Key facts (current release: Midas 0.56.1, December 12, 2026):
 
 ## Download and source
 
-- [Download Midas 0.56.1 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.56.1-midas.1/Midas-0.56.1-macos-arm64.zip)
+- [Download Midas 0.57.0 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.57.0-midas.1/Midas-0.57.0-macos-arm64.zip)
 - [Source code on GitHub](https://github.com/enzo-prism/midas)
 - [Release notes](https://github.com/enzo-prism/midas/releases)
 - [Setup guide](https://github.com/enzo-prism/midas/blob/main/docs/MIDAS_SETUP.md)
