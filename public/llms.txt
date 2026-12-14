@@ -2,7 +2,7 @@
 
 > Midas is a free, open-source macOS menu-bar app that shows AI usage limits, reset times, and estimated AI spend at public API rates for Claude, Codex, Cursor, Gemini, and 50+ other AI providers. It is made by Prism, MIT-licensed, and runs on Apple Silicon Macs with macOS 14 or later.
 
-Key facts (current release: Midas 0.58.1, December 13, 2026):
+Key facts (current release: Midas 0.58.2, December 14, 2026):
 
 - Charts: The full window uses consistent colors for each provider. Hover over an estimate segment or a daily chart to inspect values. Click a segment to pin it.
 - Interaction: Click the crown to open Overview. Reduce Motion disables the crown glint and button movement while preserving hover and press highlights.
@@ -22,7 +22,7 @@ Key facts (current release: Midas 0.58.1, December 13, 2026):
 - Limits sorts accounts by next reset or remaining percentage. The full window adds search and an even pace per hour or day. Stale readings stay separate.
 - Monthly history compares recorded tokens and estimated spend across providers. Filter by provider and compare two weeks or months day by day. The current month compares matching days of the previous month. The dashboard spans daily through lifetime views as data accumulates.
 - Value compares estimated API usage with monthly plan prices you enter. Billed charges stay separate. History & alerts offers local retention controls, encrypted backups, and CSV or JSON exports.
-- Supported providers: 53 in Midas 0.58.1. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
+- Supported providers: 53 in Midas 0.58.2. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
 
 ## Pages
 
@@ -36,7 +36,7 @@ Key facts (current release: Midas 0.58.1, December 13, 2026):
 
 ## Download and source
 
-- [Download Midas 0.58.1 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.58.1-midas.1/Midas-0.58.1-macos-arm64.zip)
+- [Download Midas 0.58.2 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.58.2-midas.1/Midas-0.58.2-macos-arm64.zip)
 - [Source code on GitHub](https://github.com/enzo-prism/midas)
 - [Release notes](https://github.com/enzo-prism/midas/releases)
 - [Setup guide](https://github.com/enzo-prism/midas/blob/main/docs/MIDAS_SETUP.md)
