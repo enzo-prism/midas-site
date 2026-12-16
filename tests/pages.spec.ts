@@ -246,9 +246,11 @@ test.describe('static search content', () => {
       await expect(page.locator('h1')).toBeVisible();
       const first = page.locator('.faq-items details').first();
       await expect(page.locator('.faq-items')).toHaveCSS('opacity', '1');
-      await first.locator('summary').click();
+      const summary = first.locator('summary');
+      await summary.click();
       await expect(first.locator('p')).toBeVisible();
-      await expect(page.locator('.faq-items details p')).not.toHaveCount(0);
+      await summary.press('Enter');
+      await expect(first.locator('p')).toBeHidden();
       await expect(page.locator('[data-nosnippet] .faq-items, [data-nosnippet] h1')).toHaveCount(0);
       if (path === '/providers') await expect(page.locator('.ptable li')).toHaveCount(53);
       if (path === '/usage-limits') await expect(page.locator('#even-pace-explained')).toContainText('10%');

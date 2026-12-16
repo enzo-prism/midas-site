@@ -136,8 +136,10 @@
 
 /* Readable small print: the dim token is decorative-only below 4.5:1 contrast. */
 .updated,.pcard-note,.crumbs,.group-title .mono,.provider-footnote,.ptable .mono{color:#8a867e}
-/* Below-the-fold sections render on approach, which keeps first paint and layout cheap. */
-.sub-section,.ptable,.sub-download,.footer-shell{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* Keep native disclosure and anchor positions stable for script-free readers. */
+@media (scripting:enabled){
+  .sub-section,.ptable,.sub-download,.footer-shell{content-visibility:auto;contain-intrinsic-size:auto 900px}
+}
 /* Jump links to each provider group. */
 .group-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .group-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:14.5px;font-weight:550;transition:border-color .2s}
