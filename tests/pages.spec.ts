@@ -246,6 +246,7 @@ test.describe('static search content', () => {
       await expect(page.locator('h1')).toBeVisible();
       const first = page.locator('.faq-items details').first();
       await expect(page.locator('.faq-items')).toHaveCSS('opacity', '1');
+      await page.evaluate(() => document.fonts.ready);
       const summary = first.locator('summary');
       await summary.click();
       await expect(first.locator('p')).toBeVisible();
@@ -265,6 +266,7 @@ test('direct answer links reveal the right question on phones', async ({ page })
     const targets = page.locator('.faq-items details');
     const link = await targets.last().locator('.answer-link').getAttribute('href');
     await page.goto(path + link);
+    await expect(targets.last().locator('p')).toBeInViewport();
     await page.reload();
     await expect(targets.last().locator('p')).toBeInViewport();
     await page.goto(path + await targets.first().locator('.answer-link').getAttribute('href'));
