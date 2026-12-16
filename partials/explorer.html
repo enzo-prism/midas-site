@@ -1,8 +1,9 @@
 <figure id="features" class="workspace" aria-label="Interactive Midas window with illustrative data">
-  <div class="explorer">
+  <div class="explorer" data-nosnippet>
+    <h2 class="sr-only">Explore the Midas app</h2>
     <div class="sidebar">
       <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
-      <button class="app-name" aria-label="Return to Overview"><svg width="21" height="18" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 1h2v2h2v2h2V3h2V1h2v2h2v2h2V3h2V1h2v10H0zm2 12h14v2H2z"/></svg>Midas</button>
+      <button class="app-name" aria-label="Midas — return to Overview"><svg width="21" height="18" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 1h2v2h2v2h2V3h2V1h2v2h2v2h2V3h2V1h2v10H0zm2 12h14v2H2z"/></svg>Midas</button>
       <div class="explorer-nav" role="group" aria-label="Explore the Midas window">
         <button data-view="overview" aria-pressed="true"><i data-lucide="layout-grid"></i>Overview</button>
         <button data-view="limits" aria-pressed="false"><i data-lucide="history"></i>Limits</button>
@@ -17,7 +18,7 @@
         <div class="estimate">
           <h3>Estimated API value</h3>
           <strong id="overview-total"></strong>
-          <div><button id="overview-period" aria-label="Change the Overview period"><span></span><i data-lucide="chevron-down"></i></button><span id="overview-tokens"></span></div>
+          <div><button id="overview-period" aria-label="Change the Overview period" aria-labelledby="overview-period overview-period-label"><span id="overview-period-label"></span><i data-lucide="chevron-down"></i></button><span id="overview-tokens"></span></div>
         </div>
         <div class="share-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true"></svg>

@@ -1,6 +1,21 @@
 # Midas SEO, AEO, and release metadata
 
-## November 24, 2026 audit (search and answer engines)
+## December 15, 2026 — Midas 0.58.2
+
+The home page, four tracker pages, provider directory, pricing explainer and three guides
+give the site ten indexable URLs. Each guide addresses a task that spans providers.
+
+- [Usage limits](../usage-limits.html) covers simultaneous limits and reset times. The interactive calculator uses the app’s hourly and daily boundaries. The worked example remains readable with scripts disabled.
+- [Token history](../token-usage.html) covers daily activity, exports and missing data. Recorded tokens and remaining quota have different sources.
+- [Multiple accounts](../multiple-accounts.html) describes how to keep sign-ins separate and combine usage across Macs.
+
+Keep answers close to the evidence. The tracker pages link to their provider documentation at the released tag, while the guides link to sections of the [setup guide](https://github.com/enzo-prism/midas/blob/v0.58.2-midas.1/docs/MIDAS_SETUP.md). Check source anchors when upgrading. The Claude table distinguishes weekly and shorter windows. The Cursor table distinguishes plan types. Preserve the shared Cursor and Grok Bot identity and keep standalone Grok separate.
+
+Use `data-nosnippet` on the divs or spans containing illustrative dashboard values, consent copy and answer permalinks. Leave explanatory text, methodology and answers available. The HTML contains the substantive text even when the visitor disables JavaScript.
+
+After a release, check the submitted sitemap and URL Inspection for the new guides, `/cursor` and `/providers`. Compare equivalent date ranges by landing page and query in Search Console. Track generative AI results separately from regular web search. Record any indexing or traffic change only after the reports reflect the release.
+
+## November 24, 2026 audit (history)
 
 The site was a single page. It ranked only for its own name and gave answer engines (ChatGPT search,
 Claude, Perplexity, Google AI Overviews) little they could quote. There was one URL and six short FAQ
@@ -71,9 +86,18 @@ Changes:
 `<!-- @include name -->` with `partials/name.html` (`header`, `footer`, `head-icons`, `hero-actions`,
 `download`, `related`).
 
+On each content page, `<!-- @page-metadata -->` builds Open Graph and Twitter tags from
+`partials/social.html` plus the page title, description and canonical URL. It generates WebPage,
+BreadcrumbList, Organization and SoftwareApplication data from the same inputs, the current
+breadcrumb, the first dated `time` element and the shared archive link. The directory adds an
+ItemList from the 53 provider rows. Keep each provider ID stable so links remain usable.
+
 The same transform builds an FAQPage block (`id="faq-schema"`, with `@id` set to the canonical plus
 `#faq`) from `.faq-items details` and injects it into `<head>`. The summary text becomes `name` and the
-paragraph text becomes `acceptedAnswer`. Pages without a canonical or an FAQ get no block.
+paragraph text becomes `acceptedAnswer`. Keep each question in one summary and its answer in
+one paragraph. Summary text determines the fragment identifier. Check existing links when changing
+a question. The build rejects duplicate questions, malformed answers and missing canonicals on
+FAQ pages. `src/answers.ts` opens the linked answer on arrival and when the fragment changes.
 
 A dev/preview middleware serves `/claude` from `claude.html`, mirroring Vercel's `cleanUrls`. Content
 pages load `src/page.ts` (icons, analytics, engagement, `aria-current`) and `src/pages.css`. The homepage
@@ -83,20 +107,19 @@ To add a page:
 
 1. Copy a tracker page.
 2. Give it a unique title (62 characters or fewer) and description (110–160 characters).
-3. Point its canonical, Open Graph and Twitter URLs, WebPage and breadcrumb at the new URL.
+3. Set its canonical, visible breadcrumb and review date. Keep the metadata marker and download partial.
 4. Add it to `public/sitemap.xml`, `public/llms.txt`, the `indexable` list in `tests/pages.spec.ts`,
    the footer partial, and the related partial.
 
 ## Current metadata contract
 
 The homepage pairs the headline **Get more from every token.** with the interactive Midas Overview.
-The page title is **Midas — AI Usage Tracker for Mac | Claude, Codex & Grok Bot**.
-The current description reads “See Claude, Codex, Grok Bot, and Gemini limits and reset times in your Mac menu bar. Compare API value and daily usage with free, open-source Midas.”
+The page title is **Midas — AI Usage Tracker for Mac | Claude, Codex & Cursor**.
+The current description reads “Track Claude, Codex, Cursor and Gemini usage in your Mac menu bar. Compare limits, resets, token history and API value with Midas, a free open-source app.”
 
 Use the Grok Bot name in app examples and keep `/cursor` for people searching by the shared account name.
 The social image uses the same sample data as Overview. Regenerate it with `node docs/render-og.mjs`
-while Vite runs on port 4174. Update the image URL version and alt text across all seven pages,
-including the homepage ImageObject.
+while Vite runs on port 4174. Update the image URL version and alt text in `partials/social.html` and `index.html`, including the homepage ImageObject.
 
 - Every indexable page:
   - has one H1;
@@ -114,7 +137,7 @@ including the homepage ImageObject.
 
 ## Validation
 
-`pnpm build` checks TypeScript and the Vite output. `pnpm test` runs 59 browser checks.
+`pnpm build` checks TypeScript and the Vite output. `pnpm test` runs 66 browser checks.
 
 For every indexable page, `tests/pages.spec.ts` checks:
 
@@ -128,7 +151,10 @@ For every indexable page, `tests/pages.spec.ts` checks:
 Site-wide, it checks:
 
 - titles and descriptions are unique;
-- every internal link returns 200;
+- internal links resolve, including fragments on other pages
+- answers open at their own URL on a phone and are readable with scripts disabled
+- the calculator changes units at 24 hours and handles zero remaining
+- provider directory links resolve even after filtering
 - the 53-provider list and the counts quoted on the page;
 - the AI-spend sums and wording;
 - `llms.txt` content and content type;
@@ -160,12 +186,12 @@ After deployment, run `BASE_URL=https://midas-ai.dev pnpm test`. Then read back:
    - `softwareVersion`;
    - the newest update card;
    - the README checksum;
-   - the “UPDATED … · MIDAS x.y.z” line on the content pages.
+   - the “UPDATED … · MIDAS x.y.z” line and the pinned source links on the content pages.
 3. Keep six update cards and exactly one LATEST badge. Use the actual local release date.
 4. When a release changes how a provider behaves, update that provider's page, `/providers`, and
    `llms.txt`. Check them against the app repository at the release tag, not `main`.
-5. Change a page's sitemap `lastmod` and its WebPage `dateModified` together, and only when its content
-   changes. A browser test fails if they differ.
+5. Keep sitemap `lastmod` in sync with each visible `time datetime` and the homepage WebPage
+   `dateModified`. Change dates only for material content edits. A browser test fails if they differ.
 6. Test locally and push this repository's `main`. Then confirm that the linked `midas-by-prism`
    production deployment is Ready and serves that commit on `midas-ai.dev`.
 7. Re-run the production checks and record the evidence. After adding pages, resubmit the sitemap in

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07070a" />
+  <title>Track Multiple Claude &amp; Codex Accounts on Mac | Midas</title>
+  <meta name="description" content="Set up work and personal Claude and Codex accounts in Midas for Mac. Compare separate quotas and resets, label accounts, and combine usage across Macs." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://midas-ai.dev/multiple-accounts" />
+  <!-- @include head-icons -->
+  <!-- @page-metadata -->
+</head>
+<body>
+<!-- @include header -->
+
+<main id="main">
+  <section class="sub-hero guide" data-section="hero" aria-labelledby="hero-title">
+    <canvas class="hero-glow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">MIDAS</a></li><li aria-current="page">Multiple accounts</li></ol></nav>
+      <div class="sub-hero-grid">
+        <div>
+          <span class="kicker mono"><i data-lucide="users"></i>MIDAS GUIDE · MAC</span>
+          <h1 id="hero-title">Track multiple <br /><span>Claude and Codex accounts.</span></h1>
+          <p class="lede">Connect work and personal sign-ins separately in Midas for Mac. Claude refreshes each saved account independently. For Codex, enable Track all connected accounts to see every quota together.</p>
+          <!-- @include hero-actions -->
+          <p class="updated mono">UPDATED <time datetime="2026-12-15">DEC 15, 2026</time> · MIDAS 0.58.2</p>
+        </div>
+        <div class="guide-demo" data-nosnippet>
+          <h2>Weekly limits</h2>
+          <p>Two sign-ins, two reset times.</p>
+          <div class="sample-account"><b>Codex · Personal</b><span>72% left</span><div class="pbar"><span style="--ink:#29edbd;--fill:72%"></span></div>Resets in 3 days</div>
+          <div class="sample-account"><b>Codex · Work</b><span>31% left</span><div class="pbar"><span style="--ink:#29edbd;--fill:31%"></span></div>Resets in 5 days</div>
+          <small class="mono">ILLUSTRATIVE DATA</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap guide-body" aria-labelledby="steps-title">
+    <div>
+      <span class="eyebrow mono">IN THE MAC APP</span>
+      <h2 id="steps-title">Set up both accounts.</h2>
+      <ol class="step-list">
+        <li><b>Add Claude sign-ins</b><span>Go to Settings → Providers → Claude → Add Claude account. Sign in and verify the account. Repeat for the other account. Each <a href="/claude">Claude usage limit</a> stays attached to its sign-in.</span></li>
+        <li><b>Connect OpenAI accounts</b><span>Add each <a href="/codex">Codex account</a> in Midas. Open Settings → Display and enable Track all connected accounts. With this off, Overview follows the selected account.</span></li>
+        <li><b>Name and compare</b><span>Under Settings → Providers, select the provider and edit Account labels. Open Limits with ⌘2 and press ⌘F to search for the label.</span></li>
+      </ol>
+    </div>
+    <div class="notes">
+      <section id="separation"><h2>What stays separate?</h2><p>Each account keeps its own reset times, remaining percentages and reset credits where available. Renaming one changes only the label on this Mac. It leaves sign-in details, usage and the selected account intact.</p></section>
+      <section id="sync"><h2>How do I combine usage across Macs?</h2><p>Choose the same private iCloud Drive folder in Settings → Sync on both Macs. Give each device a different name. Enable Sync usage from this Mac and Show combined usage. Once the files arrive, click Sync now on both and compare the same UTC period.</p></section>
+      <section id="duplicates"><h2>Will copied sessions count twice?</h2><p>Midas combines matching Claude Code and Codex session events once. Combined usage replaces the usual local or cloud source. Use the combined <a href="/token-usage">token total</a> instead of adding individual device reports.</p></section>
+    </div>
+  </section>
+
+  <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><span class="eyebrow mono">MORE ANSWERS</span><h2 id="faq-title">Multiple accounts FAQ</h2></div>
+    <div class="faq-items">
+      <details><summary>Does selecting a limit switch my Codex CLI account?<i data-lucide="plus"></i></summary><p>No. Midas stores separate Codex connections. Selecting a row opens details and leaves the active Codex CLI login alone.</p></details>
+      <details><summary>Why can’t I edit an account label?<i data-lucide="plus"></i></summary><p>Hide personal info hides custom labels and their editor. Turn it off to edit labels in Settings → Providers. Labels stay on this Mac.</p></details>
+      <details><summary>Does sync share my logins or reset times?<i data-lucide="plus"></i></summary><p>No. Account sign-ins, quota percentages and reset times stay local. Usage sync shares numeric activity. Connect providers on each Mac to see their <a href="/usage-limits">current limits</a>.</p></details>
+    </div>
+  </section>
+  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.58.2-midas.1/docs/MIDAS_SETUP.md#accounts-computers-and-estimates">Midas 0.58.2 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.58.2-midas.1">Release notes</a></p>
+  <!-- @include related -->
+  <!-- @include download -->
+</main>
+<!-- @include footer -->
+<script type="module" src="/src/page.ts"></script>
+</body>
+</html>

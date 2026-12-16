@@ -49,7 +49,7 @@
 .source-list li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
 .source-list svg.lucide{grid-row:span 2;color:var(--gold);margin-top:2px}
 .source-list b{font-weight:600;font-size:15.5px}
-.source-list span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.source-list :is(span,p){color:var(--muted);font-size:14.5px;line-height:1.5}
 .source-list code,.step-list code,.fact code,.prose code,details code{font-family:'Geist Mono Variable',monospace;font-size:.9em;color:var(--fg)}
 .related a[aria-current="page"]{display:none}
 .step-list{counter-reset:step}
@@ -57,7 +57,7 @@
 .step-list li::before{content:counter(step);grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:'Geist Mono Variable',monospace;font-size:13px;color:#1a1405;background:var(--gold)}
 .step-list b{font-weight:600;font-size:16px;padding-top:5px}
 .step-list span{color:var(--muted);font-size:14.5px;line-height:1.5}
-.step-list a,.prose a,.fact a,.ptable a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.notes a,.guide-source a,.source-list a,.step-list a,.prose a,.fact a,.ptable a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 
 /* Related trackers */
 .related{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
@@ -188,3 +188,68 @@
 .provider-search{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .provider-search input{width:min(100%,400px);height:50px;padding-inline:18px}
 .provider-search output{font-size:14px;color:var(--muted)}
+
+/* Comparisons stay readable on phones, with one provider or limit per block. */
+.answer-table{padding-top:68px}
+.answer-table h2,.directory-title,.guide-body h2{font-size:clamp(30px,3.8vw,50px);line-height:1.1;text-wrap:balance}
+.answer-table table{margin-top:32px;border-spacing:0;border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+.answer-table th,.answer-table td{vertical-align:top;padding:21px 22px;border-bottom:1px solid var(--line-2);font-size:16px;line-height:1.55}
+.answer-table th{font-weight:570}
+.answer-table tr>:first-child{padding-left:0;width:24%}
+.answer-table thead th{font:500 13px 'Geist Mono Variable',monospace;color:var(--muted)}
+.answer-table td,.notes p{color:#c0c0ca}
+.answer-table a,.notes a,.guide-source a,.guide-links a{color:var(--gold);text-underline-offset:4px}
+:is(.answer-table,.notes,.guide-source,.guide-links) a:hover{text-decoration:underline}
+.directory-title{margin:70px 0 24px}
+.guide-links{display:flex;gap:0 24px;flex-wrap:wrap;margin:14px 0 -18px;font-size:15px;font-weight:530}
+.guide-links a{min-height:44px;display:flex;align-items:center}
+.guide-source{font-size:14px;color:var(--muted);margin-top:44px;line-height:1.7}
+body:has(:target) :is(.sub-section,.ptable){content-visibility:visible}
+.ptable li:target{background:#ffc95b0b;outline:1px solid #ffdc9877;outline-offset:3px}
+.crumbs{text-transform:uppercase}
+.guide-body{display:grid;grid-template-columns:1fr 1fr;gap:9%;margin-top:70px}
+.guide .sub-hero-grid>*{min-width:0}
+.guide-body .step-list li{padding:20px 0}
+.guide-body .step-list span,.notes p{font-size:16px;line-height:1.62}
+.notes section+section{margin-top:26px;padding-top:26px;border-top:1px solid var(--line-2)}
+.notes h2{font-size:24px;letter-spacing:-.028em;margin-bottom:12px}
+.guide-demo{width:min(100%,430px);padding:32px;justify-self:center;background:linear-gradient(142deg,#19191d,#101012);border:1px solid #ffffff2b;box-shadow:inset 0 1px #fff1,0 24px 54px #000a;border-radius:22px}
+.guide-demo h2{font-size:24px;line-height:1.18;letter-spacing:-.03em}
+.guide-demo p{font-size:14px;color:#c2c2ce;margin-top:8px;line-height:1.55}
+.guide-demo small{display:block;margin-top:22px;font-size:11px;color:var(--muted)}
+#pace{margin-top:24px;font-size:14px}
+#pace label{display:flex;justify-content:space-between;align-items:center}
+#pace input{accent-color:var(--gold);width:100%;display:block;padding:0;margin:0 0 8px;cursor:pointer}
+#even-pace{display:block;letter-spacing:-.04em;color:var(--gold);font-size:clamp(31px,3vw,42px);font-weight:580;margin-top:14px}
+.sample-account{border-top:1px solid var(--line-2);padding:20px 0 4px;margin-top:18px;color:#b4b4bf;font-size:13px}
+.sample-account b,.sample-account>span{font-size:15px;color:var(--fg)}
+.sample-account>span{float:right}
+.sample-account .pbar{margin:10px 0 6px;mask:none;border-radius:10px}
+.token-week{display:flex;gap:6%;height:154px;margin:26px 0 44px;align-items:end;background:repeating-linear-gradient(0deg,var(--line) 0px 1px,transparent 1px 25%)}
+.token-week span{flex:1;position:relative;text-align:center;color:var(--muted);bottom:-28px;font-size:12px}
+.token-week span::before{content:"";position:absolute;bottom:28px;height:calc(var(--level) * 1.54px);left:0;right:0;border-radius:4px 4px 0 0;background:linear-gradient(to top,#29edbd 58%,#141416 58% 60%,#ff905a 60%)}
+.token-key{display:flex;gap:18px;font-size:13px}
+.token-key span::before{display:inline-block;content:"";width:9px;height:9px;margin-right:6px;border-radius:50%;background:#29edbd}
+.token-key span+span::before{background:#ff905a}
+@media(max-width:960px){
+  .guide-body{grid-template-columns:1fr;gap:40px;margin-top:24px}
+  .guide-demo{justify-self:start;width:min(100%,550px)}
+}
+@media(max-width:680px){
+  .guide-demo{padding:22px 18px}
+  .answer-table{padding-top:26px}
+  .answer-table table{margin-top:12px}
+  .answer-table thead{position:absolute;width:calc(100% - 32px);height:1px;overflow:hidden;clip-path:inset(50%)}
+  .answer-table thead th{width:auto;padding:0}
+  .answer-table tbody tr{display:grid;gap:7px;padding:14px 0 18px;border-bottom:1px solid var(--line-2)}
+  .answer-table tbody tr>*{width:100%;padding:0;border:0;font-size:15px}
+  .answer-table tbody tr>:first-child{width:100%;font-size:18px}
+  .answer-table th a{display:inline-flex;align-items:center;min-height:44px}
+  .guide-links{gap:0 16px;font-size:14px}
+  .guide-source{margin-top:24px}
+  .related a{overflow-wrap:anywhere;font-size:13.5px}
+  .formula{flex-direction:column}
+  .guide-body .step-list{margin-top:16px}
+  .step-list li{overflow-wrap:anywhere}
+  .guide-demo h2{font-size:21px}
+}

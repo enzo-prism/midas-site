@@ -15,23 +15,91 @@ const plainText = (html: string) => html
   .replace(/\s+/g, ' ')
   .trim();
 
-/**
- * Builds FAQPage structured data from the FAQ a page actually renders (`.faq-items details`), so the
- * markup can never drift from the visible questions and answers.
- */
-export function faqSchema(html: string): string | null {
-  const block = html.match(/<div class="faq-items"[^>]*>([\s\S]*?)<\/div>/);
-  if (!block) return null;
+// Guides keep one title and description. Build social tags and entity references from
+// the same copy, visible breadcrumb, review date and shared download button.
+function pageMetadata(html: string) {
+  const required = (pattern: RegExp) => {
+    const value = html.match(pattern)?.[1];
+    if (!value) throw new Error('Missing page metadata for ' + pattern);
+    return value;
+  };
+  const title = required(/<title>([^<]+)<\/title>/);
+  const description = required(/<meta name="description" content="([^"]+)"/);
+  const url = required(/<link rel="canonical" href="([^"]+)"/);
+  const social = readFileSync(resolve(root, 'partials/social.html'), 'utf8').trim()
+    .replaceAll('{{url}}',url).replaceAll('{{title}}',title).replaceAll('{{description}}',description);
+  const base = new URL('/', url).href;
+  const downloadUrl = required(/data-cta-location="download" href="([^"]+\.zip)"/);
+  const providers = [...html.matchAll(/<li[^>]+id="(provider-[^"]+)"[^>]*><h3>(.*?)<\/h3>/g)];
+  const graph: Record<string,unknown>[] = [
+    {
+      '@type': 'WebPage', '@id': url + '#webpage', url, name: plainText(title),
+      description: plainText(description), inLanguage: 'en',
+      dateModified: required(/<time datetime="([\d-]+)"/),
+      isPartOf: { '@type': 'WebSite', '@id': base+'#website', name: 'Midas', url: base },
+      about: { '@id': base+'#app' }, publisher: { '@id': base+'#prism' },
+      breadcrumb: { '@id': url+'#breadcrumb' },
+      hasPart: { '@id': url+'#faq' },
+      ...(providers.length ? { mainEntity: { '@id': url+'#directory' } } : {}),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': url+'#breadcrumb', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Midas', item: base },
+        { '@type': 'ListItem', position: 2, name: plainText(required(/<li aria-current="page">([^<]+)<\/li>/)), item: url },
+      ],
+    },
+    { '@type': 'Organization', '@id': base+'#prism', name: 'Prism', url: 'https://www.design-prism.com/' },
+    {
+      '@type': 'SoftwareApplication', '@id': base+'#app', name: 'Midas', url: base,
+      applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS 14 or later',
+      processorRequirements: 'Apple Silicon (arm64)', softwareVersion: required(/\/Midas-([\d.]+)-macos-arm64\.zip/),
+      downloadUrl, publisher: { '@id': base+'#prism' }, isAccessibleForFree: true,
+      license: 'https://github.com/enzo-prism/midas/blob/main/LICENSE',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: url+'#download' },
+      sameAs: ['https://github.com/enzo-prism/midas'],
+    },
+  ];
+  if (providers.length) graph.push({
+    '@type': 'ItemList', '@id': url+'#directory', name: 'Supported AI providers',
+    numberOfItems: providers.length,
+    itemListElement: providers.map(([,id,name],i) => ({
+      '@type': 'ListItem', position: i+1, name: plainText(name), url: url+'#'+id,
+    })),
+  });
+  const schema = JSON.stringify({'@context':'https://schema.org','@graph': graph}).replace(/</g,'\\u003c');
+  return social+'\n  <script type="application/ld+json" id="site-schema">'+schema+'</script>';
+}
+
+/** Give each visible answer a permalink and use that same address in the page's FAQ schema. */
+function withAnswers(html: string) {
+  const block = html.match(/<div class="faq-items"[^>]*>[\s\S]*?<\/div>/);
+  if (!block) return html;
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (!canonical) throw new Error('A page with an FAQ needs a canonical URL.');
-  const questions = [...block[1].matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(([, question, answer]) => ({
-    '@type': 'Question',
-    name: plainText(question),
-    acceptedAnswer: { '@type': 'Answer', text: plainText(answer) },
-  }));
-  if (!questions.length) return null;
+
+  const questions: Record<string, unknown>[] = [];
+  const ids = new Set<string>();
+  const rendered = block[0].replace(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g,
+    (_, summary, paragraph) => {
+      const name = plainText(summary);
+      const slug = name.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (!slug || ids.has(slug)) throw new Error(`Invalid or duplicate FAQ on ${canonical}: ${name}`);
+      ids.add(slug);
+      const url = `${canonical}#faq-${slug}`;
+      questions.push({
+        '@type': 'Question', '@id': url, url, name,
+        acceptedAnswer: { '@type': 'Answer', text: plainText(paragraph) },
+      });
+      return `<details id="faq-${slug}"><summary id="question-${slug}">${summary}</summary><p>${paragraph}</p>
+        <span data-nosnippet><a class="answer-link" href="#faq-${slug}" aria-describedby="question-${slug}">Link to this answer</a></span></details>`;
+    });
+  if (!questions.length || questions.length !== block[0].match(/<details\b/g)?.length) {
+    throw new Error(`Each FAQ on ${canonical} needs one summary and one answer paragraph.`);
+  }
   const data = { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${canonical}#faq`, url: canonical, mainEntity: questions };
-  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+  const schema = JSON.stringify(data).replace(/</g, '\\u003c');
+  return html.replace(block[0], () => rendered)
+    .replace('</head>', () => `  <script type="application/ld+json" id="faq-schema">${schema}</script>\n</head>`);
 }
 
 /** `<!-- @include name -->` pulls in partials/name.html; FAQ pages get generated FAQPage JSON-LD. */
@@ -42,9 +110,10 @@ function pageTemplates(): Plugin {
       order: 'pre',
       handler(html) {
         let output = html.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_, name: string) => readFileSync(resolve(root, 'partials', `${name}.html`), 'utf8').trim());
-        const faq = faqSchema(output);
-        if (faq) output = output.replace('</head>', `  <script type="application/ld+json" id="faq-schema">\n${faq}\n  </script>\n</head>`);
-        return output;
+        if (output.includes('<!-- @page-metadata -->')) {
+          output = output.replace('<!-- @page-metadata -->', () => pageMetadata(output));
+        }
+        return withAnswers(output);
       },
     },
   };

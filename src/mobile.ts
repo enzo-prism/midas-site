@@ -60,7 +60,7 @@ function initHandoff() {
     link.dataset.archive = link.href;
     link.href = handoffUrl;
     link.classList.add('is-handoff');
-    link.setAttribute('aria-label', 'Send the Midas download link to your Mac');
+    link.setAttribute('aria-label', 'Send to my Mac — Midas download link');
     link.querySelector('[data-lucide="download"]')?.setAttribute('data-lucide', 'send');
     // Replace only the text, keeping the icon.
     const label = [...link.childNodes].reverse().find(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());

@@ -3,7 +3,7 @@ import { test, expect, type Page } from './browser';
 // Search and answer-engine contract for every indexable page. Runs against the dev server or,
 // with BASE_URL=https://midas-ai.dev, against production.
 const origin = 'https://midas-ai.dev';
-const indexable = ['/', '/claude', '/codex', '/cursor', '/gemini', '/providers', '/ai-spend'];
+const indexable = ['/', '/claude', '/codex', '/cursor', '/gemini', '/providers', '/ai-spend', '/usage-limits', '/token-usage', '/multiple-accounts'];
 const download = 'https://github.com/enzo-prism/midas/releases/download/v0.58.2-midas.1/Midas-0.58.2-macos-arm64.zip';
 const canonicalOf = (path: string) => `${origin}${path}`;
 
@@ -61,6 +61,8 @@ for (const path of indexable) {
     const app = entities.find(entity => entity['@type'] === 'SoftwareApplication')!;
     expect(app['@id']).toBe(`${origin}/#app`);
     expect(app.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
+    expect(app.softwareVersion).toBe('0.58.2');
+    expect(app.downloadUrl).toBe(download);
     expect(app.aggregateRating).toBeUndefined();
     expect(app.review).toBeUndefined();
     if (path !== '/') {
@@ -77,6 +79,10 @@ for (const path of indexable) {
     expect(faq.mainEntity).toHaveLength(await items.count());
     for (const [index, question] of faq.mainEntity.entries()) {
       const item = items.nth(index);
+      const id = await item.getAttribute('id');
+      expect(question.url).toBe(`${canonical}#${id}`);
+      expect(question['@id']).toBe(question.url);
+      await expect(item.locator('.answer-link')).toHaveAttribute('href', '#' + id);
       expect(question.name).toBe(visibleText(await item.locator('summary').textContent() ?? ''));
       expect(question.acceptedAnswer.text).toBe(visibleText(await item.locator('p').textContent() ?? ''));
     }
@@ -86,7 +92,7 @@ for (const path of indexable) {
     expect(await links.count()).toBeGreaterThanOrEqual(2);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', download);
     await expect(page.locator('i[data-lucide]')).toHaveCount(0);
-    for (const tracker of ['/claude', '/codex', '/cursor', '/gemini', '/providers', '/ai-spend']) {
+    for (const tracker of indexable.slice(1)) {
       await expect(page.locator(`footer a[href="${tracker}"]`)).toHaveCount(1);
     }
     await expect(page.locator('body')).toContainText(/illustrative/i);
@@ -108,12 +114,25 @@ test('titles and descriptions are unique across pages', async ({ page }) => {
 
 test('every internal link on every page resolves', async ({ page, request }) => {
   const seen = new Set<string>();
+  const ids = new Map<string, Set<string>>();
+  const fragments = new Set<string>();
   for (const path of indexable) {
     await page.goto(path);
-    const hrefs = await page.locator('a[href^="/"]').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')!));
-    hrefs.forEach(href => seen.add(href.split('#')[0] || '/'));
+    const targets = await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
+    expect(new Set(targets).size, path).toBe(targets.length);
+    ids.set(path, new Set(targets));
+    const hrefs = await page.locator('a[href^="/"],a[href^="#"]').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')!));
+    for (const href of hrefs) {
+      const { pathname, hash } = new URL(href, canonicalOf(path));
+      seen.add(pathname);
+      if (hash) fragments.add(pathname + hash);
+    }
   }
-  expect(seen.size).toBeGreaterThanOrEqual(8);
+  for (const fragment of fragments) {
+    const [path, id] = fragment.split('#');
+    expect(ids.get(path)?.has(id), fragment).toBe(true);
+  }
+  expect([...seen]).toEqual(expect.arrayContaining(indexable));
   for (const href of seen) {
     const response = await request.get(href);
     expect(response.status(), href).toBe(200);
@@ -136,6 +155,12 @@ test('provider pages are reachable from the homepage and from each other', async
 test('the providers page lists all 53 providers once, and its counts agree', async ({ page }) => {
   await page.goto('/providers');
   const names = (await page.locator('.ptable h3').allTextContents()).map(name => name.trim());
+  const directory = (await schemas(page)).find(entity => entity['@type'] === 'ItemList')!;
+  const ids = await page.locator('.ptable li').evaluateAll(rows => rows.map(row => row.id));
+  expect(directory.numberOfItems).toBe(53);
+  expect(directory.itemListElement).toEqual(names.map((name, i) => ({
+    '@type': 'ListItem', position: i + 1, name, url: canonicalOf('/providers#' + ids[i]),
+  })));
   expect(names).toHaveLength(53);
   expect(new Set(names).size).toBe(53);
   for (const name of ['Codex', 'Claude', 'Grok Bot', 'Gemini', 'Meta', 'OpenRouter', 'GitHub Copilot', 'DGX Spark']) expect(names).toContain(name);
@@ -211,4 +236,55 @@ test('provider search recognizes the shared Cursor account and restores all grou
     const actual = await section.evaluate(title => title.nextElementSibling!.childElementCount);
     await expect(section.locator('span')).toContainText(actual + ' ·');
   }
+});
+
+test.describe('static search content', () => {
+  test.use({ javaScriptEnabled: false });
+  test('all answers and provider names are readable without running scripts', async ({ page }) => {
+    for (const path of indexable) {
+      await page.goto(path);
+      await expect(page.locator('h1')).toBeVisible();
+      const first = page.locator('.faq-items details').first();
+      await expect(page.locator('.faq-items')).toHaveCSS('opacity', '1');
+      await first.locator('summary').click();
+      await expect(first.locator('p')).toBeVisible();
+      await expect(page.locator('.faq-items details p')).not.toHaveCount(0);
+      await expect(page.locator('[data-nosnippet] .faq-items, [data-nosnippet] h1')).toHaveCount(0);
+      if (path === '/providers') await expect(page.locator('.ptable li')).toHaveCount(53);
+      if (path === '/usage-limits') await expect(page.locator('#even-pace-explained')).toContainText('10%');
+    }
+  });
+});
+
+test('direct answer links reveal the right question on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/', '/claude', '/multiple-accounts']) {
+    await page.goto(path);
+    const targets = page.locator('.faq-items details');
+    const link = await targets.last().locator('.answer-link').getAttribute('href');
+    await page.goto(path + link);
+    await page.reload();
+    await expect(targets.last().locator('p')).toBeInViewport();
+    await page.goto(path + await targets.first().locator('.answer-link').getAttribute('href'));
+    await expect(targets.first().locator('p')).toBeInViewport();
+  }
+});
+
+test('provider links still reveal a row excluded by a previous filter', async ({ page }) => {
+  await page.goto('/providers');
+  await page.getByRole('searchbox').fill('cursor');
+  await page.locator('#compare-providers a[href="#provider-meta"]').click();
+  await expect(page.locator('#provider-meta')).toBeInViewport();
+});
+
+test('the usage calculator switches units at 24 hours and handles an empty allowance', async ({ page }) => {
+  await page.goto('/usage-limits');
+  const result = page.locator('#even-pace');
+  await expect(result).toHaveText('10% per day');
+  await page.locator('#hours').fill('24');
+  await expect(result).toHaveText('30% per day');
+  await page.locator('#hours').fill('8');
+  await expect(result).toHaveText('3.75% per hour');
+  await page.locator('#remaining').fill('0');
+  await expect(result).toHaveText('0% per hour');
 });

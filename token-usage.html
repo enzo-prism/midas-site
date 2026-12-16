@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07070a" />
+  <title>AI Token Usage Tracker for Mac | History &amp; Export | Midas</title>
+  <meta name="description" content="Track daily Claude Code and Codex tokens on Mac, compare months and export CSV or JSON with Midas. Learn why some days or estimates may be missing." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://midas-ai.dev/token-usage" />
+  <!-- @include head-icons -->
+  <!-- @page-metadata -->
+</head>
+<body>
+<!-- @include header -->
+
+<main id="main">
+  <section class="sub-hero guide" data-section="hero" aria-labelledby="hero-title">
+    <canvas class="hero-glow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">MIDAS</a></li><li aria-current="page">AI token usage</li></ol></nav>
+      <div class="sub-hero-grid">
+        <div>
+          <span class="kicker mono"><i data-lucide="chart-column"></i>MIDAS GUIDE · MAC</span>
+          <h1 id="hero-title">Track AI tokens <br /><span>on your Mac.</span></h1>
+          <p class="lede">Open Monthly history in Midas and select Tokens to compare Claude Code, Codex and other supported sources by day or month. Export daily usage as CSV or JSON from History &amp; alerts.</p>
+          <!-- @include hero-actions -->
+          <p class="updated mono">UPDATED <time datetime="2026-12-15">DEC 15, 2026</time> · MIDAS 0.58.2</p>
+        </div>
+        <div class="guide-demo" data-nosnippet>
+          <h2>Weekly token activity</h2>
+          <p>7 recorded days · 14.2M tokens</p>
+          <div class="token-week" aria-hidden="true">
+            <span style="--level:40">M</span><span style="--level:65">T</span><span style="--level:50">W</span><span style="--level:85">T</span><span style="--level:100">F</span><span style="--level:35">S</span><span style="--level:20">S</span>
+          </div>
+          <div class="token-key"><span>Codex</span><span>Claude Code</span></div>
+          <small class="mono">ILLUSTRATIVE DATA</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap guide-body" aria-labelledby="steps-title">
+    <div>
+      <span class="eyebrow mono">IN THE MAC APP</span>
+      <h2 id="steps-title">Find your usage history.</h2>
+      <ol class="step-list">
+        <li><b>Start with seven days</b><span>Press ⌘1 in Midas to open Overview. Each bar represents one day ending with today. Colors identify the providers that contributed tokens.</span></li>
+        <li><b>Compare like periods</b><span>Open Monthly history with ⌘3. Select Tokens, then expand a provider to see how much it contributed. Midas compares the current month with matching days of the previous month.</span></li>
+        <li><b>Export daily records</b><span>Press ⌘5 for History &amp; alerts. Check which sources are visible, then export CSV or JSON. Both formats are unencrypted. Use Encrypted backup for a password-protected archive.</span></li>
+      </ol>
+    </div>
+    <div class="notes">
+      <section id="coverage"><h2>Why are there gaps in my history?</h2><p>Midas can only show the days a source supplies. A recorded zero means no tokens were recorded on that day. A gap means there is no reading. <a href="/claude">Claude Code history</a> can be shorter if local transcripts have been removed. <a href="/codex">Codex cloud history</a> supplies up to 30 days.</p></section>
+      <section id="projects"><h2>Which project used the most tokens?</h2><p>Choose Explore projects and sessions on this Mac. For local Claude Code and Codex activity with project details, filter by model and select a directory to inspect sessions. Cloud-only history may have no local project information.</p></section>
+      <section id="value"><h2>Why do token counts and API value differ?</h2><p>Input, output and cached tokens can have different rates. Midas can count usage for a model even when it cannot price it. A partial <a href="/ai-spend">API estimate</a> can therefore cover fewer days than the token total.</p></section>
+    </div>
+  </section>
+
+  <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><span class="eyebrow mono">MORE ANSWERS</span><h2 id="faq-title">AI token usage FAQ</h2></div>
+    <div class="faq-items">
+      <details><summary>How long does Midas keep usage history?<i data-lucide="plus"></i></summary><p>The local archive defaults to lifetime retention starting with available history. You can choose 365 or 730 days. Shortening the period removes older archived records on this Mac after confirmation.</p></details>
+      <details><summary>Does a token count tell me how much quota is left?<i data-lucide="plus"></i></summary><p>No. Recorded tokens measure activity. To check the remaining percentage and the next reset, open <a href="/usage-limits">Limits</a>.</p></details>
+      <details><summary>Can I track tokens across multiple Macs?<i data-lucide="plus"></i></summary><p>Yes. Set up <a href="/multiple-accounts#sync">usage sync</a> on each Mac. Use the combined total because the same session may appear on several devices.</p></details>
+    </div>
+  </section>
+  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.58.2-midas.1/docs/MIDAS_SETUP.md#comparing-months">Midas 0.58.2 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.58.2-midas.1">Release notes</a></p>
+  <!-- @include related -->
+  <!-- @include download -->
+</main>
+<!-- @include footer -->
+<script type="module" src="/src/page.ts"></script>
+</body>
+</html>

@@ -64,7 +64,7 @@ test('the analytics choice leaves most of the first screen visible', async ({ pa
 });
 
 test('phone layout: short page, no sideways scroll, full-size tap targets, readable text', async ({ page }) => {
-  for (const path of ['/', '/claude', '/providers']) {
+  for (const path of ['/', '/claude', '/providers', '/cursor', '/usage-limits', '/token-usage', '/multiple-accounts']) {
     await page.goto(path);
     await page.evaluate(() => document.querySelector('.analytics-choice')?.remove());
     await page.addStyleTag({ content: '*{content-visibility:visible!important}' });

@@ -201,7 +201,7 @@ test('DGX Spark names its rate basis and loads the NVIDIA mark unfiltered', asyn
   await expect(logo).toHaveCSS('filter', 'none');
   const answer = page.locator('#faq details').filter({ hasText: 'How is DGX Spark valued?' });
   await answer.locator('summary').click();
-  await expect(answer.locator('a')).toHaveAttribute('href', 'https://lyceum.technology/models/qwen/qwen3.8-flash-next/');
+  await expect(answer.locator('p a')).toHaveAttribute('href', 'https://lyceum.technology/models/qwen/qwen3.8-flash-next/');
   await expect(answer).toContainText('not a bill or a savings claim');
 });
 
@@ -327,8 +327,8 @@ test('canonical domain, Search Console tag, and sync claims', async ({ page }) =
 
 
 test('search metadata describes the app consistently without billing claims', async ({ page }) => {
-  const title = 'Midas — AI Usage Tracker for Mac | Claude, Codex & Grok Bot';
-  const description = 'See Claude, Codex, Grok Bot, and Gemini limits and reset times in your Mac menu bar. Compare API value and daily usage with free, open-source Midas.';
+  const title = 'Midas — AI Usage Tracker for Mac | Claude, Codex & Cursor';
+  const description = 'Track Claude, Codex, Cursor and Gemini usage in your Mac menu bar. Compare limits, resets, token history and API value with Midas, a free open-source app.';
   await expect(page).toHaveTitle(title);
   await expect(page.locator('title')).toHaveCount(1);
   await expect(page.locator('meta[name="description"]')).toHaveCount(1);

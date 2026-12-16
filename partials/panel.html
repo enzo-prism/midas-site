@@ -1,7 +1,7 @@
 <figure class="stage-wrap" id="product">
-  <div class="stage is-filled" id="stage">
+  <div class="stage is-filled" data-nosnippet id="stage">
     <div class="menubar mono-digits">
-      <button class="orbit-item" id="orbit-item" aria-expanded="true" aria-controls="panel" aria-label="Toggle the illustrative Midas panel">
+      <button class="orbit-item" id="orbit-item" aria-expanded="true" aria-controls="panel" aria-label="Toggle the illustrative Midas panel" aria-labelledby="orbit-item orbit-spend">
         <span id="orbit-spend">$391</span><span class="orbit-ring" style="--pct:72"><img src="/providers/codex.svg" alt="" /></span>
       </button>
       <i data-lucide="battery-full"></i><i data-lucide="wifi"></i><i data-lucide="search"></i><i data-lucide="toggle-right"></i><span>Tue 9:41 AM</span>
@@ -20,11 +20,11 @@
       <div id="usage">
         <div class="panel-total">
           <div class="panel-total-top">Estimated API value
-            <button class="period-button" id="period-button" aria-label="Change the demo spend period"><span id="period-name">This month</span><i data-lucide="chevron-down"></i></button>
+            <button class="period-button" id="period-button" aria-label="Change the demo spend period" aria-labelledby="period-button period-name"><span id="period-name">This month</span><i data-lucide="chevron-down"></i></button>
           </div>
           <div class="panel-amount" id="panel-total">$391.35</div>
           <div class="panel-tokens"><span id="panel-tokens">184.2M</span> recorded tokens</div>
-          <a class="mini-ring" href="#features" data-open="overview" aria-label="Open the provider breakdown in Overview"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><b></b></a>
+          <a class="mini-ring" href="#features" data-open="overview" id="mini-ring" aria-label="Open the provider breakdown in Overview" aria-labelledby="mini-ring mini-share"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><b id="mini-share"></b></a>
         </div>
         <ul class="panel-rows" id="usage-rows"></ul>
       </div>

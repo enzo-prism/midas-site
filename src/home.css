@@ -25,7 +25,7 @@
 .tools svg.lucide{width:16px}
 #usage,#limits{min-height:432px}
 .panel .panel-total-top,.panel .panel-tokens{font-size:13px;color:#bcbcc6}
-.panel .period-button{background:none;padding:0;font-size:13px;font-weight:600}
+.panel .period-button{min-height:32px;background:none;padding:0;font-size:13px;font-weight:600}
 .panel .panel-amount{font-size:40px;margin:4px 0 2px;letter-spacing:-.035em}
 .panel .prow{padding:11px 18px}
 .panel .prow-head{font-size:15px}
@@ -309,7 +309,7 @@
 .panel .panel-total{position:relative;margin:0;padding:8px 17px 16px;background:none;border:none}
 .panel .pbar:not(.low) span{background:#f2f2f3}
 .panel img:not(.mark-cursor){filter:grayscale(1) brightness(2.6)!important}
-.mini-ring{position:absolute;right:16px;bottom:10px;width:68px;color:#eee;transition:transform .3s var(--ease)}
+.mini-ring{position:absolute;right:16px;bottom:6px;width:68px;color:#eee;transition:transform .3s var(--ease)}
 .mini-ring b{font-size:10px;color:white}
 .mini-ring b img{width:14px;height:14px}
 .mini-ring circle:nth-child(2){color:#aaa}
@@ -413,7 +413,7 @@
  .tile-name b{width:100%;font-size:16px}
  .history-tools{justify-content:center}
  .panel .panel-amount{font-size:30px}
- .mini-ring{width:58px;bottom:12px}
+ .mini-ring{width:58px;bottom:6px}
 }
 @media(prefers-reduced-motion:no-preference){
  .window-view{animation:lift .42s var(--ease) both}
@@ -460,3 +460,8 @@
  .history-tools select{width:100%}
  .history-tools .seg{width:100%}
 }
+
+.topic-nav{display:grid;margin-top:26px;max-width:350px}
+.topic-nav a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:50px;border-bottom:1px solid var(--line);font-size:15px;color:#c6c6ce}
+.topic-nav a:hover,.topic-nav svg{color:var(--gold)}
+@media(max-width:680px){.topic-nav{margin:18px 0 0;max-width:none}.faq{gap:26px}}

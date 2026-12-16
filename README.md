@@ -9,7 +9,7 @@ Public site: https://midas-ai.dev (the `midas-by-prism.vercel.app` host permanen
 Node 22 and pnpm. Run `pnpm install`, then `pnpm dev`.
 
 - `pnpm build`: TypeScript checks and Vite production build.
-- `pnpm test`: 59 browser regression checks (`tests/site.spec.ts` for the homepage, `tests/pages.spec.ts` for every page's search contract, `tests/analytics.spec.ts` for consent and events, `tests/mobile.spec.ts` for the phone layout and Send to my Mac). Start `pnpm dev --port 4173 --strictPort` first; the tests use `http://127.0.0.1:4173`.
+- `pnpm test`: 66 browser regression checks (`tests/site.spec.ts` for the homepage, `tests/pages.spec.ts` for every page's search contract, `tests/analytics.spec.ts` for consent and events, `tests/mobile.spec.ts` for the phone layout and Send to my Mac). Start `pnpm dev --port 4173 --strictPort` first; the tests use `http://127.0.0.1:4173`.
 - `BASE_URL=https://midas-ai.dev pnpm test`: public-site smoke checks. The shared Playwright fixture in `tests/browser.ts` intercepts analytics scripts and collection requests so live tests stay out of visitor counts.
 
 Tests use installed Google Chrome through Playwright's chrome channel. Install Chrome if unavailable.
@@ -20,7 +20,9 @@ Static, semantic HTML with small TypeScript islands. Geist and Geist Mono fonts 
 
 The site is dark only. Shared tokens and controls are in `src/style.css`. The home layout is in `src/home.css`. `src/signal.ts` draws the animated light trails on the homepage and guides. It caches the line work, pauses when hidden or outside the viewport, and renders one still frame with reduced motion. Content stays concise on the homepage, with longer explanations on the provider and pricing pages.
 
-Content pages (2026-11-24 SEO/AEO pass): `claude.html`, `codex.html`, `cursor.html`, `gemini.html`, `providers.html`, `ai-spend.html`, and `404.html` sit beside `index.html` and are served at clean URLs (`/claude`…). They are the one deliberate exception to the visual-first rule: search and answer engines need quotable text, so each page is a short illustrative card plus fact cards, sources, setup steps, and a self-contained FAQ, still in the dark theme. `vite.config.ts` builds every root `*.html`, expands `<!-- @include name -->` from `partials/` (header, footer, head icons, hero actions, download, related links), and generates each page's FAQPage JSON-LD from its visible `.faq-items`. The homepage footer and analytics notice also come from `partials/footer.html`. Content pages load `src/page.ts` and `src/pages.css`. `public/llms.txt` is the plain-text product summary for AI assistants. See [docs/seo.md](docs/seo.md) for the metadata contract and how to add a page.
+The ten indexable pages include the homepage, four provider trackers, a searchable directory of 53 providers, an AI spending explainer and guides for usage limits, token history and multiple accounts. The guides link to documentation for the released app. The usage calculator works locally in the browser.
+
+`vite.config.ts` builds each root HTML file, expands shared partials and gives visible FAQ answers their own links and matching structured data. Content pages use `src/page.ts`, `src/pages.css` and the `<!-- @page-metadata -->` marker for social tags and page data. `src/answers.ts` opens linked answers on all pages. See [docs/seo.md](docs/seo.md) for the page contract and release checks.
 
 The main preview in `partials/explorer.html` follows Midas 0.58.2. Overview links the colored provider ring, key, seven daily token bars, and provider tiles. The four other views show sorting and filtering, daily history, a plan price comparison, and sample alerts. Small screens use a five-button top bar. A tap selects a provider or day without requiring hover. The palette follows `MidasDataColor.swift` at `v0.58.2-midas.1`.
 
@@ -28,7 +30,7 @@ The monochrome menu bar in `partials/panel.html` starts open. Usage and Limits m
 
 The provider directory includes all entries in the HTML. Search in `src/page.ts` filters the existing rows. Keep the group counts and the total aligned with the app’s UsageProvider cases. The independent Grok provider and shared Grok Bot account are separate.
 
-`src/main.ts` controls the seven menu bar previews, privacy mask, scroll reveals, navigation highlights and motion. The crown animation is documented in `docs/crown.md`. Render the 1200×630 social image with `pnpm dev --port 4174 --strictPort` and `node docs/render-og.mjs`. The composition in `docs/og.html` reuses Overview and the same illustrative data. Bump the image query string on every page after rendering. See THIRD_PARTY_NOTICES.md for provider marks.
+`src/main.ts` controls the seven menu bar previews, privacy mask, scroll reveals, navigation highlights and motion. The crown animation is documented in `docs/crown.md`. Render the 1200×630 social image with `pnpm dev --port 4174 --strictPort` and `node docs/render-og.mjs`. The composition in `docs/og.html` reuses Overview and the same illustrative data. Bump the image query string in `index.html` and `partials/social.html` after rendering. See THIRD_PARTY_NOTICES.md for provider marks.
 
 Phones and touch (2026-11-25 mobile pass): `src/mobile.ts` runs on every page. Devices that can't run Midas (iPhone, Android, Windows, Linux, ChromeOS, and iPads, which report a Mac user agent but have `maxTouchPoints > 1`) see every `a.download-link` turn into **Send to my Mac**: it opens the share sheet (AirDrop, Messages, Mail) with `https://midas-ai.dev/#download`, falls back to copying the link with a toast, and adds an "or download the ZIP here" link under it. The HTML keeps the real ZIP hrefs for crawlers, Macs, and no-JS visitors. Below 960px the header nav becomes a menu sheet (menu button, Escape and outside-click close it) that also lists the content pages (`.nav-pages`, hidden on desktop). On phones (≤680px): a 56px header, a one-line analytics notice (`.analytics-short`, about 117px tall), the four smaller feature cards in a swipeable scroll-snap row (`.bento-rail`, `display: contents` on wider screens), releases and provider lists as compact rows, provider-group jump links on `/providers`, a two-column footer, tighter section spacing (homepage about 10 screens instead of 12.4), 44px tap targets, and no text under 10px. Small demo controls have larger invisible hit areas.
 
@@ -88,7 +90,8 @@ Canonical, Open Graph, robots, and sitemap URLs use `https://midas-ai.dev/`. The
 The homepage targets people looking for an AI usage tracker for Mac, including Claude, Codex,
 Cursor, and Gemini usage, quotas, resets, and API-rate spend estimates. Per-provider searches land on
 `/claude`, `/codex`, `/cursor`, and `/gemini`; `/providers` lists all 53 providers; `/ai-spend`
-explains the estimate. `robots.txt` explicitly allows search and AI crawlers, and `llms.txt` and the
+explains the estimate. Use `/usage-limits` for resets and pace, `/token-usage` for history and exports,
+and `/multiple-accounts` for separate sign-ins and usage sync. `robots.txt` explicitly allows search and AI crawlers, and `llms.txt` and the
 sitemap list every indexable page. The title, description, social
 metadata, visible heading/lede, and structured app data describe the same product. Keep the
 canonical URL, Open Graph URL, robots sitemap reference, and sitemap location on `midas-ai.dev`.

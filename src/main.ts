@@ -11,12 +11,14 @@ import { inject } from '@vercel/analytics';
 import { mountAsciiCrown } from './ascii-crown';
 import { initAnalytics, isInternalVisit } from './analytics';
 import { initEngagement, trackDemo } from './engagement';
+import { initAnswerLinks } from './answers';
 import { initMobile } from './mobile';
 initAnalytics();
 // The team's own browsers (`?internal=1`) stay out of Vercel's counts.
 inject({ beforeSend: event => (isInternalVisit() ? null : event) });
 initEngagement();
 initMobile();
+initAnswerLinks();
 initDemo();
 createIcons({ icons: {
   Archive, CreditCard, Bell, Search, ToggleRight, MousePointer2, LayoutGrid, RotateCw, Settings, Ellipsis, ChevronDown, Ticket, ChartColumn, Wifi, BatteryFull,
@@ -105,6 +107,7 @@ const revealer = new IntersectionObserver(entries => {
     revealer.unobserve(entry.target);
   }
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+document.documentElement.classList.add('with-reveals');
 revealTargets.forEach(target => revealer.observe(target));
 window.addEventListener('scroll', () => {
   $('.header-shell').classList.toggle('is-scrolled', window.scrollY > 8);

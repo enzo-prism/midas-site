@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07070a" />
+  <title>AI Usage Limits &amp; Reset Times | Midas Pace Calculator</title>
+  <meta name="description" content="Check which AI limit resets next in Midas for Mac. Calculate an even pace for your remaining quota and compare 5-hour and weekly limits." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://midas-ai.dev/usage-limits" />
+  <!-- @include head-icons -->
+  <!-- @page-metadata -->
+</head>
+<body>
+<!-- @include header -->
+
+<main id="main">
+  <section class="sub-hero guide" data-section="hero" aria-labelledby="hero-title">
+    <canvas class="hero-glow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">MIDAS</a></li><li aria-current="page">AI usage limits</li></ol></nav>
+      <div class="sub-hero-grid">
+        <div>
+          <span class="kicker mono"><i data-lucide="timer"></i>MIDAS GUIDE · MAC</span>
+          <h1 id="hero-title">AI usage limits <br /><span>and reset times.</span></h1>
+          <p class="lede">To see which AI limit resets first, open Midas in your Mac’s menu bar and choose Limits → Next reset. Each row shows one account, one allowance and the time left.</p>
+          <!-- @include hero-actions -->
+          <p class="updated mono">UPDATED <time datetime="2026-12-15">DEC 15, 2026</time> · MIDAS 0.58.2</p>
+        </div>
+        <div class="guide-demo" data-nosnippet>
+          <h2>Usage pace calculator</h2>
+          <p>Spread what’s left evenly until the reset.</p>
+          <div id="pace" hidden>
+            <label for="remaining">Allowance left <b id="remaining-label">30%</b></label>
+            <input type="range" id="remaining" min="0" max="100" value="30" />
+            <label for="hours">Hours until reset <b id="hours-label">72 h</b></label>
+            <input type="range" id="hours" min="1" max="168" value="72" />
+          </div>
+          <output id="even-pace" for="remaining hours">10% per day</output>
+          <p id="pace-description">30% of the original allowance over 3 days.</p>
+          <small class="mono">ILLUSTRATIVE DATA</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap guide-body" aria-labelledby="steps-title">
+    <div>
+      <span class="eyebrow mono">IN THE MAC APP</span>
+      <h2 id="steps-title">Compare two limits.</h2>
+      <ol class="step-list">
+        <li><b>Open the full list</b><span>Click Open limits in the menu bar panel or press ⌘2 in the Midas window. Press ⌘F to filter by provider, account or limit.</span></li>
+        <li><b>Check both windows</b><span>Compare the <a href="/claude">Claude 5-hour and weekly limits</a> or the <a href="/codex">Codex session and weekly limits</a>. A session can restart while the weekly allowance is still exhausted.</span></li>
+        <li><b>Choose a sort order</b><span>Next reset puts the soonest reset first. Least left highlights the tightest quota. Most left shows where the largest percentage remains.</span></li>
+      </ol>
+    </div>
+    <div class="notes">
+      <section id="even-pace-explained"><h2>How much can I use each day?</h2><p>Divide the percentage left by the days until reset. With 30% left and three days to go, an even pace is 10% of the original allowance per day. For a window under 24 hours, Midas shows the hourly rate. Under one hour, or without a known reset, it leaves the rate blank.</p></section>
+      <section id="last-known"><h2>Why did the countdown end without a refill?</h2><p>Midas waits for a fresh provider reading before showing more capacity. Passed resets, stale readings and connection errors move to Last known. Check the account and refresh before relying on the number.</p></section>
+      <section id="different-units"><h2>Can I turn a percentage into tokens?</h2><p>Quota rules vary by service and model. Midas keeps percentages separate from <a href="/token-usage">recorded token counts</a>. Two accounts with 50% left can have different allowances.</p></section>
+    </div>
+  </section>
+
+  <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><span class="eyebrow mono">MORE ANSWERS</span><h2 id="faq-title">AI usage limits FAQ</h2></div>
+    <div class="faq-items">
+      <details><summary>Does Midas reset my AI limits?<i data-lucide="plus"></i></summary><p>No. The provider controls scheduled resets. Midas displays the reported allowance and reset time using your Mac’s clock.</p></details>
+      <details><summary>Why does my Cursor account have several bars?<i data-lucide="plus"></i></summary><p>In Midas, open <a href="/cursor">Grok Bot for Cursor</a>. Separate monthly model pools can coexist with a weekly bot limit. A unified plan has one shared weekly pool.</p></details>
+      <details><summary>Can I get a low-limit notification?<i data-lucide="plus"></i></summary><p>Open History &amp; alerts with ⌘5, enable 10%-remaining notices and allow macOS notifications for Midas.</p></details>
+      <details><summary>Can I combine work and personal quotas?<i data-lucide="plus"></i></summary><p>Midas shows each allowance separately. Use <a href="/multiple-accounts">account labels</a> to tell your work and personal sign-ins apart.</p></details>
+    </div>
+  </section>
+  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.58.2-midas.1/docs/MIDAS_SETUP.md#checking-the-next-reset">Midas 0.58.2 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.58.2-midas.1">Release notes</a></p>
+  <!-- @include related -->
+  <!-- @include download -->
+</main>
+<!-- @include footer -->
+<script type="module" src="/src/page.ts"></script>
+</body>
+</html>
