@@ -1,0 +1,80 @@
+<figure id="features" class="workspace" aria-label="Interactive Midas window with illustrative data">
+  <div class="explorer">
+    <div class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="app-name" aria-label="Return to Overview"><svg width="21" height="18" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 1h2v2h2v2h2V3h2V1h2v2h2v2h2V3h2V1h2v10H0zm2 12h14v2H2z"/></svg>Midas</button>
+      <div class="explorer-nav" role="group" aria-label="Explore the Midas window">
+        <button data-view="overview" aria-pressed="true"><i data-lucide="layout-grid"></i>Overview</button>
+        <button data-view="limits" aria-pressed="false"><i data-lucide="history"></i>Limits</button>
+        <button data-view="history" aria-pressed="false"><i data-lucide="chart-column"></i><span class="long">Monthly history</span><span class="short">History</span></button>
+        <button data-view="value" aria-pressed="false"><i data-lucide="credit-card"></i>Value</button>
+        <button data-view="alerts" aria-pressed="false"><i data-lucide="archive"></i><span class="long">History &amp; alerts</span><span class="short">Alerts</span></button>
+      </div>
+      <div class="provider-links"><b>Providers</b><div id="sidebar-list"></div></div>
+    </div>
+    <div id="overview-view" class="window-view">
+      <div class="breakdown">
+        <div class="estimate">
+          <h3>Estimated API value</h3>
+          <strong id="overview-total"></strong>
+          <div><button id="overview-period" aria-label="Change the Overview period"><span></span><i data-lucide="chevron-down"></i></button><span id="overview-tokens"></span></div>
+        </div>
+        <div class="share-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <div aria-live="polite" id="ring-label"></div>
+        </div>
+        <ul class="share-legend"></ul>
+      </div>
+      <div class="daily">
+        <div>Today<strong id="today"></strong><small id="today-cost"></small></div>
+        <div>This month<strong>184.2M</strong><small>12 days recorded</small></div>
+        <div aria-live="polite" id="daily-detail"></div>
+        <div class="week" role="group" aria-label="Inspect the last seven days of token activity"></div>
+      </div>
+      <div class="tile-heading"><b>Providers <span>4</span></b><button data-open="history"><i data-lucide="chart-column"></i> Monthly history</button></div>
+      <div id="tiles"></div>
+    </div>
+    <div id="limits-view" class="window-view" hidden>
+      <div class="limit-controls">
+        <input type="search" placeholder="Filter limits" aria-label="Filter limits by account, provider or window" />
+      </div>
+      <div class="limit-list"></div>
+      <p class="window-tip">Even pace spreads your remaining allowance over the time until reset.</p>
+    </div>
+    <div id="history-view" class="window-view" hidden>
+      <div class="history-tools">
+        <div class="seg switch" role="group" aria-label="Chart metric"><button aria-pressed="true" data-metric="cost">Est. USD</button><button aria-pressed="false" data-metric="tokens">Tokens</button></div>
+        <select id="history-provider" aria-label="Filter history by provider"><option value="">All providers</option></select>
+      </div>
+      <div class="period-heading">December 2026 <span>vs November 2026</span></div>
+      <div id="chart" class="chart" role="group" aria-label="Compare the first twelve days of December and November"></div>
+      <div id="day-detail" aria-live="polite"></div>
+      <div id="history-mix" aria-label="Share of this month’s total"></div>
+      <p class="window-tip">Choose a day to compare it with the previous month. A dash marks missing records.</p>
+    </div>
+    <div id="value-view" class="window-view" hidden>
+      <h3>Plan value</h3>
+      <p class="window-tip">Compare your monthly plan price with the estimated API value of recorded usage this month.</p>
+      <div class="compare-box">
+        <label>Provider<select id="value-provider"></select></label>
+        <label>Plan price per month (USD)<input id="plan" type="number" inputmode="decimal" min="0.01" step="0.01" value="20" /></label>
+        <output for="plan value-provider" id="ratio"></output>
+        <div id="price-bars"></div>
+      </div>
+      <p class="window-tip">Partial coverage can lower the estimate. Actual API charges stay separate.</p>
+    </div>
+    <div id="alerts-view" class="window-view" hidden>
+      <h3>History &amp; alerts</h3>
+      <p class="window-tip">Keep daily records on this Mac and choose when to get a notification. Try a sample alert below.</p>
+      <div class="compare-box">
+        <div class="switch" role="group" aria-label="Example notifications">
+          <button aria-pressed="true" data-alert="low">Low limit</button>
+          <button aria-pressed="false" data-alert="recap">Weekly recap</button>
+        </div>
+        <div class="sample-alert"><i data-lucide="bell"></i><b>Midas</b><span id="notification" aria-live="polite"></span></div>
+      </div>
+      <p class="window-tip">Export usage as CSV or JSON, or save an encrypted backup.</p>
+    </div>
+  </div>
+  <figcaption><i data-lucide="mouse-pointer-2"></i> Interactive preview <span>·</span> Illustrative data</figcaption>
+</figure>

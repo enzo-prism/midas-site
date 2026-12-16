@@ -1,5 +1,6 @@
 // Entry for the static content pages (provider trackers, providers, AI spend, 404). The homepage's
-// demo and canvas live in main.ts; these pages only need icons, analytics, and the sticky header.
+// demo stays in main.ts. The signal field is shared.
+import { mountSignal } from './signal';
 import './style.css';
 import './pages.css';
 import {
@@ -16,6 +17,8 @@ initAnalytics();
 inject({ beforeSend: event => (isInternalVisit() ? null : event) });
 initEngagement();
 initMobile();
+const field = document.querySelector<HTMLCanvasElement>('canvas.hero-glow');
+if (field) mountSignal(field);
 createIcons({ icons: {
   ArrowUpRight, ArrowDown, ArrowRight, Download, Gauge, Timer, Users, Coins, ShieldCheck, History, KeyRound, Terminal,
   FileText, Globe, Ticket, Layers, Receipt, ChartColumn, CircleSlash, Scale, Cpu, Plus, Pin, RefreshCcw, Crown,
@@ -32,3 +35,28 @@ const header = document.querySelector<HTMLElement>('.header-shell');
 const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
 window.addEventListener('scroll', syncHeader, { passive: true });
 syncHeader();
+
+// Keep the complete, indexable list in the HTML. Search stays on this device.
+const search = document.querySelector<HTMLInputElement>('#find-provider');
+if (search) {
+  const groups = document.querySelectorAll<HTMLElement>('.ptable');
+  const update = () => {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    for (const group of groups) {
+      const rows = [...group.querySelectorAll('li')];
+      for (const row of rows) {
+        row.hidden = !row.textContent!.toLowerCase().includes(query);
+        if (!row.hidden) count++;
+      }
+      const title = group.previousElementSibling as HTMLElement;
+      title.hidden = group.hidden = rows.every(row => row.hidden);
+      title.querySelector<HTMLElement>('span')!.hidden = !!query;
+    }
+    document.querySelector<HTMLElement>('.group-jump')!.hidden = !!query;
+    document.querySelector('output')!.textContent = count
+      ? count + (count === 1 ? ' provider' : ' providers') : 'No matches. Try a different provider or feature.';
+  };
+  search.oninput = update;
+  update();
+}

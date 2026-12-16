@@ -14,16 +14,16 @@
   <meta property="og:url" content="https://midas-ai.dev/cursor" />
   <meta property="og:title" content="Cursor Usage Tracker for Mac: Weekly Pool &amp; Spend | Midas" />
   <meta property="og:description" content="Track your Cursor usage limit, reset time, and spend in your Mac menu bar, including the shared weekly pool on unified plans. Free and open source." />
-  <meta property="og:image" content="https://midas-ai.dev/og.png?v=3" />
+  <meta property="og:image" content="https://midas-ai.dev/og.png?v=5" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Illustrative Midas Mac menu bar showing estimated AI spend, Codex weekly quota, and Claude usage limits." />
+  <meta property="og:image:alt" content="Illustrative Midas Mac Overview showing estimated API value, daily tokens, and remaining limits." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cursor Usage Tracker for Mac: Weekly Pool &amp; Spend | Midas" />
   <meta name="twitter:description" content="Track your Cursor usage limit, reset time, and spend in your Mac menu bar, including the shared weekly pool on unified plans. Free and open source." />
-  <meta name="twitter:image" content="https://midas-ai.dev/og.png?v=3" />
-  <meta name="twitter:image:alt" content="Illustrative Midas Mac menu bar showing estimated AI spend, Codex weekly quota, and Claude usage limits." />
+  <meta name="twitter:image" content="https://midas-ai.dev/og.png?v=5" />
+  <meta name="twitter:image:alt" content="Illustrative Midas Mac Overview showing estimated API value, daily tokens, and remaining limits." />
   <!-- @include head-icons -->
   <script type="application/ld+json" id="site-schema">
 {
@@ -48,7 +48,7 @@
         "@id": "https://midas-ai.dev/cursor#breadcrumb"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-14"
+      "dateModified": "2026-12-15"
     },
     {
       "@type": "BreadcrumbList",
@@ -94,16 +94,16 @@
 
 <main id="main">
   <section class="sub-hero" data-section="hero" aria-labelledby="hero-title">
-    <div class="hero-glow" aria-hidden="true"></div>
+    <canvas class="hero-glow" aria-hidden="true"></canvas>
     <div class="wrap">
       <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">MIDAS</a></li><li aria-current="page">CURSOR USAGE TRACKER</li></ol></nav>
       <div class="sub-hero-grid">
         <div>
-          <span class="kicker mono"><img src="/providers/cursor.svg" alt="" />CURSOR · FOR MAC</span>
+          <span class="kicker mono"><img class="preserve-color" src="/providers/grok-bot.png" alt="" />GROK BOT · CURSOR ACCOUNT</span>
           <h1 id="hero-title">Cursor usage tracker<br /><span>for your menu bar.</span></h1>
           <p class="lede">Choose Grok Bot in Midas to see your Cursor account’s remaining allowance, reset time, and spend. Your existing sign-in and history stay connected.</p>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED DEC 14, 2026 · MIDAS 0.58.2</p>
+          <p class="updated mono">UPDATED DEC 15, 2026 · MIDAS 0.58.2</p>
         </div>
         <figure class="pcard-wrap">
           <div class="pcard" aria-hidden="true">
@@ -112,9 +112,11 @@
               <li class="prow">
                 <div class="prow-head"><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><span>Grok Bot</span><b class="mono-digits">$42.80</b></div>
                 <div class="pbar"><span style="--fill:64%"></span></div>
-                <div class="prow-meta"><span>Total · 64% left</span><span>resets in 3d</span></div>
+                <div class="prow-meta"><span>First-party models · 64% left</span><span>resets in 9d</span></div>
                 <div class="pbar"><span style="--fill:88%"></span></div>
                 <div class="prow-meta"><span>Other Models · 88% left</span><span>resets in 9d</span></div>
+                <div class="pbar" style="--ink:#ff7f78"><span style="--fill:9%"></span></div>
+                <div class="prow-meta"><span>Grok Bot weekly · 9% left</span><span>resets in 1d 12h</span></div>
               </li>
             </ul>
           </div>
@@ -143,14 +145,14 @@
         <li><i data-lucide="globe"></i><b>Your browser session</b><span>Imports your cursor.com sign-in from your browser, or uses Cursor’s own sign-in flow.</span></li>
         <li><i data-lucide="key-round"></i><b>Keychain cache</b><span>Keeps that session in your Keychain, so it isn’t re-imported on every refresh.</span></li>
         <li><i data-lucide="file-text"></i><b>Usage feed</b><span>Reads tokens and cost from Cursor’s daily usage feed on unified plans, or per-request usage events on legacy plans.</span></li>
-        <li><i data-lucide="settings"></i><b>Manual cookie, if needed</b><span>Advanced: paste a Cookie header in Settings → Providers → Cursor.</span></li>
+        <li><i data-lucide="settings"></i><b>Manual cookie, if needed</b><span>Advanced: paste a Cookie header in Settings → Providers → Grok Bot.</span></li>
       </ul>
     </div>
     <div>
       <div class="section-head"><span class="eyebrow mono">03 / SET UP</span><h2 id="setup-title">Three steps.</h2></div>
       <ol class="step-list">
         <li><b>Download Midas</b><span>Unzip it and move it to Applications. Apple Silicon, macOS 14 or later.</span></li>
-        <li><b>Choose Cursor</b><span>Pick Cursor in onboarding. Midas opens Cursor’s existing browser sign-in.</span></li>
+        <li><b>Choose Grok Bot</b><span>Pick Grok Bot in onboarding. Midas opens Cursor’s existing browser sign-in.</span></li>
         <li><b>Put it in the menu bar</b><span>More → Menu-bar provider → Cursor, to see the weekly pool at a glance.</span></li>
       </ol>
     </div>

@@ -1,37 +1,38 @@
 # Midas
 
-> Midas is a free, open-source macOS menu-bar app that shows AI usage limits, reset times, and estimated AI spend at public API rates for Claude, Codex, Cursor, Gemini, and 50+ other AI providers. It is made by Prism, MIT-licensed, and runs on Apple Silicon Macs with macOS 14 or later.
+> Midas is a free, open-source macOS menu-bar app that shows AI usage limits, reset times, and estimated AI spend at public API rates across 53 providers including Claude, Codex, Grok Bot (Cursor), and Gemini. Available readings vary by provider. It is made by Prism, MIT-licensed, and runs on Apple Silicon Macs with macOS 14 or later.
 
 Key facts (current release: Midas 0.58.2, December 14, 2026):
 
-- Charts: The full window uses consistent colors for each provider. Hover over an estimate segment or a daily chart to inspect values. Click a segment to pin it.
+- Charts: The full window uses consistent colors for each provider. Hover over an estimate segment or a daily chart to inspect values. Click a segment to pin it. Overview shows seven days of token activity. Wide history tables include provider share bars.
 - Interaction: Click the crown to open Overview. Reduce Motion disables the crown glint and button movement while preserving hover and press highlights.
 - Price: free. No Midas account or subscription. Download from GitHub Releases.
 - Platform: native macOS app for Apple Silicon, macOS 14 Sonoma or later. No Windows or Linux app.
 - Distribution: Developer ID signed and Apple notarized; updates install in-app.
 - Claude: 5-hour and weekly limits with reset times, saved limit resets, separate personal and work accounts, and Claude Code spend estimated from local transcripts at Anthropic API rates. Verified Claude Ultra accounts show only the weekly limit because they have no 5-hour limit.
 - Codex (OpenAI): 5-hour and weekly limits, reset credits ("2 available · 1 usable now"), multiple OpenAI accounts, and Codex spend from local session logs at API rates.
-- Cursor: the shared weekly pool on unified plans (or monthly pools on legacy plans), extra usage on legacy plans, and spend from Cursor's own reported costs (the daily usage feed on unified plans, per-request usage events on legacy plans).
+- Grok Bot (Cursor): the shared weekly pool on unified plans (or monthly pools on legacy plans), extra usage on legacy plans, and spend from Cursor's own reported costs (the daily usage feed on unified plans, per-request usage events on legacy plans).
 - Gemini (new in 0.51.0): quota pinned to one Google account, rolling 5-hour and weekly limits when the source reports them, and Antigravity spend at Gemini API rates. 0.52.2 keeps rolling limits accurate across partial refreshes, remote fallbacks, and offline periods.
 - Suno and ElevenLabs (0.52.0): Suno monthly credits, downloads, and renewal from the signed-in Suno CLI; ElevenLabs usage from the signed-in ElevenLabs CLI, so no API key is needed. 0.52.1 keeps that CLI signed in when several usage checks run at once.
 - AI Spend is an estimate: recorded tokens priced at public API rates (Cursor usage is valued from Cursor's own reported costs). It is never a bill or a savings claim. Missing data is excluded and marked partial, never counted as $0. Billed API spend from an Anthropic Admin API key is labeled billed and kept separate. Currencies are never converted.
 - Privacy: Midas reads usage directly from each provider. It does not upload prompts or conversation text. Optional sync shares only numeric usage through the user's own private Tailscale hub or iCloud Drive folder.
 - Origin: Midas started as a fork of CodexBar by Peter Steinberger and is now developed and shipped separately by Prism.
-- Midas uses a monochrome design with Liquid Glass navigation on macOS 26 and opaque controls on earlier versions or with Reduce Transparency. Click the crown or the provider ring to open Overview. The provider breakdown shows shares of estimated API value when estimates cover the same period and currency and at least two providers have positive amounts.
+- The compact menu bar panel uses a monochrome design with low-limit and stale-data warnings. Midas uses Liquid Glass navigation on macOS 26 and opaque controls on earlier versions or with Reduce Transparency. Click the crown or the provider ring to open Overview. The provider breakdown shows shares of estimated API value when estimates cover the same period and currency and at least two providers have positive amounts.
 - The Cursor connection appears as Grok Bot in Midas. The account, history and sign-in at cursor.com stay the same. The standalone Grok provider remains separate.
 - Limits sorts accounts by next reset or remaining percentage. The full window adds search and an even pace per hour or day. Stale readings stay separate.
 - Monthly history compares recorded tokens and estimated spend across providers. Filter by provider and compare two weeks or months day by day. The current month compares matching days of the previous month. The dashboard spans daily through lifetime views as data accumulates.
+- Menu bar previews include Orbit, Ledger, Focus, Constellation, Minimal, Compact, and Live.
 - Value compares estimated API usage with monthly plan prices you enter. Billed charges stay separate. History & alerts offers local retention controls, encrypted backups, and CSV or JSON exports.
 - Supported providers: 53 in Midas 0.58.2. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
 
 ## Pages
 
-- [Midas home](https://midas-ai.dev/): Overview, interactive illustrative demo, release notes, and FAQ.
+- [Midas home](https://midas-ai.dev/): Interactive Usage, Limits, Overview and Monthly history demos with illustrative data, release notes, and FAQ.
 - [Claude usage tracker](https://midas-ai.dev/claude): Claude 5-hour and weekly limits, saved limit resets, accounts, and Claude Code spend.
 - [Codex usage tracker](https://midas-ai.dev/codex): Codex limits, reset credits, multiple OpenAI accounts, and spend.
 - [Cursor usage tracker](https://midas-ai.dev/cursor): Cursor's shared weekly pool, legacy pools, extra usage, and spend.
 - [Gemini usage tracker](https://midas-ai.dev/gemini): Gemini quota with account pinning, sources, and spend.
-- [Supported AI providers](https://midas-ai.dev/providers): All 53 providers and what Midas reads for each.
+- [Supported AI providers](https://midas-ai.dev/providers): Search all 53 providers and what Midas reads for each.
 - [AI spend estimates](https://midas-ai.dev/ai-spend): How Midas prices usage at public API rates, and the rules it follows.
 
 ## Download and source

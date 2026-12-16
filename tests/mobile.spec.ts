@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './browser';
 
 // Phones can't run Midas, so these checks emulate an iPhone: touch, a 390px screen, and its user agent.
 const iPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
@@ -113,4 +113,33 @@ test.describe('on a Mac', () => {
     await expect(page.locator('#site-nav')).toBeVisible();
     await expect(page.locator('.nav-pages')).toBeHidden();
   });
+});
+
+test('touch controls, small screens and the panel to window path', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await page.tap('#analytics-reject');
+  for (const width of [320,375,430]) {
+    await page.setViewportSize({width,height:800});
+    for (const view of ['limits','history','value','alerts','overview']) {
+      await page.tap('[data-view='+view+']');
+      const content = page.locator('#'+view+'-view');
+      await expect(content).toBeVisible();
+      expect(await content.evaluate(el=>el.scrollWidth-el.clientWidth),view+' at '+width).toBeLessThanOrEqual(1);
+      expect(await content.locator('button:visible').evaluateAll(buttons => buttons.filter(b=>{
+        const rect = b.getBoundingClientRect();
+        return rect.width < 44 || rect.height < 44;
+      }).map(b=>b.textContent)),view+' at '+width).toEqual([]);
+    }
+  }
+  await page.locator('.week button').first().tap();
+  await expect(page.locator('#daily-detail')).toContainText('Dec 6');
+  await page.locator('.share-legend button').nth(1).tap();
+  await expect(page.locator('#ring-label')).toContainText('$142.75');
+  await page.tap('[data-view=history]');
+  await page.tap('.mini-ring');
+  await expect(page.locator('#overview-view')).toBeInViewport();
+  await page.tap('[data-view=value]');
+  await page.selectOption('#value-provider','claude');
+  await expect(page.locator('#ratio')).toHaveText('7.14× plan price');
 });

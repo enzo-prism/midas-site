@@ -1,0 +1,40 @@
+<figure class="stage-wrap" id="product">
+  <div class="stage is-filled" id="stage">
+    <div class="menubar mono-digits">
+      <button class="orbit-item" id="orbit-item" aria-expanded="true" aria-controls="panel" aria-label="Toggle the illustrative Midas panel">
+        <span id="orbit-spend">$391</span><span class="orbit-ring" style="--pct:72"><img src="/providers/codex.svg" alt="" /></span>
+      </button>
+      <i data-lucide="battery-full"></i><i data-lucide="wifi"></i><i data-lucide="search"></i><i data-lucide="toggle-right"></i><span>Tue 9:41 AM</span>
+    </div>
+    <div class="panel is-open" id="panel">
+      <div class="panel-head">
+        <a href="#features" data-open="overview" title="Open Overview" aria-label="Midas — open Overview">
+          <svg width="19" height="16" viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M0 1h2v2h2v2h2V3h2V1h2v2h2v2h2V3h2V1h2v10H0zm2 12h14v2H2z"/></svg>Midas
+        </a>
+        <div class="switch" role="group" aria-label="Menu bar panel">
+          <button aria-pressed="true" data-panel="usage">Usage</button>
+          <button aria-pressed="false" data-panel="limits">Limits</button>
+        </div>
+        <span class="tools" aria-hidden="true"><i data-lucide="rotate-cw"></i><i data-lucide="settings"></i><i data-lucide="ellipsis"></i></span>
+      </div>
+      <div id="usage">
+        <div class="panel-total">
+          <div class="panel-total-top">Estimated API value
+            <button class="period-button" id="period-button" aria-label="Change the demo spend period"><span id="period-name">This month</span><i data-lucide="chevron-down"></i></button>
+          </div>
+          <div class="panel-amount" id="panel-total">$391.35</div>
+          <div class="panel-tokens"><span id="panel-tokens">184.2M</span> recorded tokens</div>
+          <a class="mini-ring" href="#features" data-open="overview" aria-label="Open the provider breakdown in Overview"><svg viewBox="0 0 120 120" aria-hidden="true"></svg><b></b></a>
+        </div>
+        <ul class="panel-rows" id="usage-rows"></ul>
+      </div>
+      <div id="limits" hidden></div>
+      <div class="panel-foot">
+        <span><i data-lucide="monitor"></i> Usage on this Mac</span>
+        <a href="#features" data-open="history"><i data-lucide="chart-column"></i> Monthly history</a>
+        <a href="#features" data-open="limits" hidden><i data-lucide="history"></i> Open limits</a>
+      </div>
+    </div>
+  </div>
+  <figcaption class="demo-disclaimer"><i data-lucide="mouse-pointer-2"></i> Interactive preview <span>·</span> Illustrative data</figcaption>
+</figure>

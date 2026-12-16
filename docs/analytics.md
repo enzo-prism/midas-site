@@ -23,7 +23,7 @@ Enhanced measurement is enabled for outbound clicks, scrolls, file downloads, an
 
 ## Engagement events
 
-`src/engagement.ts` and the demo handlers in `src/main.ts` send these GA4 events through `trackEvent()`, which does nothing before opt-in, on localhost or on previews. Parameters are fixed page labels, never visitor data.
+`src/engagement.ts` and the demo handlers in `src/main.ts` and `src/demo.ts` send these GA4 events through `trackEvent()`, which does nothing before opt-in, on localhost or on previews. Parameters are fixed page labels, never visitor data.
 
 | Event | Parameters | When |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Enhanced measurement is enabled for outbound clicks, scrolls, file downloads, an
 | `section_view` | `section` | Once per page view, when a `data-section` block has stayed in the upper half of the viewport for one second in a visible tab, so sections a smooth nav jump scrolls past are not counted: hero, providers, features, menubar, sync, trust, updates, faq, download. Sections seen before opt-in are sent at opt-in. |
 | `faq_open` | `question` | A FAQ answer is expanded. |
 | `send_to_mac` | `cta_location`, `method` | On a phone or other non-Mac, a Send to my Mac button is used. `method`: share (share sheet opened and not dismissed), copy (link copied), manual (both failed; a toast shows the address). Dismissing the share sheet sends nothing. These clicks send no `cta_click` and no `file_download`; the "or download the ZIP here" link under them is a normal download with `cta_location` ending in `_direct`. |
-| `demo_interact` | `control`, `choice` | A visitor uses a demo control: menu_bar (open/close), period, chart_metric, menu_bar_mode, spend_privacy (on/off). The autoplaying recording never sends it. |
+| `demo_interact` | `control`, `choice` | Visitor actions on menu_bar, period, panel, window, sort_limits, provider_share, chart_metric, menu_bar_mode or spend_privacy. Automatic previews, search terms and plan prices stay out of these events. |
 
 New links that matter get `data-cta` and `data-cta-location`; new page sections get `data-section`. To report on the parameters in GA4, register event-scoped custom dimensions for `cta`, `cta_location`, `section`, `control`, `choice` and `question` (Admin → Custom definitions). Until they are registered, the events count but their parameters are not reportable.
 
@@ -53,7 +53,7 @@ Sitemap submission and read-back succeeded: one web URL, fetched by Google. URL 
 
 ## Verify and maintain
 
-Run `pnpm build` and all browser tests before pushing main; the tests expect a running `pnpm preview` on port 4173 unless `BASE_URL` is set. Consent tests proxy local source under the canonical origin and stub the Google tag and Vercel's analytics script, preventing test traffic. They check default blocking, refusal persistence, one tag/config, expiry, withdrawal/cookie removal, preview exclusion, the engagement events, the Vercel download event and the internal-traffic flag. For public smoke tests, run `BASE_URL=https://midas-ai.dev pnpm test`; tests similarly stub Google.
+The shared browser test fixture intercepts analytics scripts on local and production runs. Run `pnpm build` and all browser tests before pushing main. The tests expect a running `pnpm preview` on port 4173 unless `BASE_URL` is set. Consent tests proxy local source under the canonical origin and stub the Google tag and Vercel's analytics script, preventing test traffic. They check default blocking, refusal persistence, one tag/config, expiry, withdrawal/cookie removal, preview exclusion, the engagement events, the Vercel download event and the internal-traffic flag. For public smoke tests, run `BASE_URL=https://midas-ai.dev pnpm test`; tests similarly stub Google.
 
 After deployment, use a real browser to opt in and click the actual app ZIP link once, then verify page_view and file_download in the dedicated GA4 Realtime report. Do not count this verification visit as a customer conversion. Google reports can lag; absence immediately after an event is not proof of failure. GSC performance data and the GA4 Search Console reports need additional processing. Keep website analytics separate from the private Midas usage hub.
 

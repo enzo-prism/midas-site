@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './browser';
 
 // Search and answer-engine contract for every indexable page. Runs against the dev server or,
 // with BASE_URL=https://midas-ai.dev, against production.
@@ -197,3 +197,18 @@ for (const width of [390, 320]) {
     }
   });
 }
+
+test('provider search recognizes the shared Cursor account and restores all groups', async ({ page }) => {
+  await page.goto('/providers');
+  const search = page.getByRole('searchbox');
+  await search.fill('cursor');
+  await expect(page.locator('.ptable li:visible h3')).toHaveText('Grok Bot');
+  await search.fill('xyzxyz');
+  await expect(page.locator('output')).toContainText('No matches');
+  await search.clear();
+  await expect(page.locator('.ptable li:visible')).toHaveCount(53);
+  for (const section of await page.locator('.group-title').all()) {
+    const actual = await section.evaluate(title => title.nextElementSibling!.childElementCount);
+    await expect(section.locator('span')).toContainText(actual + ' ·');
+  }
+});

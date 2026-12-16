@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './browser';
 
 const errors = new WeakMap<Page, string[]>();
 test.beforeEach(async ({ page }) => {
@@ -20,7 +20,7 @@ test('the site is dark only, even when the system prefers light', async ({ page 
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
 });
 
-test('hero panel provider spends always sum to the illustrative total in both periods', async ({ page }) => {
+test('panel provider spends always sum to the illustrative total in both periods', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   const panel = page.locator('#panel');
@@ -29,6 +29,8 @@ test('hero panel provider spends always sum to the illustrative total in both pe
     if (period !== 'This month') await page.getByRole('button', { name: 'Change the demo spend period' }).click();
     await expect(page.locator('#period-name')).toHaveText(period);
     await expect(page.locator('#panel-total')).toHaveText(total);
+    await expect(page.locator('#overview-total')).toHaveText(total);
+    expect(await page.locator('.tile-name b').allTextContents()).toEqual(await page.locator('[data-spend]').allTextContents());
     await expect(page.locator('#orbit-spend')).toHaveText(orbit);
     const parts = await page.locator('[data-spend]').allTextContents();
     expect(parts).toHaveLength(4);
@@ -43,10 +45,12 @@ test('hero panel provider spends always sum to the illustrative total in both pe
   await expect(page.locator('[data-row="meta"]')).toContainText('no reported limit');
 });
 
-test('hero plays like a screen recording, and a visitor can take over', async ({ page }) => {
+test('visible menu bar previews another period until the visitor takes over', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload();
   const stage = page.locator('#stage');
+  await expect(stage).not.toHaveClass(/is-playing/);
+  await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveClass(/is-playing/);
   await expect(page.locator('#panel')).toHaveClass(/is-open/, { timeout: 6000 });
   await expect(page.locator('#period-name')).toHaveText('Last 30 days', { timeout: 10000 });
@@ -91,21 +95,21 @@ test('navigation covers every section and reveals content on scroll', async ({ p
   for (const href of await links.evaluateAll(anchors => anchors.map(a => a.getAttribute('href')!))) {
     await expect(page.locator(href)).toHaveCount(1);
   }
-  await expect(page.locator('#features [data-reveal]').first()).toHaveCSS('opacity', '0');
+  await expect(page.locator('#insights [data-reveal]').first()).toHaveCSS('opacity', '0');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Updates' }).click();
-  await expect.poll(async () => page.locator('#features [data-reveal]:not(.in-view)').count()).toBe(0);
+  await expect.poll(async () => page.locator('#insights [data-reveal]:not(.in-view)').count()).toBe(0);
   await page.locator('#download').scrollIntoViewIfNeeded();
   await expect.poll(async () => page.locator('[data-reveal]:not(.in-view)').count()).toBe(0);
   await expect(page.locator('.header nav a[aria-current="true"]')).toHaveCount(1);
 });
 
 test('feature bento keeps its live components honest', async ({ page }) => {
-  const features = page.locator('#features');
+  const features = page.locator('#insights');
   await features.scrollIntoViewIfNeeded();
   await expect(features).toContainText('ESTIMATE ≠ YOUR BILL');
   await expect(features).toContainText('5-hour and weekly limits');
-  await expect(features).toContainText('First-party models');
-  await expect(features).toContainText('Grok Bot');
+  await expect(page.locator('#tiles')).toContainText('First-party models');
+  await expect(page.locator('#tiles')).toContainText('Grok Bot');
   const bot = page.locator('[data-row="cursor"] .prow-head');
   await expect(bot).toContainText('Grok Bot');
   await expect(bot.locator('img')).toHaveAttribute('src', '/providers/grok-bot.png');
@@ -114,17 +118,76 @@ test('feature bento keeps its live components honest', async ({ page }) => {
   await expect(features).toContainText('Billed stays separate');
   await expect(features).toContainText('Liquid Glass on macOS 26');
   await expect(page.locator('i[data-lucide]')).toHaveCount(0);
-  // The share bar's providers add up to the headline total.
-  const legend = await page.locator('.share-legend li').allTextContents();
+  // Both the provider values and the rounded percentages reconcile with the Overview.
+  const percentages = await page.locator('.share-legend b').allTextContents();
+  expect(percentages.reduce((sum, item) => sum + money(item), 0)).toBeCloseTo(100, 0);
+  const legend = await page.locator('.tile-name b').allTextContents();
   expect(legend.reduce((sum, item) => sum + money(item), 0)).toBeCloseTo(391.35, 2);
-  // Months without records render as unavailable, never as a zero-height bar.
+  // Prior days without records stay unavailable rather than showing a zero amount.
+  await page.locator('[data-view="history"]').click();
   await page.locator('#chart').scrollIntoViewIfNeeded();
   await expect(page.locator('#chart .col')).toHaveCount(12);
   await expect(page.locator('#chart .col.missing')).toHaveCount(2);
-  const before = await page.locator('#chart .col.now i').first().evaluate(element => element.style.height);
+  const before = await page.locator('#chart .col[aria-pressed="true"] i').first().evaluate(element => element.style.height);
   await page.getByRole('button', { name: 'Tokens', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Tokens', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => page.locator('#chart .col.now i').first().evaluate(element => element.style.height)).not.toBe(before);
+  await expect.poll(() => page.locator('#chart .col[aria-pressed="true"] i').first().evaluate(element => element.style.height)).not.toBe(before);
+});
+
+test('the crown opens Overview and a pinned share follows the active period', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#analytics-reject').click();
+  await page.locator('.panel-head a').click();
+  const codex = page.locator('.share-legend button').first();
+  await codex.click();
+  await page.mouse.move(10, 10);
+  await expect(codex).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#ring-label')).toContainText('47.6%');
+  await page.locator('#period-button').click();
+  await expect(page.locator('#overview-total')).toHaveText('$633.45');
+  await expect(page.locator('#ring-label')).toContainText('48.9%');
+  await codex.click();
+  await expect(codex).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('#ring-label')).toContainText('$309.75');
+});
+
+test('limits follow the selected order and can be filtered by account', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#analytics-reject').click();
+  await page.locator('[data-panel="limits"]').click();
+  const first = page.locator('#limits .limit-row').first();
+  await expect(first).toContainText('Claude');
+  await page.getByRole('button', {name:'Least left'}).click();
+  await expect(first).toContainText('Grok Bot weekly');
+  await page.getByRole('button', {name:'Most left'}).click();
+  await expect(first).toContainText('88% left');
+  await page.locator('[data-open="limits"]').click();
+  const filter = page.getByRole('searchbox');
+  await filter.fill('Personal');
+  await expect(page.locator('#limits-view .limit-row')).toHaveCount(1);
+  await expect(page.locator('#limits-view .limit-row')).toContainText('24.0% / day');
+  await filter.fill('No such account');
+  await expect(page.getByRole('status').filter({hasText:'No matching limits'})).toBeVisible();
+});
+
+test('monthly history filters daily comparisons and preserves gaps', async ({ page }) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('#analytics-reject').click();
+  await page.locator('.panel-foot [data-open="history"]').click();
+  await page.locator('#chart button').nth(2).click();
+  const day = page.locator('#day-detail');
+  await expect(day).toContainText('Nov 3 · —');
+  const combined = await day.innerText();
+  await page.locator('#history-provider').selectOption('codex');
+  await expect(day).not.toHaveText(combined);
+  await page.locator('[data-metric="tokens"]').click();
+  await expect(day).toContainText('M tokens');
+  await expect(day).toContainText('Nov 3 · —');
+  await page.locator('[data-view=value]').click();
+  await page.locator('#plan').fill('100');
+  await expect(page.locator('#ratio')).toContainText('1.86×');
+  await page.locator('#plan').fill('0');
+  await expect(page.locator('#ratio')).toContainText('positive');
 });
 
 test('DGX Spark names its rate basis and loads the NVIDIA mark unfiltered', async ({ page }) => {
@@ -145,7 +208,7 @@ test('DGX Spark names its rate basis and loads the NVIDIA mark unfiltered', asyn
 test('menu-bar modes switch by click and keyboard, with privacy masking', async ({ page }) => {
   await page.locator('#menubar').scrollIntoViewIfNeeded();
   const view = page.locator('#mode-view');
-  for (const [mode, caption] of [['Ledger', 'Just the number'], ['Focus', 'remaining quota'], ['Constellation', 'A dash when'], ['Orbit', 'weekly allowance']]) {
+  for (const [mode, caption] of [['Ledger', 'Just the number'], ['Focus', 'remaining quota'], ['Constellation', 'A dash when'], ['Minimal', 'Only the amount'], ['Compact', 'monthly change'], ['Live', 'two provider readings'], ['Orbit', 'weekly allowance']]) {
     await page.getByRole('tab', { name: new RegExp(`^${mode}`) }).click();
     await expect(view).toHaveAttribute('data-mode', mode.toLowerCase());
     await expect(page.locator('#mode-caption')).toContainText(caption);
@@ -173,11 +236,11 @@ test('FAQ supports keyboard expansion and closing', async ({ page }) => {
   await expect(privacy).toContainText('login credentials are never synced');
 });
 
-for (const width of [1440, 390, 320]) {
+for (const width of [1440, 1024, 390, 320]) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     const dimensions = await page.evaluate(() => ({
-      content: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth,
+      content: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth), viewport: document.documentElement.clientWidth,
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -264,8 +327,8 @@ test('canonical domain, Search Console tag, and sync claims', async ({ page }) =
 
 
 test('search metadata describes the app consistently without billing claims', async ({ page }) => {
-  const title = 'Midas — AI Usage Tracker for Mac | Claude, Codex & Cursor';
-  const description = 'Track Claude, Codex, Cursor, and Gemini usage limits, resets, and estimated AI spend in your Mac menu bar. Free, open source, with optional private sync.';
+  const title = 'Midas — AI Usage Tracker for Mac | Claude, Codex & Grok Bot';
+  const description = 'See Claude, Codex, Grok Bot, and Gemini limits and reset times in your Mac menu bar. Compare API value and daily usage with free, open-source Midas.';
   await expect(page).toHaveTitle(title);
   await expect(page.locator('title')).toHaveCount(1);
   await expect(page.locator('meta[name="description"]')).toHaveCount(1);
@@ -277,10 +340,10 @@ test('search metadata describes the app consistently without billing claims', as
     await expect(page.locator(selector)).toHaveAttribute('content', description);
   }
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toContainText('Your AI usage.');
+  await expect(page.locator('h1')).toHaveText('Get more from every token.');
   await expect(page.locator('.lede')).toContainText('Mac’s menu bar');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow, max-image-preview:large');
-  await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute('content', /Illustrative Midas Mac menu bar/);
+  await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute('content', /Illustrative Midas Mac Overview/);
 });
 
 test('structured app data matches the visible free signed Mac download', async ({ page }) => {
@@ -318,4 +381,66 @@ test('robots and sitemap reference the canonical homepage', async ({ request, pa
   const modified = graph.find((entity: { '@type'?: string }) => entity['@type'] === 'WebPage')?.dateModified;
   expect(modified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   expect(xml).toContain(`<lastmod>${modified}</lastmod>`);
+});
+
+test('ring hover, pin, clear and accessible provider key stay in sync', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.click('#analytics-reject');
+  const ring = page.locator('.share-ring');
+  await ring.scrollIntoViewIfNeeded();
+  const box = (await ring.boundingBox())!;
+  const arc = {x:box.width*.11, y:box.height*.67};
+  await ring.hover({position:arc});
+  const label = page.locator('#ring-label');
+  await expect(label).toContainText('$142.75');
+  await ring.click({position:arc});
+  await page.mouse.move(10,10);
+  const pinned = page.locator('.share-legend [aria-pressed=true]');
+  await expect(pinned).toContainText('Claude');
+  await expect(label).toContainText('36.5%');
+  await page.click('#overview-period');
+  await expect(label).toContainText('$221.30');
+  await pinned.press('Enter');
+  await expect(pinned).toHaveCount(0);
+  await page.click('[data-view=alerts]');
+  await page.click('[data-alert=recap]');
+  await expect(page.locator('#notification')).toContainText('104.7M');
+  await page.click('.app-name');
+  await expect(page.locator('#overview-view')).toBeVisible();
+});
+
+test('daily history and Overview have the same values for all seven days', async ({page}) => {
+  await page.click('#analytics-reject');
+  const labels = await page.locator('.week button').evaluateAll(buttons => buttons.map(b=>b.getAttribute('aria-label')!));
+  expect(labels).toHaveLength(7);
+  await page.click('[data-view=history]');
+  await page.click('[data-metric=tokens]');
+  for (const [i,label] of labels.entries()) {
+    await page.locator('.col').nth(i+5).click();
+    await expect(page.locator('#day-detail')).toContainText(label.replace(', ', ' · '));
+  }
+  await expect(page.locator('#history-mix .pbar')).toHaveCount(4);
+  await page.selectOption('#history-provider','codex');
+  await expect(page.locator('#history-mix')).toContainText('47.9%');
+});
+
+test('hero signal field suspends off screen and with reduced motion', async ({page}) => {
+  const pixel = () => page.locator('.signal').evaluate((canvas:HTMLCanvasElement) => {
+    const image = canvas.getContext('2d')!.getImageData(0,0,Math.min(360, canvas.width),canvas.height);
+    return image.data.reduce((sum,n)=>sum+n,0);
+  });
+  const start = await pixel();
+  await expect.poll(pixel).not.toBe(start);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForTimeout(200);
+  const frozen = await pixel();
+  expect(frozen).toBeGreaterThan(0);
+  await page.waitForTimeout(250);
+  expect(await pixel()).toEqual(frozen);
+  await page.locator('#faq').scrollIntoViewIfNeeded();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.waitForTimeout(250);
+  const paused = await pixel();
+  await page.waitForTimeout(250);
+  expect(await pixel()).toEqual(paused);
 });

@@ -89,11 +89,15 @@ To add a page:
 
 ## Current metadata contract
 
-- Homepage:
-  - Title: **Midas — AI Usage Tracker for Mac | Claude, Codex & Cursor**.
-  - Description: **Track Claude, Codex, Cursor, and Gemini usage limits, resets, and estimated AI spend
-    in your Mac menu bar. Free, open source, with optional private sync.**
-  - H1: **Your AI usage. One glance.**
+The homepage pairs the headline **Get more from every token.** with the interactive Midas Overview.
+The page title is **Midas — AI Usage Tracker for Mac | Claude, Codex & Grok Bot**.
+The current description reads “See Claude, Codex, Grok Bot, and Gemini limits and reset times in your Mac menu bar. Compare API value and daily usage with free, open-source Midas.”
+
+Use the Grok Bot name in app examples and keep `/cursor` for people searching by the shared account name.
+The social image uses the same sample data as Overview. Regenerate it with `node docs/render-og.mjs`
+while Vite runs on port 4174. Update the image URL version and alt text across all seven pages,
+including the homepage ImageObject.
+
 - Every indexable page:
   - has one H1;
   - has a title of 20–62 characters that contains “Midas”, and a description of 110–160 characters;
@@ -110,7 +114,7 @@ To add a page:
 
 ## Validation
 
-`pnpm build` checks TypeScript and the Vite output. `pnpm test` runs 43 browser checks.
+`pnpm build` checks TypeScript and the Vite output. `pnpm test` runs 59 browser checks.
 
 For every indexable page, `tests/pages.spec.ts` checks:
 
