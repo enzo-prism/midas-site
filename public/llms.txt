@@ -2,7 +2,7 @@
 
 > Midas is a free, open-source macOS menu-bar app that shows AI usage limits, reset times, and estimated AI spend at public API rates across 53 providers including Claude, Codex, Grok Bot (Cursor), and Gemini. Available readings vary by provider. It is made by Prism, MIT-licensed, and runs on Apple Silicon Macs with macOS 14 or later.
 
-Key facts (current release: Midas 0.59.0, December 17, 2026):
+Key facts (current release: Midas 0.60.0, December 18, 2026):
 
 - In Overview, pin a provider and a day to inspect recorded tokens or estimated value. The next reset opens the account limits. Muse appears under Meta with its blue M icon.
 - Charts: The full window uses consistent colors for each provider. Hover over an estimate segment or a daily chart to inspect values. Click a segment to pin it. Overview shows seven days of token activity. Wide history tables include provider share bars.
@@ -18,13 +18,13 @@ Key facts (current release: Midas 0.59.0, December 17, 2026):
 - AI Spend is an estimate: recorded tokens priced at public API rates (Cursor usage is valued from Cursor's own reported costs). It is never a bill or a savings claim. Missing data is excluded and marked partial, never counted as $0. Billed API spend from an Anthropic Admin API key is labeled billed and kept separate. Currencies are never converted.
 - Privacy: Midas reads usage directly from each provider. It does not upload prompts or conversation text. Optional sync shares only numeric usage through the user's own private Tailscale hub or iCloud Drive folder.
 - Origin: Midas started as a fork of CodexBar by Peter Steinberger and is now developed and shipped separately by Prism.
-- The compact panel combines original app icons and neutral meters with low-limit and stale-data warnings. Midas uses Liquid Glass navigation on macOS 26 and opaque controls on earlier versions or with Reduce Transparency. Click the crown or the provider ring to open Overview. The provider breakdown shows shares of estimated API value when estimates cover the same period and currency and at least two providers have positive amounts.
+- The compact panel shows original app icons, a gold segmented meter for one pinned account, the next reset and stale-data warnings. Use Change to pin an account without switching sign-ins. Midas uses Liquid Glass navigation on macOS 26 and opaque controls on earlier versions or with Reduce Transparency. Click the crown to open Overview. The provider breakdown shows shares of estimated API value when estimates cover the same period and currency and at least two providers have positive amounts.
 - The Cursor connection appears as Grok Bot in Midas. The account, history and sign-in at cursor.com stay the same. The standalone Grok provider remains separate.
 - Limits sorts accounts by next reset or remaining percentage. The full window shows an even pace per day for 24 hours or more and per hour for 1 to under 24 hours. Under one hour or without a known reset, it omits the pace. Stale readings stay separate.
 - Monthly history compares recorded tokens and estimated spend across providers. Filter by provider and compare two weeks or months day by day. The current month compares matching days of the previous month. The dashboard spans daily through lifetime views as data accumulates.
-- Menu bar previews include Orbit, Ledger, Focus, Constellation, Minimal, Compact, and Live.
+- Menu bar previews include Orbit, Crown, Ledger, Focus, Constellation, Minimal, Compact, and Live. Constellation can show three providers. Presentation mode masks amounts and account names in the Midas item and panel until Reveal or quit. Other windows, notifications and Legacy icons are outside its scope.
 - Value divides this month’s complete USD API estimate by the monthly plan price. Partial estimates have no ratio. Billed charges stay separate. History & alerts offers local retention controls, encrypted backups, and CSV or JSON exports.
-- Supported providers: 53 in Midas 0.59.0. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
+- Supported providers: 53 in Midas 0.60.0. Guided setup covers Codex, Claude, Grok Bot, Gemini, and Meta.
 
 ## Pages
 
@@ -44,10 +44,10 @@ Key facts (current release: Midas 0.59.0, December 17, 2026):
 
 ## Download and source
 
-- [Download Midas 0.59.0 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.59.0-midas.1/Midas-0.59.0-macos-arm64.zip)
+- [Download Midas 0.60.0 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.60.0-midas.1/Midas-0.60.0-macos-arm64.zip)
 - [Source code on GitHub](https://github.com/enzo-prism/midas)
 - [Release notes](https://github.com/enzo-prism/midas/releases)
-- [Setup guide](https://github.com/enzo-prism/midas/blob/v0.59.0-midas.1/docs/MIDAS_SETUP.md)
+- [Setup guide](https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_SETUP.md)
 
 ## Optional
 

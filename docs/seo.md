@@ -1,6 +1,6 @@
 # Midas SEO, AEO, and release metadata
 
-## December 17, 2026 — Midas 0.59.0
+## December 18, 2026 — Midas 0.60.0
 
 The home page, four tracker pages, provider directory, pricing explainer and three guides
 give the site ten indexable URLs. Each guide addresses a task that spans providers.
@@ -9,7 +9,7 @@ give the site ten indexable URLs. Each guide addresses a task that spans provide
 - [Token history](../token-usage.html) covers daily activity, exports and missing data. Recorded tokens and remaining quota have different sources.
 - [Multiple accounts](../multiple-accounts.html) describes how to keep sign-ins separate and combine usage across Macs.
 
-Keep answers close to the evidence. The tracker pages link to their provider documentation at the released tag, while the guides link to sections of the [setup guide](https://github.com/enzo-prism/midas/blob/v0.59.0-midas.1/docs/MIDAS_SETUP.md). Check source anchors when upgrading. The Claude table distinguishes weekly and shorter windows. The Cursor table distinguishes plan types. Preserve the shared Cursor and Grok Bot identity and keep standalone Grok separate.
+Keep answers close to the evidence. The tracker pages link to their provider documentation at the released tag, while the guides link to sections of the [setup guide](https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_SETUP.md). Check source anchors when upgrading. The Claude table distinguishes weekly and shorter windows. The Cursor table distinguishes plan types. Preserve the shared Cursor and Grok Bot identity and keep standalone Grok separate.
 
 Use `data-nosnippet` on the divs or spans containing illustrative dashboard values, consent copy and answer permalinks. Leave explanatory text, methodology and answers available. The HTML contains the substantive text even when the visitor disables JavaScript.
 
@@ -29,7 +29,7 @@ Changes:
 
 - **Six indexable content pages.**
   - `/claude`, `/codex`, `/cursor` and `/gemini`.
-  - `/providers`: all 53 providers in the source at `v0.59.0-midas.1`.
+  - `/providers`: all 53 providers in the source at `v0.60.0-midas.1`.
   - `/ai-spend`: how estimates are calculated and the rules they follow.
 
   Each page has a unique title and description, a self-referencing canonical, Open Graph and Twitter
