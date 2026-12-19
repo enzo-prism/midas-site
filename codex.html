@@ -23,9 +23,10 @@
         <div>
           <span class="kicker mono"><img src="/providers/codex.svg" alt="" />CODEX · FOR MAC</span>
           <h1 id="hero-title">Codex usage tracker <br /><span>for your menu bar.</span></h1>
-          <p class="lede">Connect your OpenAI account in Midas and open Limits. Compare the Codex session and weekly allowances. Reset credits appear separately, with “usable now” only when a credit applies.</p>
+          <p class="lede">Check Codex usage in the ChatGPT dashboard or run <code>/status</code> in the Codex CLI. Midas shows your 5-hour and weekly limits, reset times and available reset credits for each connected account.</p>
+          <nav class="guide-links" aria-label="On this page"><a href="#codex-credits">Read reset credits ↓</a><a href="#setup-title">Set up Codex ↓</a></nav>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
         <figure class="pcard-wrap">
           <div class="pcard" data-nosnippet aria-hidden="true">
@@ -64,6 +65,19 @@
     </div>
   </section>
 
+  <section class="wrap answer-table" id="codex-credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Can I use a Codex reset credit now?</h2>
+    <p class="answer-intro">Look for “usable now” beside the available count. A scheduled reset has its own countdown. Changing your spend period won’t change either reading.</p>
+    <table aria-labelledby="credits-title">
+      <thead><tr><th scope="col">Midas label</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Available</th><td>OpenAI reports credits on this account.</td><td>Open account details to check expiry and which limits qualify.</td></tr>
+        <tr><th scope="row">Usable now</th><td>At least one credit applies to a current limit.</td><td>Match the account and limit before deciding whether to wait for its reset.</td></tr>
+        <tr><th scope="row">Unavailable</th><td>The source supplied no count. The balance could still be positive.</td><td>Check the connection. A reading marked “last known” needs a refresh.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <section class="wrap sub-section split" data-section="sources" aria-labelledby="sources-title">
     <div>
       <div class="section-head"><span class="eyebrow mono">02 / HOW IT READS</span><h2 id="sources-title">Where Codex <span>usage comes from.</span></h2></div>
@@ -79,7 +93,7 @@
       <ol class="step-list">
         <li><b>Download Midas</b><span>Unzip it and move it to Applications. Apple Silicon, macOS 14 or later.</span></li>
         <li><b>Connect Codex</b><span>Pick Codex in onboarding and connect your OpenAI accounts. Each gets its own connection.</span></li>
-        <li><b>Choose the menu-bar account</b><span>More → Menu-bar provider → Codex → account. Its weekly limit drives the menu-bar ring.</span></li>
+        <li><b>Choose the menu-bar account</b><span>In the panel, choose Pinned in menu bar → Change and select the Codex account to follow. Its weekly or monthly limit drives the ring.</span></li>
       </ol>
     </div>
   </section>
@@ -87,17 +101,19 @@
   <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><span class="eyebrow mono">04 / QUESTIONS</span><h2 id="faq-title">Codex usage, <br /><span>answered.</span></h2></div>
     <div class="faq-items">
+      <details><summary>Why can I see Codex tokens but no dollar estimate?<i data-lucide="plus"></i></summary><p>Automatic cloud estimates in Midas need a recent sample of priced local sessions. Without one, Midas can still show recorded tokens. Check Codex estimate options for a custom blended rate or a tokens-only view. <a href="/ai-spend">See how estimates work</a>.</p></details>
+      <details><summary>Where can I check Codex usage without Midas?<i data-lucide="plus"></i></summary><p>Open the <a href="https://chatgpt.com/codex/settings/usage">Codex usage dashboard</a> for your ChatGPT account or run <code>/status</code> in the Codex CLI. Compare the same account and the same 5-hour or weekly window. For API organization costs, use the separate <a href="/providers#provider-openai">OpenAI connection</a>.</p></details>
       <details><summary>Can I see Codex tokens for more than 30 days?<i data-lucide="plus"></i></summary><p>Codex cloud supplies up to 30 days. The Midas archive can keep earlier daily records it has already collected. Local session coverage depends on the files on this Mac. <a href="/token-usage#coverage">Check token history coverage</a>.</p></details>
       <details><summary>How do I check my Codex usage limits on a Mac?<i data-lucide="plus"></i></summary><p>Midas keeps your Codex 5-hour and weekly limits in the Mac menu bar, each with the percentage left and its reset time, so you can check them without opening ChatGPT settings.</p></details>
       <details><summary>What are Codex reset credits in Midas?<i data-lucide="plus"></i></summary><p>Midas headlines how many Codex reset credits an account holds, for example “2 available”, and adds “1 usable now” when OpenAI reports credits that apply to your current limits. Expiry dates appear in account details.</p></details>
-      <details><summary>Why does a credit show as available but not usable now?<i data-lucide="plus"></i></summary><p>OpenAI reports zero applicable credits whenever no limit currently needs a reset. Midas keeps both numbers, so credits you hold never disappear from view.</p></details>
-      <details><summary>Can I track several Codex accounts?<i data-lucide="plus"></i></summary><p>Yes. Connect each OpenAI account separately from the Codex CLI login, label them, and pick which one drives the menu-bar ring. Each account’s quota, credits, and history stay with that account.</p></details>
+      <details><summary>Why does a credit show as available but not usable now?<i data-lucide="plus"></i></summary><p>An available credit belongs to the account. Midas adds “usable now” only when OpenAI reports that a credit applies to a current limit. Check the same account’s details for expiry and applicability.</p></details>
+      <details><summary>Can I track several Codex accounts?<i data-lucide="plus"></i></summary><p>Yes. Connect each OpenAI account separately from the Codex CLI login, label them, and pick which one drives the menu-bar ring. Quotas and reset credits stay separate. Switching the pinned account leaves <a href="/multiple-accounts#separation">local session history</a> in place.</p></details>
       <details><summary>Which Codex limit drives the menu-bar ring?<i data-lucide="plus"></i></summary><p>The weekly limit of the account you choose, or its monthly allowance when there is no weekly window. The 5-hour session limit never drives the ring.</p></details>
       <details><summary>Is the Codex spend estimate my bill?<i data-lucide="plus"></i></summary><p>No. Midas prices the tokens in your Codex sessions at public API rates to show what that usage would cost through the API. It is an estimate, not a charge on your ChatGPT plan.</p></details>
     </div>
   </section>
 
-  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/codex.md">Midas 0.60.0 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.60.0-midas.1">Release notes</a></p>
+  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_SETUP.md#accounts-computers-and-estimates">Account and credit settings</a> · <a href="https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/codex.md">Midas 0.60.0 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.60.0-midas.1">Release notes</a></p>
   <!-- @include related -->
   <!-- @include download -->
 </main>

@@ -9,7 +9,7 @@ Public site: https://midas-ai.dev (the `midas-by-prism.vercel.app` host permanen
 Node 22 and pnpm. Run `pnpm install`, then `pnpm dev`.
 
 - `pnpm build`: TypeScript checks and Vite production build.
-- `pnpm test`: 66 browser regression checks (`tests/site.spec.ts` for the homepage, `tests/pages.spec.ts` for every page's search contract, `tests/analytics.spec.ts` for consent and events, `tests/mobile.spec.ts` for the phone layout and Send to my Mac). Start `pnpm dev --port 4173 --strictPort` first; the tests use `http://127.0.0.1:4173`.
+- `pnpm test`: 70 browser regression checks (`tests/site.spec.ts` for the homepage, `tests/pages.spec.ts` for every page's search contract, `tests/analytics.spec.ts` for consent and events, `tests/mobile.spec.ts` for the phone layout and Send to my Mac). Start `pnpm dev --port 4173 --strictPort` first; the tests use `http://127.0.0.1:4173`.
 - `BASE_URL=https://midas-ai.dev pnpm test`: public-site smoke checks. The shared Playwright fixture in `tests/browser.ts` intercepts analytics scripts and collection requests so live tests stay out of visitor counts.
 
 Tests use installed Google Chrome through Playwright's chrome channel. Install Chrome if unavailable.
@@ -20,7 +20,7 @@ Static, semantic HTML with small TypeScript islands. Geist and Geist Mono fonts 
 
 The site is dark only. Shared tokens and controls are in `src/style.css`. The home layout is in `src/home.css`. `src/signal.ts` draws the animated light trails on the homepage and guides. It caches the line work, pauses when hidden or outside the viewport, and renders one still frame with reduced motion. Content stays concise on the homepage, with longer explanations on the provider and pricing pages.
 
-The ten indexable pages include the homepage, four provider trackers, a searchable directory of 53 providers, an AI spending explainer and guides for usage limits, token history and multiple accounts. The guides link to documentation for the released app. The usage calculator works locally in the browser.
+The ten indexable pages include the homepage, four provider trackers, a searchable directory of 53 providers, an AI spending explainer and guides for usage limits, token history and multiple accounts. The guides link to documentation for the released app. The pace and plan value calculators run locally in the browser. Their worked examples are readable without JavaScript.
 
 `vite.config.ts` builds each root HTML file, expands shared partials and gives visible FAQ answers their own links and matching structured data. Content pages use `src/page.ts`, `src/pages.css` and the `<!-- @page-metadata -->` marker for social tags and page data. `src/answers.ts` opens linked answers on all pages. See [docs/seo.md](docs/seo.md) for the page contract and release checks.
 
@@ -28,7 +28,7 @@ The interactive preview illustrates the ring view with sample data. Midas 0.60.0
 
 The monochrome menu bar in `partials/panel.html` starts open. Usage and Limits illustrate the compact Mac panel. The native 0.60.0 panel pairs the original app icons with a gold meter for the pinned account and a separate estimate strip. The crown, provider ring, Open limits and Monthly history lead into `partials/explorer.html`. All of these views use synthetic data from `src/demo.ts`. The two period totals ($391.35 and $633.45) come from the provider amounts in cents. The alternate period previews once, pauses off screen and in hidden tabs, and yields to the visitor. Reduced motion leaves the initial period selected. The history comparison uses the first twelve days of two months, with two missing prior days. Search queries, account filters and entered plan prices stay in the browser.
 
-The provider directory includes all entries in the HTML. Search in `src/page.ts` filters the existing rows. Keep the group counts and the total aligned with the app’s UsageProvider cases. The independent Grok provider and shared Grok Bot account are separate.
+The provider directory includes all entries and provider permalinks in the HTML. Search in `src/page.ts` filters the existing rows. Keep the group counts and the total aligned with the app’s UsageProvider cases. The independent Grok provider and shared Grok Bot account are separate.
 
 `src/main.ts` controls the seven menu bar previews, privacy mask, scroll reveals, navigation highlights and motion. The crown animation is documented in `docs/crown.md`. Render the 1200×630 social image with `pnpm dev --port 4174 --strictPort` and `node docs/render-og.mjs`. The composition in `docs/og.html` reuses Overview and the same illustrative data. Bump the image query string in `index.html` and `partials/social.html` after rendering. See THIRD_PARTY_NOTICES.md for provider marks.
 

@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#07070a" />
   <title>Claude Usage Tracker for Mac | Limits &amp; Resets | Midas</title>
-  <meta name="description" content="Check your Claude 5-hour and weekly limits, reset times and saved resets. Track Claude Code token usage and API value separately with Midas for Mac." />
+  <meta name="description" content="Check Claude usage in Settings or with /usage in Claude Code. Track 5-hour and weekly limits in your Mac menu bar and review token history in Midas." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://midas-ai.dev/claude" />
   <!-- @include head-icons -->
@@ -23,9 +23,10 @@
         <div>
           <span class="kicker mono"><img src="/providers/claude.svg" alt="" />CLAUDE · FOR MAC</span>
           <h1 id="hero-title">Claude usage tracker <br /><span>for your menu bar.</span></h1>
-          <p class="lede">Choose Claude in Midas, then open Limits in the menu bar. Check the 5-hour and weekly reset times separately. Open Monthly history for Claude Code tokens and estimated API value.</p>
+          <p class="lede">Check Claude usage in Settings → Usage or type <code>/usage</code> in Claude Code. Midas puts the remaining percentage and reset time for each reported limit in your Mac menu bar.</p>
+          <nav class="guide-links" aria-label="On this page"><a href="#claude-limits">Which limit applies? ↓</a><a href="#setup-title">Set up Claude ↓</a></nav>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
         <figure class="pcard-wrap">
           <div class="pcard" data-nosnippet aria-hidden="true">
@@ -60,14 +61,15 @@
       <article class="fact"><i data-lucide="ticket"></i><h3>Saved limit resets</h3><p>See how many saved resets you hold, which limit each one refills, and when it expires. You redeem them in Claude under Settings › Usage.</p></article>
       <article class="fact"><i data-lucide="users"></i><h3>Personal and work accounts</h3><p>Add each <a href="/multiple-accounts">Claude account</a> with an optional nickname. Each refreshes on its own and never borrows another account’s credentials.</p></article>
       <article class="fact"><i data-lucide="coins"></i><h3>Claude Code spend at API rates</h3><p>Claude Code’s local transcripts, priced at Anthropic’s public API rates, including cache writes, cache reads, and fast mode. <a href="/ai-spend">How estimates work</a>.</p></article>
-      <article class="fact"><i data-lucide="receipt"></i><h3>Billed API spend, kept apart</h3><p>Add an Anthropic Admin API key to see what your organization was billed. It’s labeled billed and never added to the estimate.</p></article>
+      <article class="fact"><i data-lucide="receipt"></i><h3>Billed API spend, kept apart</h3><p>Use the separate <a href="/providers#provider-anthropic">Anthropic connection</a> with an Admin API key to keep organization charges visible alongside your Claude plan limits.</p></article>
       <article class="fact"><i data-lucide="layers"></i><h3>Model limits in details</h3><p>Model-specific weekly limits, usage-credit state, and this week’s usage by product live in account details, out of the overview.</p></article>
     </div>
   </section>
 
   <section class="wrap answer-table" id="claude-limits" aria-labelledby="claude-limits-title">
     <h2 id="claude-limits-title">Which Claude limit is blocking me?</h2>
-    <table>
+    <p class="answer-intro">Check the weekly limit first. If it’s empty, a new 5-hour window won’t restore access. If both windows have capacity, check the limit for the model you’re using. Match the account in Midas to the one in Claude Code.</p>
+    <table aria-labelledby="claude-limits-title">
       <thead><tr><th scope="col">Reading</th><th scope="col">What it covers</th><th scope="col">Where to check</th></tr></thead>
       <tbody>
         <tr><th scope="row"><a href="/usage-limits">5-hour limit</a></th><td>The current short usage window, if Claude reports one.</td><td>Check its countdown in Limits.</td></tr>
@@ -100,10 +102,11 @@
   <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><span class="eyebrow mono">04 / QUESTIONS</span><h2 id="faq-title">Claude usage, <br /><span>answered.</span></h2></div>
     <div class="faq-items">
-      <details><summary>How do I check Claude usage without installing an app?<i data-lucide="plus"></i></summary><p>Open Claude and go to Settings → Usage to check your plan limits. Midas adds a Mac menu bar view, separate work and personal accounts, and a history of Claude Code activity recorded on this Mac.</p></details>
+      <details><summary>Why do Claude and Midas show different percentages?<i data-lucide="plus"></i></summary><p>Check whether Claude shows usage consumed and Midas shows the amount left. For example, 70% used means 30% left for the same window. If the numbers still differ, check the account, model and reset time, then press ⌘R in the Midas panel.</p></details>
+      <details><summary>How do I check Claude usage without installing an app?<i data-lucide="plus"></i></summary><p>Open <a href="https://claude.ai/settings/usage">Claude Settings → Usage</a> or type <code>/usage</code> in Claude Code. Check the account and the reset time for each window. Midas adds a Mac menu bar view, separate work and personal accounts, and a history of Claude Code activity recorded on this Mac.</p></details>
       <details><summary>Why can’t I use Claude after my 5-hour reset?<i data-lucide="plus"></i></summary><p>The weekly limit can still apply after a 5-hour reset. Open Claude in Midas and check the all-models weekly limit and any model-specific limit in account details. Use <a href="/usage-limits">Limits</a> to compare their reset times.</p></details>
       <details><summary>How do I see when my Claude limit resets?<i data-lucide="plus"></i></summary><p>Midas shows each Claude limit in your Mac menu bar with the percentage left and a reset countdown for each limit, so you can see when the 5-hour and weekly limits refill.</p></details>
-      <details><summary>Does Midas track Claude Code usage?<i data-lucide="plus"></i></summary><p>Yes. Claude Code draws on the same 5-hour and weekly limits Midas shows, and Midas estimates Claude Code spend by pricing the tokens in its local transcripts at Anthropic’s public API rates.</p></details>
+      <details><summary>Does Midas track Claude Code usage?<i data-lucide="plus"></i></summary><p>Yes. Open Monthly history → Tokens in Midas to see <a href="/token-usage#projects">Claude Code activity by project</a> where local records identify it. Claude reports plan limits separately. Token counts alone cannot tell you how much quota remains.</p></details>
       <details><summary>Why does my Claude Ultra account show only a weekly limit?<i data-lucide="plus"></i></summary><p>Verified Claude Ultra accounts have had no 5-hour limit since October 30, 2026, so Midas shows only their weekly limit, with a note explaining why.</p></details>
       <details><summary>Can I track a personal and a work Claude account?<i data-lucide="plus"></i></summary><p>Yes. Add each one under Settings → Providers → Claude. Midas verifies the email, lets you set a nickname, and refreshes each account’s limits separately. Claude Code spend is estimated once for the whole provider, not per account.</p></details>
       <details><summary>Is the Claude spend in Midas what I pay?<i data-lucide="plus"></i></summary><p>No. It’s what your Claude Code tokens would cost at Anthropic’s public API rates, which shows the value of your usage, not a charge. Billed API spend from an Admin API key is shown separately and never added to the estimate.</p></details>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#07070a" />
-  <title>AI Usage Limits &amp; Reset Times | Midas Pace Calculator</title>
-  <meta name="description" content="Check which AI limit resets next in Midas for Mac. Calculate an even pace for your remaining quota and compare 5-hour and weekly limits." />
+  <title>Claude &amp; Codex Usage Limits and Reset Calculator | Midas</title>
+  <meta name="description" content="Compare Claude Code and Codex 5-hour and weekly limits on Mac. Calculate how much quota to use per hour or day until your next reset." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://midas-ai.dev/usage-limits" />
   <!-- @include head-icons -->
@@ -22,26 +22,40 @@
       <div class="sub-hero-grid">
         <div>
           <span class="kicker mono"><i data-lucide="timer"></i>MIDAS GUIDE · MAC</span>
-          <h1 id="hero-title">AI usage limits <br /><span>and reset times.</span></h1>
-          <p class="lede">To see which AI limit resets first, open Midas in your Mac’s menu bar and choose Limits → Next reset. Each row shows one account, one allowance and the time left. Use ↑ or ↓ and Return to inspect that limit. Press ⌘[ to go back.</p>
+          <h1 id="hero-title">Claude and Codex <br /><span>usage limits.</span></h1>
+          <p class="lede">Open Limits in Midas to compare Claude Code and Codex reset times on Mac. Check both the session and weekly windows. Use the calculator to spread your remaining allowance over the time left.</p>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
-        <div class="guide-demo" data-nosnippet>
+        <div id="pace-calculator" class="guide-demo">
           <h2>Usage pace calculator</h2>
           <p>Spread what’s left evenly until the reset.</p>
-          <div id="pace" hidden>
+          <div id="pace" data-nosnippet hidden>
             <label for="remaining">Allowance left <b id="remaining-label">30%</b></label>
             <input type="range" id="remaining" min="0" max="100" value="30" />
             <label for="hours">Hours until reset <b id="hours-label">72 h</b></label>
             <input type="range" id="hours" min="1" max="168" value="72" />
           </div>
-          <output id="even-pace" for="remaining hours">10% per day</output>
+          <div data-nosnippet><output id="even-pace" for="remaining hours">10% per day</output>
           <p id="pace-description">30% of the original allowance over 3 days.</p>
-          <small class="mono">ILLUSTRATIVE DATA</small>
+          <small class="mono">ILLUSTRATIVE DATA</small></div>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap answer-table" id="compare-limits" aria-labelledby="compare-title">
+    <h2 id="compare-title">Which reset lets me work again?</h2>
+    <p class="answer-intro">Find the exhausted limit for your account and model. If both the session and weekly allowances are empty, the earlier reset alone won’t clear both. Check for a fresh reading after the later reset.</p>
+    <table aria-labelledby="compare-title">
+      <thead><tr><th scope="col">Service</th><th scope="col">Limits to check</th><th scope="col">Where to verify</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="/claude#claude-limits">Claude Code</a></th><td>Weekly across models, 5-hour when reported, and any model-specific weekly cap.</td><td>Type <code>/usage</code> in Claude Code or open Claude Settings → Usage. Check saved resets separately.</td></tr>
+        <tr><th scope="row"><a href="/codex#codex-credits">OpenAI Codex</a></th><td>Session and weekly allowances for the active account, plus any model limit.</td><td>Run <code>/status</code> in Codex or open the Codex usage dashboard. A credit may only apply to one limit.</td></tr>
+        <tr><th scope="row"><a href="/cursor#cursor-plans">Cursor</a></th><td>One weekly pool on unified plans. Older plans can have monthly pools and a weekly bot limit.</td><td>Check the plan on cursor.com. In Midas, open Grok Bot for that account.</td></tr>
+        <tr><th scope="row"><a href="/gemini#gemini-sources">Gemini</a></th><td>Model quotas or rolling 5-hour and weekly limits, depending on the source.</td><td>Check the pinned Google account and the model in Gemini details.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="wrap guide-body" aria-labelledby="steps-title">
@@ -66,7 +80,7 @@
     <div class="faq-items">
       <details><summary>Does Midas reset my AI limits?<i data-lucide="plus"></i></summary><p>No. The provider controls scheduled resets. Midas displays the reported allowance and reset time using your Mac’s clock.</p></details>
       <details><summary>Why does my Cursor account have several bars?<i data-lucide="plus"></i></summary><p>In Midas, open <a href="/cursor">Grok Bot for Cursor</a>. Separate monthly model pools can coexist with a weekly bot limit. A unified plan has one shared weekly pool.</p></details>
-      <details><summary>Can I get a low-limit notification?<i data-lucide="plus"></i></summary><p>Open History &amp; alerts with ⌘5, enable 10%-remaining notices and allow macOS notifications for Midas.</p></details>
+      <details><summary>Can I get a low-limit notification?<i data-lucide="plus"></i></summary><p>Open History &amp; alerts with ⌘5, enable 10%-remaining notices and allow macOS notifications for Midas. Each alert type fires at most once a day.</p></details>
       <details><summary>Can I combine work and personal quotas?<i data-lucide="plus"></i></summary><p>Midas shows each allowance separately. Use <a href="/multiple-accounts">account labels</a> to tell your work and personal sign-ins apart.</p></details>
     </div>
   </section>

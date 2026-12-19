@@ -1,5 +1,15 @@
 # Midas SEO, AEO, and release metadata
 
+## December 19, 2026 — Provider answers and cost comparison
+
+Keep the ten canonical URLs. A search for a single provider should lead to its tracker. Use the cross-provider guides to answer questions about comparing two plans, reconciling token counts, or choosing an account. The homepage and social preview now identify the Mac usage tracker directly.
+
+- The [directory](../providers.html) distinguishes subscriptions from organization API accounts. Each provider has a stable fragment, a visible link and an ItemList description from the same row. Preserve the heading and paragraph structure when editing rows. Keep the whole list laid out so long groups never obscure links as the browser scrolls.
+- [Usage limits](../usage-limits.html#compare-limits) compares four services, including the native commands to verify Claude and Codex usage. The pace calculator works from the remaining percentage of the original allowance.
+- The [plan calculator](../ai-spend.html#plan-calculator) divides one complete monthly USD estimate by the matching positive plan price. The script-free explanation includes a worked example. Keep values and queries out of analytics and URLs.
+- The guide headline, preview image and release citations in JSON-LD come from the visible heading, social partial and source links. When updating the release, change the pinned setup link in the footer and homepage software help too. Keep comparisons and diagnostic text in the initial HTML.
+- The [Google AI search guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) informs the focus on useful first-party answers, accessible text and discovery through internal links. Treat llms.txt as a supplementary map. Measure actual search visibility in Search Console.
+
 ## December 18, 2026 — Midas 0.60.0
 
 The home page, four tracker pages, provider directory, pricing explainer and three guides
@@ -113,9 +123,9 @@ To add a page:
 
 ## Current metadata contract
 
-The homepage pairs the headline **Get more from every token.** with the interactive Midas Overview.
+The homepage pairs the headline **Track AI usage on Mac.** with the interactive Midas Overview.
 The page title is **Midas — AI Usage Tracker for Mac | Claude, Codex & Cursor**.
-The current description reads “Track Claude, Codex, Cursor and Gemini usage in your Mac menu bar. Compare limits, resets, token history and API value with Midas, a free open-source app.”
+The current description reads “Check Claude, Codex, Cursor and Gemini limits in your Mac menu bar. Track reset times, token history and estimated API costs with Midas, free and open source.”
 
 Use the Grok Bot name in app examples and keep `/cursor` for people searching by the shared account name.
 The social image uses the same sample data as Overview. Regenerate it with `node docs/render-og.mjs`
@@ -137,7 +147,7 @@ while Vite runs on port 4174. Update the image URL version and alt text in `part
 
 ## Validation
 
-`pnpm build` checks TypeScript and the Vite output. `pnpm test` runs 66 browser checks.
+`pnpm build` checks TypeScript and the Vite output. `pnpm test` runs 70 browser checks.
 
 For every indexable page, `tests/pages.spec.ts` checks:
 

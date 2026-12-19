@@ -25,7 +25,7 @@
           <h1 id="hero-title">Track multiple <br /><span>Claude and Codex accounts.</span></h1>
           <p class="lede">Connect work and personal sign-ins separately in Midas for Mac. Claude refreshes each saved account independently. For Codex, enable Track all connected accounts to see every quota together.</p>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
         <div class="guide-demo" data-nosnippet>
           <h2>Weekly limits</h2>
@@ -49,8 +49,8 @@
       </ol>
     </div>
     <div class="notes">
-      <section id="separation"><h2>What stays separate?</h2><p>In the menu bar panel, choose <strong>Change</strong> under Pinned in menu bar to follow Work or Personal without switching sign-ins. Each account keeps its own reset times, remaining percentages and reset credits where available. Renaming one changes only the label on this Mac. It leaves sign-in details, usage and the selected account intact.</p></section>
-      <section id="sync"><h2>How do I combine usage across Macs?</h2><p>Choose the same private iCloud Drive folder in Settings → Sync on both Macs. Give each device a different name. Enable Sync usage from this Mac and Show combined usage. Once the files arrive, click Sync now on both and compare the same UTC period.</p></section>
+      <section id="separation"><h2>What stays separate?</h2><p>In the menu bar panel, choose <strong>Change</strong> under Pinned in menu bar to follow Work or Personal without switching sign-ins. Each account keeps its own reset times, remaining percentages and reset credits where available. Renaming one changes only the label on this Mac. Claude Code spend covers local activity across sign-ins. Pinning a Codex account leaves local history in place.</p></section>
+      <section id="sync"><h2>How do I combine usage across Macs?</h2><p>Choose the same private iCloud Drive folder in Settings → Sync on both Macs. Give each device a different name. Enable Sync usage from this Mac and Show combined usage. Once the files arrive, click Sync now on both and compare the same UTC period. A private Tailscale hub also works across different Apple Accounts.</p></section>
       <section id="duplicates"><h2>Will copied sessions count twice?</h2><p>Midas combines matching Claude Code and Codex session events once. Combined usage replaces the usual local or cloud source. Use the combined <a href="/token-usage">token total</a> instead of adding individual device reports.</p></section>
     </div>
   </section>
@@ -58,12 +58,13 @@
   <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><span class="eyebrow mono">MORE ANSWERS</span><h2 id="faq-title">Multiple accounts FAQ</h2></div>
     <div class="faq-items">
+      <details><summary>Can I hide account names while screen sharing?<i data-lucide="plus"></i></summary><p>In the Midas panel, choose … → Hide amounts and account names. The mask covers the menu bar item and panel until you reveal them or quit. Separate windows, notifications and Legacy icons remain visible.</p></details>
       <details><summary>Does selecting a limit switch my Codex CLI account?<i data-lucide="plus"></i></summary><p>No. Midas stores separate Codex connections. Selecting a row opens details and leaves the active Codex CLI login alone.</p></details>
       <details><summary>Why can’t I edit an account label?<i data-lucide="plus"></i></summary><p>Hide personal info hides custom labels and their editor. Turn it off to edit labels in Settings → Providers. Labels stay on this Mac.</p></details>
-      <details><summary>Does sync share my logins or reset times?<i data-lucide="plus"></i></summary><p>No. Account sign-ins, quota percentages and reset times stay local. Usage sync shares numeric activity. Connect providers on each Mac to see their <a href="/usage-limits">current limits</a>.</p></details>
+      <details><summary>Does sync share my logins or reset times?<i data-lucide="plus"></i></summary><p>No. Midas keeps sign-ins, quota percentages and reset times local. Optional sync shares dated usage and costs, public model names, opaque account and event IDs, and device labels. Connect providers on each Mac to see their <a href="/usage-limits">current limits</a>.</p></details>
     </div>
   </section>
-  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_SETUP.md#accounts-computers-and-estimates">Midas 0.60.0 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.60.0-midas.1">Release notes</a></p>
+  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_SETUP.md#accounts-computers-and-estimates">Midas 0.60.0 documentation</a> · <a href="https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_USAGE_SYNC.md#privacy-and-format">Sync data and privacy</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.60.0-midas.1">Release notes</a></p>
   <!-- @include related -->
   <!-- @include download -->
 </main>

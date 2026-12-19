@@ -24,8 +24,9 @@
           <span class="kicker mono"><img src="/providers/gemini.svg" alt="" />GEMINI · FOR MAC</span>
           <h1 id="hero-title">Gemini usage tracker <br /><span>for your menu bar.</span></h1>
           <p class="lede">Choose Gemini in Midas and pin the Google account you want to check. Gemini CLI reports model quotas. Antigravity can provide rolling 5-hour and weekly limits when available.</p>
+          <nav class="guide-links" aria-label="On this page"><a href="#gemini-sources">Compare sources ↓</a><a href="#setup-title">Pin an account ↓</a></nav>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
         <figure class="pcard-wrap">
           <div class="pcard" data-nosnippet aria-hidden="true">
@@ -54,9 +55,22 @@
       <article class="fact"><i data-lucide="gauge"></i><h3>Rolling 5-hour and weekly limits</h3><p>When the source reports rolling windows, as the Antigravity path does, each gets its own bar and reset time. The Gemini CLI path shows Pro and Flash windows.</p></article>
       <article class="fact"><i data-lucide="layers"></i><h3>Per-model details</h3><p>Per-model quotas are deduplicated in details, and non-Gemini models are left out.</p></article>
       <article class="fact"><i data-lucide="coins"></i><h3>Spend at Gemini API rates</h3><p>Tokens from local Antigravity transcripts, priced at Google’s public Gemini rates. Unknown models stay unpriced. <a href="/ai-spend">How estimates work</a>.</p></article>
-      <article class="fact"><i data-lucide="refresh-ccw"></i><h3>Fallback built in</h3><p>If one source is unavailable, Midas tries the next: Gemini CLI, Antigravity, Google OAuth, then the agy CLI.</p></article>
+      <article class="fact"><i data-lucide="refresh-ccw"></i><h3>Fallback built in</h3><p>In Auto mode, Midas tries Antigravity desktop, Google OAuth, Gemini CLI credentials and finally the agy CLI, checking the pinned account.</p></article>
       <article class="fact"><i data-lucide="shield-check"></i><h3>No browser cookies</h3><p>Gemini uses OAuth and local sources only. Your Google session cookies are never read.</p></article>
     </div>
+  </section>
+
+  <section class="wrap answer-table" id="gemini-sources" aria-labelledby="gemini-sources-title">
+    <h2 id="gemini-sources-title">Why do Gemini quota bars change?</h2>
+    <p class="answer-intro">Midas shows the limits the source reports for your pinned Google account. A Pro percentage and a weekly allowance can measure different things, even on the same account.</p>
+    <table aria-labelledby="gemini-sources-title">
+      <thead><tr><th scope="col">Source</th><th scope="col">What you see</th><th scope="col">How to read it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Gemini CLI</th><td>Pro and Flash model quotas.</td><td>Each group shows its lowest remaining percentage. Open details to check the model.</td></tr>
+        <tr><th scope="row">Antigravity</th><td>Rolling 5-hour and weekly windows when available.</td><td>Compare both resets. An earlier reset only applies to that window.</td></tr>
+        <tr><th scope="row">Local transcripts</th><td>Recorded Gemini tokens from Antigravity.</td><td>These supply the API estimate. A missing transcript can leave quota visible without a cost.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="wrap sub-section split" data-section="sources" aria-labelledby="sources-title">
@@ -83,7 +97,7 @@
     <div class="section-head"><span class="eyebrow mono">04 / QUESTIONS</span><h2 id="faq-title">Gemini usage, <br /><span>answered.</span></h2></div>
     <div class="faq-items">
       <details><summary>Why can I see Gemini quota but no API value?<i data-lucide="plus"></i></summary><p>Midas reads Gemini quota separately from the local Antigravity activity it prices. Check that the selected period includes recorded Antigravity use. Unknown models can leave the <a href="/ai-spend">API estimate</a> incomplete.</p></details>
-      <details><summary>How do I track my Gemini usage on a Mac?<i data-lucide="plus"></i></summary><p>Install Midas 0.51.0 or later and choose Gemini. Midas shows your Gemini quota in the Mac menu bar, pinned to the Google account you choose, with reset times for each window.</p></details>
+      <details><summary>How do I track my Gemini usage on a Mac?<i data-lucide="plus"></i></summary><p>Choose Gemini in Settings → Providers in Midas. Midas shows your Gemini quota in the Mac menu bar, pinned to the Google account you choose, with reset times for each window.</p></details>
       <details><summary>Does Midas show Gemini 5-hour and weekly limits?<i data-lucide="plus"></i></summary><p>Yes, when the source reports rolling windows, as the Antigravity path does. The Gemini CLI path reports Pro and Flash quota windows instead, and Midas shows those.</p></details>
       <details><summary>Which Google account does Midas use for Gemini?<i data-lucide="plus"></i></summary><p>The one you pin in Settings → Providers → Gemini. Pinning keeps Midas from silently reading a different Google login.</p></details>
       <details><summary>How is Gemini spend estimated?<i data-lucide="plus"></i></summary><p>Midas prices the tokens in your local Antigravity transcripts at Google’s public Gemini API rates. Gemini CLI token usage is not part of the estimate yet, and unknown models stay unpriced.</p></details>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#07070a" />
-  <title>AI Subscription Value vs. API Cost | Midas for Mac</title>
-  <meta name="description" content="Compare your monthly AI plan price with the API value of Claude Code, Codex and Gemini usage. See how Midas separates Cursor costs, estimates and bills." />
+  <title>AI Subscription vs. API Cost Calculator | Midas for Mac</title>
+  <meta name="description" content="Compare a Claude Code, Codex or Gemini API cost estimate with your monthly plan price. Calculate the ratio in your browser and see what Midas counts." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://midas-ai.dev/ai-spend" />
   <!-- @include head-icons -->
@@ -24,8 +24,9 @@
           <span class="kicker mono"><i data-lucide="coins"></i>AI SPEND · HOW IT WORKS</span>
           <h1 id="hero-title">What your AI usage <br /><span>costs at API rates.</span></h1>
           <p class="lede">Midas prices the tokens you use in Claude Code, Codex, and Gemini at public API rates, values Cursor usage from Cursor’s own reported costs, and adds it up in your Mac menu bar. It’s an estimate of value, never a bill.</p>
+          <nav class="guide-links" aria-label="On this page"><a href="#plan-calculator">Compare your plan ↓</a><a href="#sources-title">Check cost sources ↓</a></nav>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
         <figure class="pcard-wrap">
           <div class="pcard" data-nosnippet aria-hidden="true">
@@ -49,12 +50,19 @@
     </div>
   </section>
 
-  <section class="wrap sub-section" data-section="formula" aria-labelledby="formula-title">
+  <section id="plan-calculator" class="wrap sub-section" data-section="formula" aria-labelledby="formula-title">
     <div class="section-head"><span class="eyebrow mono">01 / THE MATH</span><h2 id="formula-title">How to compare <span>your plan price.</span></h2></div>
-    <p class="formula"><b>Monthly API estimate</b><span>÷</span><b>Monthly plan price</b><span>=</span><b>Value ratio</b></p>
+    <p class="answer-intro">Divide one provider’s API cost estimate for this month by its monthly subscription price. Use the same currency and include only the activity covered by that plan.</p>
+    <div class="plan-tool" data-nosnippet hidden>
+      <label>API estimate (USD)<input id="estimate" type="number" min="0" step="0.01" value="180" inputmode="decimal" required /></label>
+      <label>Monthly price (USD)<input id="price" type="number" min="0.01" step="0.01" value="20" inputmode="decimal" required /></label>
+      <div>Value ratio<output for="estimate price partial" id="ratio" aria-live="polite"></output></div>
+      <label class="partial-check"><input id="partial" type="checkbox" /> My estimate is partial</label>
+      <small>Illustrative starting values. Your entries stay in this browser.</small>
+    </div>
     <div class="prose">
-      <p>Open Value (⌘4) in Midas and enter your monthly plan price in USD. For example, a complete $180 estimate divided by a $20 plan price gives a 9× ratio. This compares usage with API prices. It does not measure savings. Midas leaves the ratio blank for partial estimates.</p>
-      <p>Most AI subscriptions aren’t billed per token. <strong>AI Spend</strong> shows what the tokens you used would cost if you paid public API prices, so you can see the value of each plan and compare months.</p>
+      <p>For example, a $180 API estimate divided by a $20 subscription gives a 9× ratio. That compares two ways of pricing the same usage. It does not establish savings. In Midas, open Value (⌘4) to enter the monthly USD price. A partial estimate has no ratio.</p>
+      <p>If your Claude Code activity spans personal and work plans, the local estimate can include both. Comparing that combined figure with just one plan’s price would overstate its ratio. <a href="/multiple-accounts#separation">Check account coverage</a> first.</p>
     </div>
   </section>
 
@@ -87,7 +95,7 @@
     <div class="faq-items">
       <details><summary>Why does the provider ring show a different percentage from Limits?<i data-lucide="plus"></i></summary><p>The Overview ring shows each provider’s share of estimated API value for the selected period. <a href="/usage-limits">Limits</a> shows how much of an allowance remains. A larger share of the estimate does not imply a smaller quota.</p></details>
       <details><summary>How much is my Claude subscription worth at API rates?<i data-lucide="plus"></i></summary><p>Midas answers that for your own usage: AI Spend prices your Claude Code tokens at Anthropic’s public API rates, so you can compare the figure with what your plan costs. It is an API-equivalent estimate, not a bill or a savings claim.</p></details>
-      <details><summary>Is AI Spend my bill?<i data-lucide="plus"></i></summary><p>No. AI Spend is your recorded usage priced at public API rates. Subscription plans are not billed per token, and billed API spend from an Admin API key is shown separately.</p></details>
+      <details><summary>Is AI Spend my bill?<i data-lucide="plus"></i></summary><p>No. Midas estimates API value from supported activity and uses Cursor’s own cost data for Grok Bot. Organization API charges stay separate. Check the provider’s billing page for actual charges.</p></details>
       <details><summary>Which prices does Midas use?<i data-lucide="plus"></i></summary><p>Public list rates from models.dev, cached for 24 hours, with built-in fallback tables. Claude pricing includes 5-minute and 1-hour cache writes, cache reads, fast mode, US-only inference, and web searches.</p></details>
       <details><summary>Why is my AI Spend total marked partial?<i data-lucide="plus"></i></summary><p>When Midas can’t price some usage, such as an unknown model or missing history, it leaves that usage out and marks the total partial instead of counting it as $0.</p></details>
       <details><summary>Does Midas convert currencies?<i data-lucide="plus"></i></summary><p>No. Each provider stays in its original currency, and Midas never silently converts between them.</p></details>

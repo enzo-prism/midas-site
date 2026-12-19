@@ -328,7 +328,7 @@ test('canonical domain, Search Console tag, and sync claims', async ({ page }) =
 
 test('search metadata describes the app consistently without billing claims', async ({ page }) => {
   const title = 'Midas — AI Usage Tracker for Mac | Claude, Codex & Cursor';
-  const description = 'Track Claude, Codex, Cursor and Gemini usage in your Mac menu bar. Compare limits, resets, token history and API value with Midas, a free open-source app.';
+  const description = 'Check Claude, Codex, Cursor and Gemini limits in your Mac menu bar. Track reset times, token history and estimated API costs with Midas, free and open source.';
   await expect(page).toHaveTitle(title);
   await expect(page.locator('title')).toHaveCount(1);
   await expect(page.locator('meta[name="description"]')).toHaveCount(1);
@@ -340,7 +340,7 @@ test('search metadata describes the app consistently without billing claims', as
     await expect(page.locator(selector)).toHaveAttribute('content', description);
   }
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toHaveText('Get more from every token.');
+  await expect(page.locator('h1')).toHaveText('Track AI usage on Mac.');
   await expect(page.locator('.lede')).toContainText('Mac’s menu bar');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow, max-image-preview:large');
   await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute('content', /Illustrative Midas Mac Overview/);

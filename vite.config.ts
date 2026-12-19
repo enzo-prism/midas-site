@@ -18,8 +18,8 @@ const plainText = (html: string) => html
 // Guides keep one title and description. Build social tags and entity references from
 // the same copy, visible breadcrumb, review date and shared download button.
 function pageMetadata(html: string) {
-  const required = (pattern: RegExp) => {
-    const value = html.match(pattern)?.[1];
+  const required = (pattern: RegExp, source = html) => {
+    const value = source.match(pattern)?.[1];
     if (!value) throw new Error('Missing page metadata for ' + pattern);
     return value;
   };
@@ -30,11 +30,18 @@ function pageMetadata(html: string) {
     .replaceAll('{{url}}',url).replaceAll('{{title}}',title).replaceAll('{{description}}',description);
   const base = new URL('/', url).href;
   const downloadUrl = required(/data-cta-location="download" href="([^"]+\.zip)"/);
-  const providers = [...html.matchAll(/<li[^>]+id="(provider-[^"]+)"[^>]*><h3>(.*?)<\/h3>/g)];
+  const providers = [...html.matchAll(/<li[^>]+id="(provider-[^"]+)"[^>]*><h3>(.*?)<\/h3><p>(.*?)<\/p>/g)];
+  const sources = required(/<p class="wrap guide-source">(.+?)<\/p>/);
+  const citation = [...sources.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([,url,name]) => ({
+    '@type': 'CreativeWork', url, name: plainText(name),
+  }));
+  if (!citation.length) throw new Error('Missing release sources on ' + url);
   const graph: Record<string,unknown>[] = [
     {
       '@type': 'WebPage', '@id': url + '#webpage', url, name: plainText(title),
-      description: plainText(description), inLanguage: 'en',
+      description: plainText(description), inLanguage: 'en', citation,
+      headline: plainText(required(/<h1[^>]*>(.+?)<\/h1>/)),
+      primaryImageOfPage: { '@id': base+'#og-image' },
       dateModified: required(/<time datetime="([\d-]+)"/),
       isPartOf: { '@type': 'WebSite', '@id': base+'#website', name: 'Midas', url: base },
       about: { '@id': base+'#app' }, publisher: { '@id': base+'#prism' },
@@ -48,9 +55,15 @@ function pageMetadata(html: string) {
         { '@type': 'ListItem', position: 2, name: plainText(required(/<li aria-current="page">([^<]+)<\/li>/)), item: url },
       ],
     },
+    {
+      '@type': 'ImageObject', '@id': base+'#og-image',
+      contentUrl: required(/property="og:image" content="([^"]+)"/, social),
+      caption: plainText(required(/property="og:image:alt" content="([^"]+)"/, social)),
+    },
     { '@type': 'Organization', '@id': base+'#prism', name: 'Prism', url: 'https://www.design-prism.com/' },
     {
       '@type': 'SoftwareApplication', '@id': base+'#app', name: 'Midas', url: base,
+      applicationSubCategory: 'AI usage tracker', image: { '@id': base+'#og-image' },
       applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS 14 or later',
       processorRequirements: 'Apple Silicon (arm64)', softwareVersion: required(/\/Midas-([\d.]+)-macos-arm64\.zip/),
       downloadUrl, publisher: { '@id': base+'#prism' }, isAccessibleForFree: true,
@@ -62,8 +75,8 @@ function pageMetadata(html: string) {
   if (providers.length) graph.push({
     '@type': 'ItemList', '@id': url+'#directory', name: 'Supported AI providers',
     numberOfItems: providers.length,
-    itemListElement: providers.map(([,id,name],i) => ({
-      '@type': 'ListItem', position: i+1, name: plainText(name), url: url+'#'+id,
+    itemListElement: providers.map(([,id,name,description],i) => ({
+      '@type': 'ListItem', position: i+1, name: plainText(name), description: plainText(description), url: url+'#'+id,
     })),
   });
   const schema = JSON.stringify({'@context':'https://schema.org','@graph': graph}).replace(/</g,'\\u003c');
@@ -113,6 +126,12 @@ function pageTemplates(): Plugin {
         if (output.includes('<!-- @page-metadata -->')) {
           output = output.replace('<!-- @page-metadata -->', () => pageMetadata(output));
         }
+        // Each directory row has the same permalink in HTML and in the ItemList.
+        output = output.replace(/(<li[^>]+id="(provider-[^"]+)"[^>]*><h3>)(.*?)(<\/h3>)/g,
+          (_, start, id, title, end) => {
+            const name = plainText(title).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+            return start + title + end + `<a class="provider-link" href="#${id}" aria-label="Link to ${name}" title="Link to ${name}"><i data-lucide="link"></i></a>`;
+          });
         return withAnswers(output);
       },
     },

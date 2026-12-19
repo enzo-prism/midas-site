@@ -157,9 +157,12 @@ test('the providers page lists all 53 providers once, and its counts agree', asy
   const names = (await page.locator('.ptable h3').allTextContents()).map(name => name.trim());
   const directory = (await schemas(page)).find(entity => entity['@type'] === 'ItemList')!;
   const ids = await page.locator('.ptable li').evaluateAll(rows => rows.map(row => row.id));
+  const descriptions = await page.locator('.ptable li p').allTextContents();
+  expect(await page.locator('.provider-link').evaluateAll(links => links.map(link => link.getAttribute('href'))))
+    .toEqual(ids.map(id => '#' + id));
   expect(directory.numberOfItems).toBe(53);
   expect(directory.itemListElement).toEqual(names.map((name, i) => ({
-    '@type': 'ListItem', position: i + 1, name, url: canonicalOf('/providers#' + ids[i]),
+    '@type': 'ListItem', position: i + 1, name, description: descriptions[i], url: canonicalOf('/providers#' + ids[i]),
   })));
   expect(names).toHaveLength(53);
   expect(new Set(names).size).toBe(53);
@@ -291,4 +294,78 @@ test('the usage calculator switches units at 24 hours and handles an empty allow
   await expect(result).toHaveText('3.75% per hour');
   await page.locator('#remaining').fill('0');
   await expect(result).toHaveText('0% per hour');
+});
+
+test('guide headlines and release citations match the visible source links', async ({ page }) => {
+  for (const path of indexable.slice(1)) {
+    await page.goto(path);
+    const graph = await schemas(page);
+    const web = graph.find(item => item['@type'] === 'WebPage')!;
+    expect(web.headline).toBe(visibleText(await page.locator('h1').textContent() ?? ''));
+    const sources = await page.locator('.guide-source a').evaluateAll(links =>
+      links.map(link => ({ '@type': 'CreativeWork', url: link.getAttribute('href'), name: link.textContent })));
+    expect(sources.length).toBeGreaterThanOrEqual(2);
+    expect(web.citation).toEqual(sources);
+    const release = new URL(download).pathname.split('/').at(-2);
+    for (const link of sources) expect(link.url).toContain('/' + release);
+    const image = graph.find(item => item['@id'] === web.primaryImageOfPage['@id'])!;
+    expect(image.contentUrl).toBe(await page.locator('meta[property="og:image"]').getAttribute('content'));
+  }
+});
+
+test('the plan calculator distinguishes zero, missing, invalid and partial estimates', async ({ page }) => {
+  await page.goto('/ai-spend#plan-calculator');
+  const ratio = page.locator('#ratio');
+  await expect(ratio).toHaveText('9×');
+  await page.locator('#estimate').fill('186.40');
+  await expect(ratio).toHaveText('9.32×');
+  await page.locator('#partial').check();
+  await expect(ratio).toHaveText('Partial estimate');
+  await page.locator('#partial').uncheck();
+  await page.locator('#price').fill('0');
+  await expect(ratio).toHaveText('Check price');
+  await page.locator('#price').fill('20');
+  for (const value of ['', '-5']) {
+    await page.locator('#estimate').fill(value);
+    await expect(ratio).toHaveText('Check estimate');
+  }
+  await page.locator('#estimate').fill('0');
+  await expect(ratio).toHaveText('0×');
+  await page.locator('#estimate').fill('0.01');
+  await expect(ratio).toHaveText('<0.01×');
+});
+
+test('directory search handles product names and non-adjacent terms', async ({ page }) => {
+  await page.goto('/providers');
+  const search = page.getByRole('searchbox');
+  await search.fill('ChatGPT');
+  await expect(page.locator('.ptable li:visible h3')).toHaveText('Codex');
+  await search.fill('cursor weekly');
+  await expect(page.locator('.ptable li:visible h3')).toHaveText('Grok Bot');
+  await search.fill('Claude 5 hour');
+  await expect(page.locator('.ptable li:visible h3')).toHaveText('Claude');
+});
+
+test.describe('search landing pages with scripts disabled', () => {
+  test.use({ javaScriptEnabled: false });
+  test('comparison tables, worked examples and source links are available in the HTML', async ({ page, request }) => {
+    const summary = await (await request.get('/llms.txt')).text();
+    for (const path of indexable) {
+      await page.goto(path);
+      await expect(page.locator('.lede')).toBeVisible();
+      for (const [,target,id] of summary.matchAll(/\(https:\/\/midas-ai.dev(\/[\w-]*)#([\w-]+)\)/g)) {
+        if (target === path) await expect(page.locator('#'+id)).toBeVisible();
+      }
+      if (['/claude','/codex','/cursor','/gemini','/providers','/usage-limits','/token-usage'].includes(path)) {
+        await expect(page.locator('table[aria-labelledby]')).toBeVisible();
+        expect(await page.locator('table tbody tr').count()).toBeGreaterThanOrEqual(3);
+        await expect(page.locator('[data-nosnippet] table')).toHaveCount(0);
+      }
+      if (path === '/providers') await expect(page.locator('#find-provider')).toBeHidden();
+      if (path === '/ai-spend') {
+        await expect(page.locator('.plan-tool')).toBeHidden();
+        await expect(page.locator('#plan-calculator .prose')).toContainText('9×');
+      }
+    }
+  });
 });

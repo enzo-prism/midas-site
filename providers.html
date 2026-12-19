@@ -20,42 +20,45 @@
     <div class="wrap">
       <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">MIDAS</a></li><li aria-current="page">SUPPORTED PROVIDERS</li></ol></nav>
       <span class="kicker mono" style="margin-top:36px">53 PROVIDERS · MIDAS 0.60.0</span>
-      <h1 id="hero-title">Supported AI providers <br /><span>for Mac.</span></h1>
-      <p class="lede">Midas 0.60.0 tracks 53 AI services. Guided setup includes Claude, Codex, Grok Bot (Cursor), Gemini and Meta. Find other connections in Settings → Providers.</p>
-      <nav class="guide-links" aria-label="Provider shortcuts"><a href="#find-services">Search all 53 providers ↓</a><a href="#compare-providers">Compare connections ↓</a></nav>
+      <h1 id="hero-title">Which AI providers <br /><span>does Midas track?</span></h1>
+      <p class="lede">Midas tracks 53 AI services on Mac. Choose Claude or Codex for subscription limits, Anthropic or OpenAI for organization API costs, and Grok Bot for your Cursor account.</p>
+      <nav class="guide-links" aria-label="Provider shortcuts"><a href="#find-services">Find a provider ↓</a><a href="#compare-providers">Compare connections ↓</a></nav>
       <!-- @include hero-actions -->
-      <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+      <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
       <div class="logo-strip" aria-hidden="true"><img src="/providers/codex.svg" alt="" /><img src="/providers/claude.svg" alt="" /><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><img src="/providers/gemini.svg" alt="" /><img src="/providers/copilot.svg" alt="" /><img src="/providers/openrouter.svg" alt="" /><img src="/providers/grok.svg" alt="" /><img src="/providers/perplexity.svg" alt="" /><img src="/providers/mistral.svg" alt="" /><img src="/providers/deepseek.svg" alt="" /><img src="/providers/ollama.svg" alt="" /><img src="/providers/kimi.svg" alt="" /><img src="/providers/windsurf.svg" alt="" /><img src="/providers/warp.svg" alt="" /></div>
     </div>
   </section>
 
   <section class="wrap answer-table" id="compare-providers" aria-labelledby="compare-providers-title">
     <h2 id="compare-providers-title">Which connection should I choose?</h2>
-    <table>
+    <p class="answer-intro">The first five services below are available in guided setup. For the others, open Settings → Providers. Each connection reads different data. A credit balance alone can’t tell you when a usage limit resets.</p>
+    <table aria-labelledby="compare-providers-title">
       <thead><tr><th scope="col">Service</th><th scope="col">What Midas reads</th><th scope="col">How to connect</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="/claude">Claude</a></th><td>Subscription limits and reset times. Local Claude Code activity supplies token estimates.</td><td>Choose Claude. Add Anthropic separately for organization API spend.</td></tr>
+        <tr><th scope="row"><a href="/claude">Claude</a></th><td>Subscription limits and reset times. Local Claude Code records supply token counts.</td><td>Choose Claude. Add Anthropic separately for organization API spend.</td></tr>
         <tr><th scope="row"><a href="/codex">Codex</a></th><td>Session and weekly limits, reset credits and available token history.</td><td>Connect each OpenAI account. The OpenAI API connection covers organization usage.</td></tr>
         <tr><th scope="row"><a href="/cursor">Cursor / Grok Bot</a></th><td>A shared weekly allowance or separate model pools, depending on the plan.</td><td>Select Grok Bot and sign in at cursor.com. Select Grok only for grok.com.</td></tr>
         <tr><th scope="row"><a href="/gemini">Gemini</a></th><td>Model quota or usage windows from the selected source. Local Antigravity activity supplies estimates.</td><td>Pin the Google account you want to track.</td></tr>
         <tr><th scope="row"><a href="#provider-meta">Meta</a></th><td>Muse Code activity recorded on this Mac. The consumer app has no verified usage feed.</td><td>Enable Meta and use Muse Code locally.</td></tr>
+        <tr><th scope="row"><a href="#provider-anthropic">Anthropic API</a></th><td>Organization token usage and billed API spend.</td><td>Use an Anthropic Admin API key. Keep Claude connected for personal plan limits.</td></tr>
+        <tr><th scope="row"><a href="#provider-openai">OpenAI API</a></th><td>Organization usage and costs, separate from Codex limits.</td><td>Use an OpenAI Admin API key. Choose Codex for your ChatGPT account.</td></tr>
       </tbody>
     </table>
   </section>
 
   <section class="wrap" id="find-services" data-section="providers" aria-label="Supported providers">
     <h2 class="directory-title">Find an AI provider</h2>
-    <div class="provider-search">
-      <input type="search" id="find-provider" placeholder="Search providers or features" aria-label="Search providers or features" />
+    <div class="provider-search" hidden>
+      <input type="search" id="find-provider" placeholder="Try ChatGPT, Cursor or API key" aria-label="Search providers or features" />
       <output for="find-provider" aria-live="polite"></output>
     </div>
     <nav class="group-jump" aria-label="Provider groups"><a href="#guided">Guided setup</a><a href="#assistants">Coding assistants</a><a href="#apis">Model APIs</a><a href="#cloud">Cloud and local</a></nav>
     <h2 class="group-title" id="guided">Guided setup <span class="mono">5 · IN ONBOARDING</span></h2>
     <ul class="ptable">
-        <li class="is-featured" id="provider-codex"><h3><img src="/providers/codex.svg" alt="" /><a href="/codex">Codex</a></h3><p>5-hour and weekly limits, reset credits, and spend at API rates. <a href="/codex">Codex tracker</a>.</p></li>
-        <li class="is-featured" id="provider-claude"><h3><img src="/providers/claude.svg" alt="" /><a href="/claude">Claude</a></h3><p>5-hour and weekly limits, saved limit resets, and Claude Code spend. <a href="/claude">Claude tracker</a>.</p></li>
+        <li class="is-featured" id="provider-codex"><h3><img src="/providers/codex.svg" alt="" /><a href="/codex">Codex</a></h3><p>ChatGPT account limits, reset credits and estimated API value for Codex sessions. <a href="/codex">Codex tracker</a>.</p></li>
+        <li class="is-featured" id="provider-claude"><h3><img src="/providers/claude.svg" alt="" /><a href="/claude">Claude</a></h3><p>Weekly and reported 5-hour limits, saved resets and estimated Claude Code costs. <a href="/claude">Claude tracker</a>.</p></li>
         <li class="is-featured" id="provider-grok-bot"><h3><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><a href="/cursor">Grok Bot</a></h3><p>Cursor account usage, weekly or monthly limits and spend. <a href="/cursor">Cursor tracker</a>.</p></li>
-        <li class="is-featured" id="provider-gemini"><h3><img src="/providers/gemini.svg" alt="" /><a href="/gemini">Gemini</a></h3><p>Quota pinned to one Google account, plus Antigravity spend. <a href="/gemini">Gemini tracker</a>.</p></li>
+        <li class="is-featured" id="provider-gemini"><h3><img src="/providers/gemini.svg" alt="" /><a href="/gemini">Gemini</a></h3><p>Gemini CLI or Antigravity quota for one Google account and estimated costs from local Antigravity records. <a href="/gemini">Gemini tracker</a>.</p></li>
         <li id="provider-meta"><h3><img class="preserve-color" src="/providers/meta.svg" alt="" />Meta</h3><p>Muse Code activity from local logs. The Meta AI app has no verified usage source yet.</p></li>
     </ul>
     <h2 class="group-title" id="assistants">Coding assistants and agents <span class="mono">16 · SETTINGS → PROVIDERS</span></h2>
@@ -115,17 +118,18 @@
         <li id="provider-azure-openai"><h3>Azure OpenAI</h3><p>A deployment status check only; no spend or quota.</p></li>
         <li id="provider-dgx-spark"><h3><img class="preserve-color" src="/providers/nvidia-dark.svg" alt="" />DGX Spark</h3><p>Local vLLM tokens for the last 30 days, with an API-equivalent value, through the private sync hub.</p></li>
     </ul>
-    <p class="provider-footnote">Provider names and logos belong to their owners; no endorsement is implied. Setup details for each provider live in the <a href="https://github.com/enzo-prism/midas/blob/main/docs/MIDAS_SETUP.md" target="_blank" rel="noopener noreferrer">Midas setup guide</a>.</p>
+    <p class="provider-footnote">Provider names and logos belong to their owners; no endorsement is implied. See the <a href="https://github.com/enzo-prism/midas/tree/v0.60.0-midas.1/docs" target="_blank" rel="noopener noreferrer">provider documentation for this release</a>.</p>
   </section>
 
   <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><span class="eyebrow mono">QUESTIONS</span><h2 id="faq-title">Providers, <br /><span>answered.</span></h2></div>
     <div class="faq-items">
+      <details><summary>Can I track ChatGPT and Claude subscriptions without an API key?<i data-lucide="plus"></i></summary><p>Choose Codex for the Codex limits on your ChatGPT account and Claude for Claude plan limits. Both support account sign-in. The OpenAI and Anthropic API connections use organization credentials and report different activity.</p></details>
       <details><summary>Which providers have a 5-hour and weekly usage limit?<i data-lucide="plus"></i></summary><p>Claude and Codex can report both windows. Gemini can show them when the selected source provides them. Check <a href="/usage-limits">each limit and reset time</a> separately. Some accounts have only a weekly limit.</p></details>
       <details><summary>How many AI providers does Midas support?<i data-lucide="plus"></i></summary><p>Midas 0.60.0 supports 53 providers. Codex, Claude, Grok Bot, Gemini, and Meta have guided setup; the rest are in Settings → Providers.</p></details>
       <details><summary>Do I need an API key for every provider?<i data-lucide="plus"></i></summary><p>No. Many providers reuse a sign-in you already have, such as a CLI login or browser session. Others, like OpenRouter or DeepSeek, need an API key that you add in Settings → Providers.</p></details>
       <details><summary>Can Midas show billed API spend?<i data-lucide="plus"></i></summary><p>Yes, for Anthropic with an organization Admin API key: it is labeled billed and never added to the AI Spend estimate. OpenAI organization costs from an Admin key appear on the OpenAI provider, also outside the estimate.</p></details>
-      <details><summary>Which providers show spend estimates at API rates?<i data-lucide="plus"></i></summary><p>Codex, Claude Code, Cursor, Gemini (through Antigravity), and Meta’s Muse Code have local spend estimates. DGX Spark gets an API-equivalent value. <a href="/ai-spend">How estimates work</a>.</p></details>
+      <details><summary>Which providers show spend estimates at API rates?<i data-lucide="plus"></i></summary><p>Midas uses public API rates for supported Claude Code, Codex, Gemini (Antigravity) and Muse Code activity. DGX Spark uses a hosted comparison rate. <a href="/cursor">Cursor usage</a> uses Cursor’s own reported costs. <a href="/ai-spend">How estimates work</a>.</p></details>
       <details><summary>My provider isn’t listed. Can I request it?<i data-lucide="plus"></i></summary><p>Yes. Open an issue on the <a href="https://github.com/enzo-prism/midas/issues" target="_blank" rel="noopener noreferrer">Midas GitHub repository</a> with the provider and the usage it reports.</p></details>
     </div>
   </section>

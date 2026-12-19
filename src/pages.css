@@ -83,10 +83,6 @@
 .prose p{color:var(--muted);font-size:16.5px;line-height:1.65}
 .prose strong{color:var(--fg);font-weight:550}
 
-.formula{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:22px 24px;border-radius:18px;border:1px solid rgba(233,196,106,.25);background:rgba(233,196,106,.04);font-size:17px}
-.formula b{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);font-weight:550}
-.formula span{color:var(--gold);font-family:'Geist Mono Variable',monospace}
-
 .sub-download{margin-top:130px}
 .sub-download .download-inner h2{font-size:clamp(44px,7vw,96px)}
 
@@ -108,7 +104,6 @@
   .facts,.ptable{grid-template-columns:1fr}
   .sub-section{padding-top:64px}
   .sub-download{margin-top:64px}
-  .formula{font-size:15px}
   /* Related pages: a 2-column grid of full-size tap targets. */
   .related{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .related a{min-height:48px;padding:10px 12px;border-radius:14px;font-size:14.5px}
@@ -138,7 +133,7 @@
 .updated,.pcard-note,.crumbs,.group-title .mono,.provider-footnote,.ptable .mono{color:#8a867e}
 /* Keep native disclosure and anchor positions stable for script-free readers. */
 @media (scripting:enabled){
-  .sub-section,.ptable,.sub-download,.footer-shell{content-visibility:auto;contain-intrinsic-size:auto 900px}
+  .sub-section,.sub-download,.footer-shell{content-visibility:auto;contain-intrinsic-size:auto 900px}
 }
 /* Jump links to each provider group. */
 .group-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
@@ -206,7 +201,7 @@
 .guide-links{display:flex;gap:0 24px;flex-wrap:wrap;margin:14px 0 -18px;font-size:15px;font-weight:530}
 .guide-links a{min-height:44px;display:flex;align-items:center}
 .guide-source{font-size:14px;color:var(--muted);margin-top:44px;line-height:1.7}
-body:has(:target) :is(.sub-section,.ptable){content-visibility:visible}
+body:has(:target) .sub-section{content-visibility:visible}
 .ptable li:target{background:#ffc95b0b;outline:1px solid #ffdc9877;outline-offset:3px}
 .crumbs{text-transform:uppercase}
 .guide-body{display:grid;grid-template-columns:1fr 1fr;gap:9%;margin-top:70px}
@@ -250,8 +245,33 @@ body:has(:target) :is(.sub-section,.ptable){content-visibility:visible}
   .guide-links{gap:0 16px;font-size:14px}
   .guide-source{margin-top:24px}
   .related a{overflow-wrap:anywhere;font-size:13.5px}
-  .formula{flex-direction:column}
   .guide-body .step-list{margin-top:16px}
   .step-list li{overflow-wrap:anywhere}
   .guide-demo h2{font-size:21px}
+}
+
+.answer-intro{margin-top:18px;max-width:72ch;color:#c0c0ca;font-size:17px;line-height:1.6;text-wrap:pretty}
+.answer-intro a{text-decoration:underline;text-underline-offset:3px}
+:is(.answer-table,.lede) code{font:500 .92em 'Geist Mono Variable',monospace;color:var(--fg)}
+.plan-tool{margin-top:28px;display:grid;grid-template-columns:1fr 1fr 1.1fr;align-items:start;gap:18px 28px;padding:28px;border-radius:18px;border:1px solid #f6c66e40;background:#f6c66e08;font-size:15px}
+.plan-tool input[type=number]{display:block;margin-top:10px;width:100%;font-size:19px;font-variant-numeric:tabular-nums}
+.plan-tool output{display:block;color:var(--gold);font-size:clamp(24px,2.6vw,36px);font-weight:560;letter-spacing:-.03em;line-height:1.2;overflow-wrap:anywhere;margin-top:10px}
+.partial-check{display:flex;align-items:center;gap:10px;grid-column:span 2;min-height:44px;cursor:pointer}
+.partial-check input{margin:0;width:18px;accent-color:var(--gold)}
+.plan-tool small{align-self:center;font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){
+  .plan-tool{padding:20px;grid-template-columns:1fr;gap:16px}
+  .partial-check{grid-column:auto}
+  .plan-tool output{font-size:32px}
+  .answer-intro{font-size:16px}
+}
+
+.ptable li{position:relative}
+.ptable h3{padding-right:34px;min-height:24px}
+.ptable .provider-link{display:grid;place-items:center;position:absolute;top:9px;right:8px;width:44px;height:44px;border-radius:12px;color:var(--muted)}
+.ptable .provider-link:hover,.ptable :target .provider-link{background:#ffffff0a;color:var(--gold)}
+.provider-link i::before{content:"#";font:500 16px monospace}
+.provider-link svg.lucide{width:15px;height:15px}
+@media(max-width:680px){
+  .ptable .provider-link{top:3px;right:-8px}
 }

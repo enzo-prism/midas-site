@@ -4,7 +4,7 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#07070a" />
-  <title>AI Token Usage Tracker for Mac | History &amp; Export | Midas</title>
+  <title>Claude Code &amp; Codex Token Usage Tracker for Mac | Midas</title>
   <meta name="description" content="Track daily Claude Code and Codex tokens on Mac, compare months and export CSV or JSON with Midas. Learn why some days or estimates may be missing." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://midas-ai.dev/token-usage" />
@@ -25,7 +25,7 @@
           <h1 id="hero-title">Track AI tokens <br /><span>on your Mac.</span></h1>
           <p class="lede">Open Monthly history in Midas and select Tokens to compare Claude Code, Codex and other supported sources by day or month. Export daily usage as CSV or JSON from History &amp; alerts.</p>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-18">DEC 18, 2026</time> · MIDAS 0.60.0</p>
+          <p class="updated mono">UPDATED <time datetime="2026-12-19">DEC 19, 2026</time> · MIDAS 0.60.0</p>
         </div>
         <div class="guide-demo" data-nosnippet>
           <h2>Weekly token activity</h2>
@@ -52,14 +52,28 @@
     </div>
     <div class="notes">
       <section id="coverage"><h2>Why are there gaps in my history?</h2><p>Midas can only show the days a source supplies. A recorded zero means no tokens were recorded on that day. A gap means there is no reading. <a href="/claude">Claude Code history</a> can be shorter if local transcripts have been removed. <a href="/codex">Codex cloud history</a> supplies up to 30 days.</p></section>
-      <section id="projects"><h2>Which project used the most tokens?</h2><p>Choose Explore projects and sessions on this Mac. For local Claude Code and Codex activity with project details, filter by model and select a directory to inspect sessions. Cloud-only history may have no local project information.</p></section>
+      <section id="projects"><h2>Which project used the most tokens?</h2><p>In Midas, choose Explore projects and sessions on this Mac. For local Claude Code and Codex activity with project details, filter by model and select a directory to inspect sessions. Cloud-only history may have no local project information.</p></section>
       <section id="value"><h2>Why do token counts and API value differ?</h2><p>Input, output and cached tokens can have different rates. Midas can count usage for a model even when it cannot price it. A partial <a href="/ai-spend">API estimate</a> can therefore cover fewer days than the token total.</p></section>
     </div>
+  </section>
+
+  <section class="wrap answer-table" id="token-sources" aria-labelledby="tokens-title">
+    <h2 id="tokens-title">What does a token total include?</h2>
+    <table aria-labelledby="tokens-title">
+      <thead><tr><th scope="col">Source</th><th scope="col">Recorded activity</th><th scope="col">Why the total can differ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="/claude">Claude Code</a></th><td>Local transcripts on this Mac.</td><td>Web chats can affect your Claude plan limit without appearing in the local Claude Code log.</td></tr>
+        <tr><th scope="row"><a href="/codex">Codex</a></th><td>Local sessions or available cloud history for connected accounts.</td><td>Cloud activity can cover other computers. A local project view depends on which files are on this Mac.</td></tr>
+        <tr><th scope="row"><a href="/gemini">Gemini</a></th><td>Gemini activity in local Antigravity transcripts.</td><td>A Google account quota reading supplies no transcript or token breakdown by itself.</td></tr>
+        <tr><th scope="row"><a href="/cursor">Cursor</a></th><td>Account activity from Cursor, listed as Grok Bot.</td><td>Unified plans report daily usage. A day can include work outside this Mac.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><span class="eyebrow mono">MORE ANSWERS</span><h2 id="faq-title">AI token usage FAQ</h2></div>
     <div class="faq-items">
+      <details><summary>Should I add Codex cloud tokens to my local session total?<i data-lucide="plus"></i></summary><p>No. The same Codex work can appear in both sources. Compare the same dates and account in Midas, and check the source behind each number. Use the combined history for <a href="/multiple-accounts#sync">synced Macs</a> once the devices have exchanged records.</p></details>
       <details><summary>How long does Midas keep usage history?<i data-lucide="plus"></i></summary><p>The local archive defaults to lifetime retention starting with available history. You can choose 365 or 730 days. Shortening the period removes older archived records on this Mac after confirmation.</p></details>
       <details><summary>Does a token count tell me how much quota is left?<i data-lucide="plus"></i></summary><p>No. Recorded tokens measure activity. To check the remaining percentage and the next reset, open <a href="/usage-limits">Limits</a>.</p></details>
       <details><summary>Can I track tokens across multiple Macs?<i data-lucide="plus"></i></summary><p>Yes. Set up <a href="/multiple-accounts#sync">usage sync</a> on each Mac. Use the combined total because the same session may appear on several devices.</p></details>
