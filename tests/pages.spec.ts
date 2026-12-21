@@ -4,7 +4,7 @@ import { test, expect, type Page } from './browser';
 // with BASE_URL=https://midas-ai.dev, against production.
 const origin = 'https://midas-ai.dev';
 const indexable = ['/', '/claude', '/codex', '/cursor', '/gemini', '/providers', '/ai-spend', '/usage-limits', '/token-usage', '/multiple-accounts'];
-const download = 'https://github.com/enzo-prism/midas/releases/download/v0.60.0-midas.1/Midas-0.60.0-macos-arm64.zip';
+const download = 'https://github.com/enzo-prism/midas/releases/download/v0.61.0-midas.1/Midas-0.61.0-macos-arm64.zip';
 const canonicalOf = (path: string) => `${origin}${path}`;
 
 type Entity = Record<string, any>;
@@ -61,7 +61,7 @@ for (const path of indexable) {
     const app = entities.find(entity => entity['@type'] === 'SoftwareApplication')!;
     expect(app['@id']).toBe(`${origin}/#app`);
     expect(app.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
-    expect(app.softwareVersion).toBe('0.60.0');
+    expect(app.softwareVersion).toBe('0.61.0');
     expect(app.downloadUrl).toBe(download);
     expect(app.aggregateRating).toBeUndefined();
     expect(app.review).toBeUndefined();
@@ -152,7 +152,7 @@ test('provider pages are reachable from the homepage and from each other', async
   await expect(page.locator('.header nav a[aria-current="page"]')).toHaveText('Claude');
 });
 
-test('the providers page lists all 53 providers once, and its counts agree', async ({ page }) => {
+test('the providers page lists all 54 providers once, and its counts agree', async ({ page }) => {
   await page.goto('/providers');
   const names = (await page.locator('.ptable h3').allTextContents()).map(name => name.trim());
   const directory = (await schemas(page)).find(entity => entity['@type'] === 'ItemList')!;
@@ -160,16 +160,16 @@ test('the providers page lists all 53 providers once, and its counts agree', asy
   const descriptions = await page.locator('.ptable li p').allTextContents();
   expect(await page.locator('.provider-link').evaluateAll(links => links.map(link => link.getAttribute('href'))))
     .toEqual(ids.map(id => '#' + id));
-  expect(directory.numberOfItems).toBe(53);
+  expect(directory.numberOfItems).toBe(54);
   expect(directory.itemListElement).toEqual(names.map((name, i) => ({
     '@type': 'ListItem', position: i + 1, name, description: descriptions[i], url: canonicalOf('/providers#' + ids[i]),
   })));
-  expect(names).toHaveLength(53);
-  expect(new Set(names).size).toBe(53);
-  for (const name of ['Codex', 'Claude', 'Grok Bot', 'Gemini', 'Meta', 'OpenRouter', 'GitHub Copilot', 'DGX Spark']) expect(names).toContain(name);
-  await expect(page.locator('.lede')).toContainText('tracks 53 AI services');
+  expect(names).toHaveLength(54);
+  expect(new Set(names).size).toBe(54);
+  for (const name of ['Codex', 'Claude', 'Grok Bot', 'Gemini', 'Meta', 'OpenRouter', 'GitHub Copilot', 'DGX Spark', 'Higgsfield']) expect(names).toContain(name);
+  await expect(page.locator('.lede')).toContainText('tracks 54 AI services');
   const faq = page.locator('.faq-items details').filter({ hasText: 'How many AI providers' });
-  await expect(faq).toContainText('supports 53 providers');
+  await expect(faq).toContainText('supports 54 providers');
   await expect(page.locator('.ptable a[href="/claude"]').first()).toBeVisible();
 });
 
@@ -193,7 +193,7 @@ test('llms.txt summarizes the product and links every page', async ({ request })
   const text = await response.text();
   expect(text.startsWith('# Midas\n')).toBe(true);
   expect(text).toMatch(/^> Midas is a free, open-source macOS menu-bar app/m);
-  expect(text).toContain('Midas 0.60.0');
+  expect(text).toContain('Midas 0.61.0');
   expect(text).toContain(download);
   for (const path of indexable) expect(text).toContain(`](${canonicalOf(path)})`);
   expect(text).toContain('never a bill');
@@ -234,7 +234,7 @@ test('provider search recognizes the shared Cursor account and restores all grou
   await search.fill('xyzxyz');
   await expect(page.locator('output')).toContainText('No matches');
   await search.clear();
-  await expect(page.locator('.ptable li:visible')).toHaveCount(53);
+  await expect(page.locator('.ptable li:visible')).toHaveCount(54);
   for (const section of await page.locator('.group-title').all()) {
     const actual = await section.evaluate(title => title.nextElementSibling!.childElementCount);
     await expect(section.locator('span')).toContainText(actual + ' ·');
@@ -256,7 +256,7 @@ test.describe('static search content', () => {
       await summary.press('Enter');
       await expect(first.locator('p')).toBeHidden();
       await expect(page.locator('[data-nosnippet] .faq-items, [data-nosnippet] h1')).toHaveCount(0);
-      if (path === '/providers') await expect(page.locator('.ptable li')).toHaveCount(53);
+      if (path === '/providers') await expect(page.locator('.ptable li')).toHaveCount(54);
       if (path === '/usage-limits') await expect(page.locator('#even-pace-explained')).toContainText('10%');
     }
   });

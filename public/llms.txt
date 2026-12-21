@@ -1,8 +1,8 @@
 # Midas
 
-> Midas is a free, open-source macOS menu-bar app by Prism for tracking AI usage across 53 providers. It shows remaining limits, reset times, recorded tokens and estimated API costs where available. Each provider supplies different data. Midas runs on Apple Silicon Macs with macOS 14 Sonoma or later.
+> Midas is a free, open-source macOS menu-bar app by Prism for tracking AI usage across 54 providers. It shows remaining limits, reset times, recorded tokens and estimated API costs where available. Each provider supplies different data. Midas runs on Apple Silicon Macs with macOS 14 Sonoma or later.
 
-Midas 0.60.0 was released December 18, 2026. The MIT-licensed app requires no Midas subscription or account. Provider plans are separate. The Mac download is Developer ID signed and Apple notarized. Midas began as a fork of Peter Steinberger’s CodexBar and ships separately. All website demo values are illustrative.
+Midas 0.61.0 was released December 21, 2026. The MIT-licensed app requires no Midas subscription or account. Provider plans are separate. The Mac download is Developer ID signed and Apple notarized. Midas began as a fork of Peter Steinberger’s CodexBar and ships separately. All website demo values are illustrative.
 
 ## Trackers
 
@@ -11,7 +11,7 @@ Midas 0.60.0 was released December 18, 2026. The MIT-licensed app requires no Mi
 - [Codex usage tracker](https://midas-ai.dev/codex): Check the ChatGPT Codex usage dashboard or /status in the CLI. Midas separates the session and weekly limits. Available reset credits belong to the account. Usable now means a credit applies to a current limit. Unavailable means no count was reported.
 - [Cursor usage tracker](https://midas-ai.dev/cursor): Choose Grok Bot for cursor.com. Unified plans share one weekly pool across Cursor, Grok Bot and Bugbot. Ignore an empty monthly summary on those plans. Older plans can have separate monthly pools. Grok is a different connection.
 - [Gemini quota tracker](https://midas-ai.dev/gemini): Pin one Google account. Antigravity can supply rolling 5-hour and weekly limits. Gemini CLI reports model quotas. The estimate uses Gemini tokens in local Antigravity transcripts.
-- [Directory of 53 providers](https://midas-ai.dev/providers): Guided setup covers Codex, Claude, Grok Bot, Gemini and Meta. For organization API usage, select OpenAI or Anthropic separately. Suno and ElevenLabs support signed-in CLI usage.
+- [Directory of 54 providers](https://midas-ai.dev/providers): Guided setup covers Codex, Claude, Grok Bot, Gemini and Meta. For organization API usage, select OpenAI or Anthropic separately. Suno and ElevenLabs support signed-in CLI usage. Higgsfield shows the selected workspace’s plan and remaining credits through its CLI.
 
 ## Questions and tools
 
@@ -25,11 +25,11 @@ Midas 0.60.0 was released December 18, 2026. The MIT-licensed app requires no Mi
 
 ## Download and source
 
-- [Download Midas 0.60.0 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.60.0-midas.1/Midas-0.60.0-macos-arm64.zip)
+- [Download Midas 0.61.0 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.61.0-midas.1/Midas-0.61.0-macos-arm64.zip)
 - [Source code on GitHub](https://github.com/enzo-prism/midas)
-- [Release notes](https://github.com/enzo-prism/midas/releases/tag/v0.60.0-midas.1)
-- [Setup guide](https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_SETUP.md)
-- [Shared data and privacy](https://github.com/enzo-prism/midas/blob/v0.60.0-midas.1/docs/MIDAS_USAGE_SYNC.md#privacy-and-format)
+- [Release notes](https://github.com/enzo-prism/midas/releases/tag/v0.61.0-midas.1)
+- [Setup guide](https://github.com/enzo-prism/midas/blob/v0.61.0-midas.1/docs/MIDAS_SETUP.md)
+- [Shared data and privacy](https://github.com/enzo-prism/midas/blob/v0.61.0-midas.1/docs/MIDAS_USAGE_SYNC.md#privacy-and-format)
 
 ## Optional
 
