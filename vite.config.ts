@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as lucide from 'lucide';
 import { defineConfig, type Connect, type Plugin } from 'vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -115,6 +116,18 @@ function withAnswers(html: string) {
     .replace('</head>', () => `  <script type="application/ld+json" id="faq-schema">${schema}</script>\n</head>`);
 }
 
+/** Draws `<i data-lucide="name">` as inline SVG, so icons are there at first paint and need no script. */
+function withIcons(html: string) {
+  const attributes = (values: Record<string, unknown>) => Object.entries(values).map(([key, value]) => ` ${key}="${value}"`).join('');
+  return html.replace(/<i data-lucide="([a-z0-9-]+)"(?: class="([^"]*)")?><\/i>/g, (_, name: string, extra = '') => {
+    const key = name.replace(/(^|-)([a-z0-9])/g, (_match, _dash, letter: string) => letter.toUpperCase());
+    const icon = (lucide as unknown as Record<string, [string, Record<string, unknown>][]>)[key];
+    if (!icon) throw new Error('Unknown icon: ' + name);
+    return `<svg class="lucide lucide-${name}${extra && ' ' + extra}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`
+      + icon.map(([tag, values]) => `<${tag}${attributes(values)}/>`).join('') + '</svg>';
+  });
+}
+
 /** `<!-- @include name -->` pulls in partials/name.html; FAQ pages get generated FAQPage JSON-LD. */
 function pageTemplates(): Plugin {
   return {
@@ -132,8 +145,24 @@ function pageTemplates(): Plugin {
             const name = plainText(title).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
             return start + title + end + `<a class="provider-link" href="#${id}" aria-label="Link to ${name}" title="Link to ${name}"><i data-lucide="link"></i></a>`;
           });
-        return withAnswers(output);
+        return withIcons(withAnswers(output));
       },
+    },
+  };
+}
+
+/** Puts each page's CSS in its HTML. The first paint then needs one request instead of three. */
+function inlineStyles(): Plugin {
+  return {
+    name: 'midas-inline-styles',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, { bundle }) => html.replace(/<link rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/g, (link, file: string) => {
+        const asset = bundle?.[file];
+        return asset?.type === 'asset' ? `<style>${asset.source}</style>` : link;
+      }),
     },
   };
 }
@@ -157,6 +186,6 @@ function cleanUrls(): Plugin {
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [pageTemplates(), cleanUrls()],
+  plugins: [pageTemplates(), inlineStyles(), cleanUrls()],
   build: { rollupOptions: { input: pages } },
 });

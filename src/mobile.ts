@@ -1,3 +1,4 @@
+import { createElement, Send } from 'lucide';
 import { track } from '@vercel/analytics';
 import { trackEvent } from './analytics';
 
@@ -7,13 +8,6 @@ import { trackEvent } from './analytics';
  * the phone. The page HTML keeps the real archive links for crawlers, desktop Macs, and no-JS visits.
  */
 export const handoffUrl = 'https://midas-ai.dev/#download';
-
-/** True when this device cannot install a macOS app. iPadOS reports a Mac user agent, so touch decides. */
-export function cannotRunMidas(nav: Navigator = navigator) {
-  const ua = nav.userAgent;
-  if (/iPhone|iPad|iPod|Android|CrOS|Windows|Linux/i.test(ua) && !/Macintosh/i.test(ua)) return true;
-  return /Macintosh/i.test(ua) && nav.maxTouchPoints > 1;
-}
 
 let toastTimer = 0;
 /** One polite status line near the bottom of the screen. */
@@ -54,14 +48,14 @@ async function sendToMac(location: string) {
 }
 
 function initHandoff() {
-  if (!cannotRunMidas()) return;
-  document.documentElement.classList.add('is-handoff');
+  // partials/head-icons.html sets the class before the first paint, so the buttons keep their place.
+  if (!document.documentElement.classList.contains('is-handoff')) return;
   document.querySelectorAll<HTMLAnchorElement>('a.download-link').forEach(link => {
     link.dataset.archive = link.href;
     link.href = handoffUrl;
     link.classList.add('is-handoff');
     link.setAttribute('aria-label', 'Send to my Mac — Midas download link');
-    link.querySelector('[data-lucide="download"]')?.setAttribute('data-lucide', 'send');
+    link.querySelector('.lucide-download')?.replaceWith(createElement(Send, { class: 'lucide lucide-send', 'aria-hidden': 'true' }));
     // Replace only the text, keeping the icon.
     const label = [...link.childNodes].reverse().find(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());
     if (label) label.textContent = ' Send to my Mac';
@@ -107,7 +101,6 @@ function initMenu() {
   matchMedia('(min-width: 961px)').addEventListener('change', event => { if (event.matches) set(false); });
 }
 
-/** Runs before icons render, so swapped icon names are drawn. */
 export function initMobile() {
   initHandoff();
   initMenu();

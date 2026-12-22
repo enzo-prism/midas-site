@@ -9,20 +9,27 @@ Public site: https://midas-ai.dev (the `midas-by-prism.vercel.app` host permanen
 Node 22 and pnpm. Run `pnpm install`, then `pnpm dev`.
 
 - `pnpm build`: TypeScript checks and Vite production build.
-- `pnpm test`: 70 browser regression checks (`tests/site.spec.ts` for the homepage, `tests/pages.spec.ts` for every page's search contract, `tests/analytics.spec.ts` for consent and events, `tests/mobile.spec.ts` for the phone layout and Send to my Mac). Start `pnpm dev --port 4173 --strictPort` first; the tests use `http://127.0.0.1:4173`.
+- `pnpm test`: 71 browser regression checks (`tests/site.spec.ts` for the homepage, `tests/pages.spec.ts` for every page's search contract, `tests/analytics.spec.ts` for consent and events, `tests/mobile.spec.ts` for the phone layout and Send to my Mac). Start `pnpm dev --port 4173 --strictPort` first; the tests use `http://127.0.0.1:4173`.
 - `BASE_URL=https://midas-ai.dev pnpm test`: public-site smoke checks. The shared Playwright fixture in `tests/browser.ts` intercepts analytics scripts and collection requests so live tests stay out of visitor counts.
 
 Tests use installed Google Chrome through Playwright's chrome channel. Install Chrome if unavailable.
+
+## Performance
+
+- The first paint needs only the HTML, which carries its own CSS and icons. Keep new icons as `<i data-lucide="name"></i>` in the HTML; the build draws them. A script that adds an icon imports it with `createElement` from `lucide`.
+- The main thread should stay idle on a page nobody is touching. Loop only `transform` and `opacity`. An endless `filter` animation repaints every frame, and so does `backdrop-filter` above a moving canvas.
+- Reserve space for anything a script reveals or adds. `partials/head-icons.html` sets `js` and `is-handoff` on `<html>` before the first paint for this.
+- Internal pages are prefetched on hover through speculation rules. Prefetch does not run scripts, so it does not count as a visit.
 
 ## Architecture and design
 
 Static, semantic HTML with small TypeScript islands. Geist and Geist Mono fonts are self-hosted. Lucide supplies UI icons. Vercel Analytics is injected in `src/main.ts`; no auth, API keys, or backend. Optional GA4 is managed by `src/analytics.ts`, and engagement events (CTA placement, section views, FAQ opens, demo use) by `src/engagement.ts`; analytics consent is stored in the visitor’s browser for 180 days. See [docs/analytics.md](docs/analytics.md).
 
-The site is dark only. Shared tokens and controls are in `src/style.css`. The home layout is in `src/home.css`. `src/signal.ts` draws the animated light trails on the homepage and guides. It caches the line work, pauses when hidden or outside the viewport, and renders one still frame with reduced motion. Content stays concise on the homepage, with longer explanations on the provider and pricing pages.
+The site is dark only. Shared tokens and controls are in `src/style.css`. The home layout is in `src/home.css`. `src/signal.ts` mounts the animated light trails on the homepage and guides after the page loads. `src/signal-field.ts` draws them in a worker (`src/signal.worker.ts`), or on the page in browsers without a 2D OffscreenCanvas. It caches the line work, pauses when hidden or outside the viewport, and renders one still frame with reduced motion. Content stays concise on the homepage, with longer explanations on the provider and pricing pages.
 
 The ten indexable pages include the homepage, four provider trackers, a searchable directory of 54 providers, an AI spending explainer and guides for usage limits, token history and multiple accounts. The guides link to documentation for the released app. The pace and plan value calculators run locally in the browser. Their worked examples are readable without JavaScript.
 
-`vite.config.ts` builds each root HTML file, expands shared partials and gives visible FAQ answers their own links and matching structured data. Content pages use `src/page.ts`, `src/pages.css` and the `<!-- @page-metadata -->` marker for social tags and page data. `src/answers.ts` opens linked answers on all pages. See [docs/seo.md](docs/seo.md) for the page contract and release checks.
+`vite.config.ts` builds each root HTML file, expands shared partials, draws Lucide icons as inline SVG, puts each page’s CSS in its HTML and gives visible FAQ answers their own links and matching structured data. Content pages use `src/page.ts`, `src/pages.css` and the `<!-- @page-metadata -->` marker for social tags and page data. `src/answers.ts` opens linked answers on all pages. See [docs/seo.md](docs/seo.md) for the page contract and release checks.
 
 The interactive preview illustrates the ring view with sample data. Midas 0.61.1 also offers a daily chart, day and provider pins, and the next reset on Overview. Overview links the colored provider ring, key, seven daily token bars, and provider tiles. The four other views show sorting and filtering, daily history, a plan price comparison, and sample alerts. Small screens use a five-button top bar. A tap selects a provider or day without requiring hover. The palette follows `MidasDataColor.swift` at `v0.61.1-midas.1`.
 
@@ -30,7 +37,7 @@ The monochrome menu bar in `partials/panel.html` starts open. Usage and Limits i
 
 The provider directory includes all entries and provider permalinks in the HTML. Search in `src/page.ts` filters the existing rows. Keep the group counts and the total aligned with the app’s UsageProvider cases. The independent Grok provider and shared Grok Bot account are separate.
 
-`src/main.ts` controls the seven menu bar previews, privacy mask, scroll reveals, navigation highlights and motion. The crown animation is documented in `docs/crown.md`. Render the 1200×630 social image with `pnpm dev --port 4174 --strictPort` and `node docs/render-og.mjs`. The composition in `docs/og.html` reuses Overview and the same illustrative data. Bump the image query string in `index.html` and `partials/social.html` after rendering. See THIRD_PARTY_NOTICES.md for provider marks.
+`src/main.ts` controls the eight menu bar previews, privacy mask, scroll reveals, navigation highlights and motion. The crown animation is documented in `docs/crown.md`. Render the 1200×630 social image with `pnpm dev --port 4174 --strictPort` and `node docs/render-og.mjs`. The composition in `docs/og.html` reuses Overview and the same illustrative data. Bump the image query string in `index.html` and `partials/social.html` after rendering. See THIRD_PARTY_NOTICES.md for provider marks.
 
 Phones and touch (2026-11-25 mobile pass): `src/mobile.ts` runs on every page. Devices that can't run Midas (iPhone, Android, Windows, Linux, ChromeOS, and iPads, which report a Mac user agent but have `maxTouchPoints > 1`) see every `a.download-link` turn into **Send to my Mac**: it opens the share sheet (AirDrop, Messages, Mail) with `https://midas-ai.dev/#download`, falls back to copying the link with a toast, and adds an "or download the ZIP here" link under it. The HTML keeps the real ZIP hrefs for crawlers, Macs, and no-JS visitors. Below 960px the header nav becomes a menu sheet (menu button, Escape and outside-click close it) that also lists the content pages (`.nav-pages`, hidden on desktop). On phones (≤680px): a 56px header, a one-line analytics notice (`.analytics-short`, about 117px tall), the four smaller feature cards in a swipeable scroll-snap row (`.bento-rail`, `display: contents` on wider screens), releases and provider lists as compact rows, provider-group jump links on `/providers`, a two-column footer, tighter section spacing (homepage about 10 screens instead of 12.4), 44px tap targets, and no text under 10px. Small demo controls have larger invisible hit areas.
 

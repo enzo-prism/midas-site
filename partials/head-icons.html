@@ -2,3 +2,11 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
+<script>
+/* True when this device cannot install a macOS app. iPadOS reports a Mac user agent, so touch decides. */
+(function (ua, root) {
+  root.classList.add('js');
+  if (/Macintosh/i.test(ua) ? navigator.maxTouchPoints > 1 : /iPhone|iPad|iPod|Android|CrOS|Windows|Linux/i.test(ua)) root.classList.add('is-handoff');
+})(navigator.userAgent, document.documentElement);
+</script>

@@ -1,3 +1,4 @@
+import { createElement, Ticket } from 'lucide';
 import { trackDemo } from './engagement';
 
 // One synthetic snapshot. Store amounts in cents so the tiles, legend and totals agree.
@@ -17,6 +18,7 @@ const windows = [
   { provider: 0, label: 'Weekly', account: 'Work', left: 31, hours: 120 },
 ];
 type Reading = typeof windows[number];
+const ticket = createElement(Ticket, { class: 'lucide lucide-ticket', 'aria-hidden': 'true' }).outerHTML;
 const money = (cents: number) => '$' + (cents / 100).toFixed(2);
 const $ = <T extends HTMLElement = HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
 const logo = (i: number) => `<img class="mark-${providers[i].key} preserve-color" src="/providers/${providers[i].icon}" alt=""/>`;
@@ -71,7 +73,7 @@ export function initUsage() {
     const meters = windows.filter(w => w.provider === i);
     return `<li class="prow" data-row="${p.key}">
       <div class="prow-head">${logo(i)}<span>${p.name}</span>
-        ${i === 0 ? '<span class="banked" title="Illustrative: 1 reset credit held; none apply to current limits right now"><i data-lucide="ticket"></i> 1 available</span>' : ''}
+        ${i === 0 ? '<span class="banked" title="Illustrative: 1 reset credit held; none apply to current limits right now">' + ticket + ' 1 available</span>' : ''}
         <b data-spend="${p.key}"></b></div>
       ${meters.length ? '<div class="readings">' + meters.map(w => reading(w,w.account ?? w.label)).join('') + '</div>' : '<div class="prow-meta">Recorded activity · no reported limit</div>'}
     </li>`;

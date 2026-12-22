@@ -4,7 +4,7 @@
 .release-tag svg.lucide{width:14px;height:14px}
 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px #ffb633ad}
 .tag-divider{width:1px;height:13px;background:#ffffff30}
-.hero-actions .download-link:not(.is-handoff) svg.lucide,.is-handoff .apple{display:none}
+html:not(.is-handoff) .hero-actions .download-link svg.lucide,.is-handoff .apple{display:none}
 .hero .button-ghost{background:#121215e8}
 .hero .button-ghost:hover{background:#232328}
 /* Usage panel, matched to the 0.58 Mac layout. */

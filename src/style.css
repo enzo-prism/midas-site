@@ -26,8 +26,9 @@ img{display:block}
 img.preserve-color{filter:none!important}
 
 /* Header */
-.header-shell{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);transition:border-color .3s}
-.header-shell.is-scrolled{border-color:var(--line)}
+.header-shell{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);transition:border-color .3s}
+/* Blur only once content can pass behind the header. At the top it would redo the blur on every hero frame. */
+.header-shell.is-scrolled{-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
 .header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{font-size:24px;letter-spacing:-1px;font-weight:600;display:inline-flex;align-items:center;gap:9px}
 .header nav{display:flex;gap:4px;font-size:14px;color:var(--muted)}
@@ -37,13 +38,16 @@ img.preserve-color{filter:none!important}
 
 /* The crown mark. Kept as specified in docs/crown.md. */
 .pixel-crown{position:relative;width:25px;height:22px;display:inline-block;flex-shrink:0;isolation:isolate;animation:crown-enter 900ms cubic-bezier(.22,1,.36,1);transition:transform 260ms cubic-bezier(.22,1,.36,1),filter 260ms cubic-bezier(.22,1,.36,1)}
-.pixel-crown svg{display:block;width:100%;height:100%;animation:crown-float 4500ms cubic-bezier(.37,0,.63,1) infinite,crown-glow 3200ms ease-in-out infinite}
+.pixel-crown svg{display:block;width:100%;height:100%;animation:crown-float 4500ms cubic-bezier(.37,0,.63,1) infinite;filter:drop-shadow(0 0 2px rgba(245,197,66,.35))}
+/* The glow is a still shadow that fades. An animated drop-shadow would repaint on every frame. */
+.crown-halo{position:absolute;inset:0;z-index:-1;opacity:0;filter:drop-shadow(0 0 8px rgba(245,197,66,.65));animation:crown-glow 3200ms ease-in-out infinite}
+.crown-halo::before{content:"";position:absolute;inset:0;background:#c9a227;clip-path:polygon(0 0,12% 0,12% 26%,40% 26%,40% 0,60% 0,60% 26%,88% 26%,88% 0,100% 0,100% 75%,0 75%,0 88%,100% 88%,100% 100%,0 100%)}
 .pixel-crown::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 65%);clip-path:polygon(0 0,12% 0,12% 26%,40% 26%,40% 0,60% 0,60% 26%,88% 26%,88% 0,100% 0,100% 75%,0 75%,0 88%,100% 88%,100% 100%,0 100%);transform:translateX(-120%);opacity:0;pointer-events:none;animation:crown-shine 4500ms cubic-bezier(.65,0,.35,1) infinite}
 .pixel-crown::before{content:"";position:absolute;right:-1px;top:-3px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,246,216,.9) 40%,rgba(255,246,216,0) 70%);opacity:0;pointer-events:none;animation:crown-twinkle 4500ms ease-in-out infinite;animation-delay:1.1s}
 .brand:hover .pixel-crown{transform:translateY(-1px);filter:drop-shadow(0 0 10px rgba(241,214,122,.8))}
 @keyframes crown-enter{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes crown-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes crown-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(245,197,66,.35))}50%{filter:drop-shadow(0 0 8px rgba(245,197,66,.65))}}
+@keyframes crown-glow{0%,100%{opacity:0}50%{opacity:1}}
 @keyframes crown-shine{0%,55%{opacity:0;transform:translateX(-120%)}62%{opacity:.9}85%,100%{opacity:0;transform:translateX(120%)}}
 @keyframes crown-twinkle{0%,58%,100%{opacity:0;transform:scale(.4)}66%{opacity:.95;transform:scale(1)}76%{opacity:0;transform:scale(.6)}}
 
@@ -191,7 +195,7 @@ h2 span{color:var(--dim)}
 .bm-filler b{font-weight:650;color:rgba(255,255,255,.45)}
 .bm-item{display:none;align-items:center;gap:10px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.12);animation:pop .45s var(--ease)}
 .bm-item img{width:22px;height:22px}
-.mode-view[data-mode=orbit] .bm-orbit,.mode-view[data-mode=ledger] .bm-ledger,.mode-view[data-mode=focus] .bm-focus,.mode-view[data-mode=constellation] .bm-constellation{display:inline-flex}
+.mode-view[data-mode=orbit] .bm-orbit,.mode-view[data-mode=crown] .bm-crown,.mode-view[data-mode=ledger] .bm-ledger,.mode-view[data-mode=focus] .bm-focus,.mode-view[data-mode=constellation] .bm-constellation{display:inline-flex}
 .bm-bar{width:46px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
 .bm-bar span{display:block;width:72%;height:100%;background:var(--gold)}
 .bm-dash{color:var(--muted)}
@@ -326,7 +330,7 @@ details a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
   .provider-set[aria-hidden]{display:none}
   .sync-lines .packet{display:none}
   .pixel-crown,.pixel-crown svg{opacity:1;transform:none;filter:none}
-  .pixel-crown::before,.pixel-crown::after{display:none}
+  .pixel-crown::before,.pixel-crown::after,.crown-halo{display:none}
 }
 
 /* Optional website analytics; equal, keyboard-accessible choices. */
@@ -419,7 +423,7 @@ details a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 input,select{font:inherit;color:inherit;background:#17171c;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;max-width:100%;min-height:44px}
 input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(min-width:601px){
-  .analytics-choice{padding:10px 12px 10px 16px;bottom:12px;max-width:max-content;gap:18px;background:#151519f7;backdrop-filter:blur(18px)}
+  .analytics-choice{padding:10px 12px 10px 16px;bottom:12px;max-width:max-content;gap:18px;background:#151519}
   .analytics-choice h2{font-size:14px;letter-spacing:-.01em;margin:0 0 4px}
   .analytics-long{font-size:12px!important;line-height:1.45!important}
   .analytics-actions{flex-direction:row}
@@ -434,3 +438,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-o
 .answer-link{display:inline-flex;align-items:center;min-height:44px;margin:0 2px 8px;font-size:13px}
 html:has(.faq-items details:target){scroll-behavior:auto}
 details:target summary{color:var(--gold)}
+/* Hold the ZIP link's place until the script adds it, so nothing below the buttons moves. */
+html.is-handoff .hero-actions:not(:has(+ .handoff-direct)){margin-bottom:61px}
+html.is-handoff .hero-head .hero-actions:not(:has(+ .handoff-direct)){margin-bottom:53px}
+@media(max-width:680px){html.is-handoff .hero-actions:not(:has(+ .handoff-direct)){margin-bottom:59px}html.is-handoff .hero-head .hero-actions:not(:has(+ .handoff-direct)){margin-bottom:40px}}

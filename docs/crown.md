@@ -35,10 +35,14 @@ with `isolation: isolate` containing paint:
 |----------------|--------------|----------------------------------------------|
 | Entrance       | `crown-enter`| 900ms `cubic-bezier(.22,1,.36,1)`, once      |
 | Idle float     | `crown-float`| 4500ms `cubic-bezier(.37,0,.63,1)`, infinite |
-| Breathing glow | `crown-glow` | 3200ms ease-in-out, infinite (offset phase)  |
+| Breathing glow | `crown-glow` | 3200ms ease-in-out, infinite, opacity of `.crown-halo` |
 | Sheen sweep    | `crown-shine`| 4500ms `cubic-bezier(.65,0,.35,1)`, 55% dwell|
 | Star twinkle   | `crown-twinkle` | 4500ms ease-in-out, 1.1s delay, one spark  |
 | Hover lift     | transition   | 260ms `cubic-bezier(.22,1,.36,1)` on `.brand:hover` |
+
+The glow is a still drop shadow on `.crown-halo` that fades in and out. Never animate the
+drop shadow itself: browsers can't hand that to the compositor, so it repaints the page on
+every frame.
 
 Float (4.5s) and glow (3.2s) use staggered periods so they never sync. The
 sheen rests 55% of each cycle so the flash stays elegant, not gaudy.

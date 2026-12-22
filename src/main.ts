@@ -2,11 +2,6 @@ import { mountSignal } from './signal';
 import './style.css';
 import './home.css';
 import { initDemo } from './demo';
-import {
-  createIcons, Archive, CreditCard, Bell, Search, ToggleRight, MousePointer2, LayoutGrid, RotateCw, Settings, Ellipsis, ChevronDown, Ticket, ChartColumn, Wifi, BatteryFull,
-  ArrowUpRight, ArrowRight, ArrowDown, Download, KeyRound, Plus, EyeOff, Network, UserX, Hash, History,
-  Server, Laptop, Monitor, FileArchive, FolderOpen, Sparkles, Coins, Menu, X, Send,
-} from 'lucide';
 import { inject } from '@vercel/analytics';
 import { mountAsciiCrown } from './ascii-crown';
 import { initAnalytics, isInternalVisit } from './analytics';
@@ -20,11 +15,6 @@ initEngagement();
 initMobile();
 initAnswerLinks();
 initDemo();
-createIcons({ icons: {
-  Archive, CreditCard, Bell, Search, ToggleRight, MousePointer2, LayoutGrid, RotateCw, Settings, Ellipsis, ChevronDown, Ticket, ChartColumn, Wifi, BatteryFull,
-  ArrowUpRight, ArrowRight, ArrowDown, Download, KeyRound, Plus, EyeOff, Network, UserX, Hash, History,
-  Server, Laptop, Monitor, FileArchive, FolderOpen, Sparkles, Coins, Menu, X, Send,
-} });
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
@@ -47,6 +37,7 @@ const captions: Record<string, string> = {
   compact: 'The amount and the monthly change when coverage matches.',
   live: 'Your total and up to two provider readings.',
   orbit: 'Your total, plus one ring for your favorite’s weekly allowance.',
+  crown: 'Only the crown, with a small mark when something needs attention.',
   ledger: 'Just the number. The menu bar stays quiet.',
   focus: 'One provider’s remaining quota, pinned.',
   constellation: 'Up to three readings. A dash when there’s no quota.',
@@ -109,9 +100,17 @@ const revealer = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 document.documentElement.classList.add('with-reveals');
 revealTargets.forEach(target => revealer.observe(target));
+let hiddenTargets = [...revealTargets];
+let scrollFrame = 0;
 window.addEventListener('scroll', () => {
-  $('.header-shell').classList.toggle('is-scrolled', window.scrollY > 8);
-  for (const target of revealTargets) if (!target.classList.contains('in-view') && target.getBoundingClientRect().bottom < 0) enter(target);
+  scrollFrame ||= requestAnimationFrame(() => {
+    scrollFrame = 0;
+    hiddenTargets = hiddenTargets.filter(target => !target.classList.contains('in-view'));
+    // Read every position before changing any class, so scrolling never forces extra layout.
+    const passed = hiddenTargets.filter(target => target.getBoundingClientRect().bottom < 0);
+    $('.header-shell').classList.toggle('is-scrolled', window.scrollY > 8);
+    passed.forEach(enter);
+  });
 }, { passive: true });
 
 const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.header nav a[href^="#"]')];

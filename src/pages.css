@@ -275,3 +275,7 @@ body:has(:target) .sub-section{content-visibility:visible}
 @media(max-width:680px){
   .ptable .provider-link{top:3px;right:-8px}
 }
+/* Script-only tools hold their space before the script shows them, so the page doesn't jump. */
+html.js #pace[hidden]{display:block!important;visibility:hidden}
+html.js .plan-tool[hidden]{display:grid!important;visibility:hidden}
+html.js .provider-search[hidden]{display:flex!important;visibility:hidden}
