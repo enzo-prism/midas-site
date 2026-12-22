@@ -208,12 +208,14 @@ test('DGX Spark names its rate basis and loads the NVIDIA mark unfiltered', asyn
 test('menu-bar modes switch by click and keyboard, with privacy masking', async ({ page }) => {
   await page.locator('#menubar').scrollIntoViewIfNeeded();
   const view = page.locator('#mode-view');
-  for (const [mode, caption] of [['Ledger', 'Just the number'], ['Focus', 'remaining quota'], ['Constellation', 'A dash when'], ['Minimal', 'Only the amount'], ['Compact', 'monthly change'], ['Live', 'two provider readings'], ['Orbit', 'weekly allowance']]) {
+  for (const [mode, caption] of [['Crown', 'Only the crown'], ['Ledger', 'Just the number'], ['Focus', 'remaining quota'], ['Constellation', 'A dash when'], ['Minimal', 'Only the amount'], ['Compact', 'monthly change'], ['Live', 'two provider readings'], ['Orbit', 'weekly allowance']]) {
     await page.getByRole('tab', { name: new RegExp(`^${mode}`) }).click();
     await expect(view).toHaveAttribute('data-mode', mode.toLowerCase());
     await expect(page.locator('#mode-caption')).toContainText(caption);
     await expect(page.locator('[role="tab"][aria-selected="true"]')).toHaveCount(1);
   }
+  await page.keyboard.press('ArrowRight');
+  await expect(view).toHaveAttribute('data-mode', 'crown');
   await page.keyboard.press('ArrowRight');
   await expect(view).toHaveAttribute('data-mode', 'ledger');
   await page.getByRole('button', { name: 'Spend privacy' }).click();
@@ -426,7 +428,13 @@ test('daily history and Overview have the same values for all seven days', async
 
 test('hero signal field suspends off screen and with reduced motion', async ({page}) => {
   const pixel = () => page.locator('.signal').evaluate((canvas:HTMLCanvasElement) => {
-    const image = canvas.getContext('2d')!.getImageData(0,0,Math.min(360, canvas.width),canvas.height);
+    // A worker owns the visible canvas, so read a copy.
+    const copy = document.createElement('canvas');
+    copy.width = Math.min(360, canvas.width);
+    copy.height = canvas.height;
+    const context = copy.getContext('2d')!;
+    context.drawImage(canvas,0,0);
+    const image = context.getImageData(0,0,copy.width,copy.height);
     return image.data.reduce((sum,n)=>sum+n,0);
   });
   const start = await pixel();
@@ -443,4 +451,16 @@ test('hero signal field suspends off screen and with reduced motion', async ({pa
   const paused = await pixel();
   await page.waitForTimeout(250);
   expect(await pixel()).toEqual(paused);
+});
+
+test('endless animations stay on the compositor, so an idle page costs no main-thread work', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const animated = await page.evaluate(() => document.getAnimations()
+    .filter(animation => animation.effect?.getComputedTiming().iterations === Infinity)
+    .flatMap(animation => (animation.effect as KeyframeEffect).getKeyframes().flatMap(frame => Object.keys(frame)))
+    .filter(key => !['offset', 'computedOffset', 'easing', 'composite'].includes(key)));
+  expect(animated.length).toBeGreaterThan(0);
+  // strokeDashoffset belongs to the sync diagram, which pauses off screen.
+  expect(animated.filter(key => !['transform', 'opacity', 'strokeDashoffset'].includes(key))).toEqual([]);
 });

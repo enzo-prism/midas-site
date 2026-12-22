@@ -3,11 +3,6 @@
 import { mountSignal } from './signal';
 import './style.css';
 import './pages.css';
-import {
-  createIcons, ArrowUpRight, ArrowDown, ArrowRight, Download, Gauge, Timer, Users, Coins, ShieldCheck, History,
-  Link, KeyRound, Terminal, FileText, Globe, Ticket, Layers, Receipt, ChartColumn, CircleSlash, Scale, Cpu, Plus, Pin,
-  RefreshCcw, Crown, RotateCw, Settings, Ellipsis, LayoutGrid, Network, Eye, Menu, X, Send,
-} from 'lucide';
 import { inject } from '@vercel/analytics';
 import { initAnalytics, isInternalVisit } from './analytics';
 import { initEngagement } from './engagement';
@@ -21,11 +16,6 @@ initMobile();
 initAnswerLinks();
 const field = document.querySelector<HTMLCanvasElement>('canvas.hero-glow');
 if (field) mountSignal(field);
-createIcons({ icons: {
-  ArrowUpRight, ArrowDown, ArrowRight, Download, Gauge, Timer, Users, Coins, ShieldCheck, History, Link, KeyRound, Terminal,
-  FileText, Globe, Ticket, Layers, Receipt, ChartColumn, CircleSlash, Scale, Cpu, Plus, Pin, RefreshCcw, Crown,
-  RotateCw, Settings, Ellipsis, LayoutGrid, Network, Eye, Menu, X, Send,
-} });
 
 // The header marks the page you are on.
 const here = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
