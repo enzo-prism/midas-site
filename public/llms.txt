@@ -2,7 +2,7 @@
 
 > Midas is a free, open-source macOS menu-bar app by Prism for tracking AI usage across 54 providers. It shows remaining limits, reset times, recorded tokens and estimated API costs where available. Each provider supplies different data. Midas runs on Apple Silicon Macs with macOS 14 Sonoma or later.
 
-Midas 0.62.0 was released December 24, 2026. The MIT-licensed app requires no Midas subscription or account. Provider plans are separate. The Mac download is Developer ID signed and Apple notarized. Midas began as a fork of Peter Steinberger’s CodexBar and ships separately. All website demo values are illustrative.
+Midas 0.62.1 was released December 25, 2026. The MIT-licensed app requires no Midas subscription or account. Provider plans are separate. The Mac download is Developer ID signed and Apple notarized. Midas began as a fork of Peter Steinberger’s CodexBar and ships separately. All website demo values are illustrative.
 
 ## Trackers
 
@@ -25,11 +25,11 @@ Midas 0.62.0 was released December 24, 2026. The MIT-licensed app requires no Mi
 
 ## Download and source
 
-- [Download Midas 0.62.0 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.62.0-midas.1/Midas-0.62.0-macos-arm64.zip)
+- [Download Midas 0.62.1 (Apple Silicon ZIP)](https://github.com/enzo-prism/midas/releases/download/v0.62.1-midas.1/Midas-0.62.1-macos-arm64.zip)
 - [Source code on GitHub](https://github.com/enzo-prism/midas)
-- [Release notes](https://github.com/enzo-prism/midas/releases/tag/v0.62.0-midas.1)
-- [Setup guide](https://github.com/enzo-prism/midas/blob/v0.62.0-midas.1/docs/MIDAS_SETUP.md)
-- [Shared data and privacy](https://github.com/enzo-prism/midas/blob/v0.62.0-midas.1/docs/MIDAS_USAGE_SYNC.md#privacy-and-format)
+- [Release notes](https://github.com/enzo-prism/midas/releases/tag/v0.62.1-midas.1)
+- [Setup guide](https://github.com/enzo-prism/midas/blob/v0.62.1-midas.1/docs/MIDAS_SETUP.md)
+- [Shared data and privacy](https://github.com/enzo-prism/midas/blob/v0.62.1-midas.1/docs/MIDAS_USAGE_SYNC.md#privacy-and-format)
 
 ## Optional
 
