@@ -57,6 +57,23 @@ html:not(.is-handoff) .hero-actions .download-link svg.lucide,.is-handoff .apple
 .features .section-head,.modes .section-head{max-width:none;text-align:center}
 
 .limit-controls,.history-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reset-week{margin-bottom:18px;font-size:14px}
+.reset-summary{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.reset-summary div{display:grid;gap:3px;margin-right:auto;text-align:left}
+.reset-summary span{font-size:12px;color:#b1b2bc}
+.reset-week button{min-height:44px;color:#d6d6de;border-radius:10px;background:#ffffff08;border:1px solid var(--line)}
+.reset-summary button{padding:0 12px}
+.reset-summary button[data-scope=low]{color:#ffaaa5}
+.reset-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.reset-days button{display:grid;justify-items:center;gap:6px;padding:8px 0;font-size:12px}
+.reset-days i{width:55%;height:4px;border-radius:3px;background:#ffffff1c}
+.reset-days b{font-size:16px}
+.reset-days button:disabled{color:#9696a2;cursor:default}
+.explorer .reset-week button[aria-pressed=true]{border-color:var(--gold);background:#f1c95614;color:var(--gold)}
+@media(max-width:415px){
+  .reset-days{grid-template-columns:repeat(4,1fr)}
+  .reset-summary button{padding:0 8px}
+}
 .limit-list{margin-top:14px}
 .limit-list p{text-align:center;padding:42px}
 .limit-row{display:grid;grid-template-columns:auto 2fr 1.2fr 1fr 1fr;align-items:center;gap:16px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding:12px 0}

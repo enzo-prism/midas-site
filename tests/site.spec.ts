@@ -170,6 +170,31 @@ test('limits follow the selected order and can be filtered by account', async ({
   await expect(page.getByRole('status').filter({hasText:'No matching limits'})).toBeVisible();
 });
 
+test('reset calendar filters the sample windows and follows account search', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#analytics-reject').click();
+  await page.locator('[data-view="limits"]').click();
+  const limits = page.locator('#limits-view');
+  const rows = limits.locator('.limit-row');
+  await expect(rows).toHaveCount(7);
+  await expect(limits.locator('.reset-summary')).toContainText('5 resets');
+  const today = limits.getByRole('button', { name: 'Today, Dec 12, 1 reset' });
+  await today.click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText('5-hour');
+  await limits.getByRole('button', { name: 'Low · 1' }).click();
+  await expect(rows).toContainText('9% left');
+  await expect(today).toHaveAttribute('aria-pressed', 'false');
+  await limits.getByRole('searchbox').fill('Codex');
+  await expect(rows).toHaveCount(2);
+  await expect(limits.locator('.reset-summary')).toContainText('2 resets');
+  const work = limits.getByRole('button', { name: 'Thu, Dec 17, 1 reset' });
+  await work.click();
+  await expect(rows).toContainText('Work');
+  await work.click();
+  await expect(rows).toHaveCount(2);
+});
+
 test('monthly history filters daily comparisons and preserves gaps', async ({ page }) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('#analytics-reject').click();
@@ -275,13 +300,13 @@ test('updates list releases newest-first with source links', async ({ page }) =>
   await page.getByRole('navigation').getByRole('link', { name: 'Updates' }).click();
   const entries = page.locator('.update-list > li');
   await expect(entries).toHaveCount(6);
-  await expect(entries.first()).toContainText('0.62.2');
-  await expect(entries.nth(1)).toContainText('0.62.1');
-  await expect(entries.first().getByRole('heading', { name: 'Fewer full rereads', exact: true })).toBeVisible();
-  await expect(entries.first()).toContainText('DEC 26, 2026');
+  await expect(entries.first()).toContainText('0.63.0');
+  await expect(entries.nth(1)).toContainText('0.62.2');
+  await expect(entries.first().getByRole('heading', { name: 'Reset calendar', exact: true })).toBeVisible();
+  await expect(entries.first()).toContainText('DEC 31, 2026');
   await expect(entries.first().locator('.latest-pill')).toHaveText('LATEST');
   await expect(page.locator('.latest-pill')).toHaveCount(1);
-  await expect(entries.first().locator('.update-source')).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/tag/v0.62.2-midas.1');
+  await expect(entries.first().locator('.update-source')).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/tag/v0.63.0-midas.1');
   for (const entry of await entries.all()) {
     await expect(entry.locator('.update-source')).toHaveAttribute('href', /enzo-prism\/midas\/releases\/tag\//);
   }
@@ -307,10 +332,10 @@ test('download CTAs use versioned Midas arm64 app ZIP URLs', async ({ page }) =>
   const links = page.locator('a.download-link');
   expect(await links.count()).toBeGreaterThanOrEqual(2);
   for (const link of await links.all()) {
-    await expect(link).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/download/v0.62.2-midas.1/Midas-0.62.2-macos-arm64.zip');
+    await expect(link).toHaveAttribute('href', 'https://github.com/enzo-prism/midas/releases/download/v0.63.0-midas.1/Midas-0.63.0-macos-arm64.zip');
   }
-  await expect(page.locator('.release-tag')).toContainText('MIDAS 0.62.2');
-  await expect(page.locator('#download .download-link')).toContainText('Download Midas 0.62.2');
+  await expect(page.locator('.release-tag')).toContainText('MIDAS 0.63.0');
+  await expect(page.locator('#download .download-link')).toContainText('Download Midas 0.63.0');
   await expect(page.locator('body')).toContainText('APPLE SILICON');
 });
 
@@ -355,7 +380,7 @@ test('structured app data matches the visible free signed Mac download', async (
   expect(app.name).toBe('Midas');
   expect(app.operatingSystem).toBe('macOS 14 or later');
   expect(app.processorRequirements).toContain('Apple Silicon');
-  expect(app.softwareVersion).toBe('0.62.2');
+  expect(app.softwareVersion).toBe('0.63.0');
   expect(app.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
   expect(app.downloadUrl).toBe(await page.locator('a.download-link').first().getAttribute('href'));
   expect(app.aggregateRating).toBeUndefined();

@@ -36,6 +36,14 @@
       <div id="tiles"></div>
     </div>
     <div id="limits-view" class="window-view" hidden>
+      <div class="reset-week" role="group" aria-label="Filter limits by reset">
+        <div class="reset-summary">
+          <div><b>Next 7 days</b><span></span></div>
+          <button data-scope="all">All</button>
+          <button data-scope="low">Low</button>
+        </div>
+        <div class="reset-days"></div>
+      </div>
       <div class="limit-controls">
         <input type="search" placeholder="Filter limits" aria-label="Filter limits by account, provider or window" />
       </div>

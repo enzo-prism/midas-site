@@ -34,6 +34,10 @@ function buttons(selector: string, active: HTMLElement, root: ParentNode = docum
   root.querySelectorAll(selector).forEach(item => item.setAttribute('aria-pressed', String(item === active)));
 }
 
+// The sample snapshot is from Saturday, Dec 12, 2026 at 9 am, in the same week as Overview.
+const resetDay = (w: Reading) => Math.floor((9 + w.hours) / 24);
+const resetDays = ['Today', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+
 function initLimits(root: HTMLElement, compact: boolean) {
   const controls = compact ? root : $('.limit-controls', root);
   controls.insertAdjacentHTML('afterbegin', `<div class="switch" role="group" aria-label="Sort limits">
@@ -42,10 +46,41 @@ function initLimits(root: HTMLElement, compact: boolean) {
   if (compact) root.insertAdjacentHTML('beforeend', '<div class="limit-list"></div>');
   const filter = root.querySelector('input');
   const label = (w: Reading) => providers[w.provider].name + (w.account ? ' · ' + w.account : '');
-  let order = 0;
+  const week = root.querySelector<HTMLElement>('.reset-week');
+  let order = 0, scope = 'all';
+  if (week) {
+    $('.reset-days', week).innerHTML = resetDays.map((day, i) =>
+      `<button data-scope="${i}"><span>${day}</span><i></i><b></b></button>`).join('');
+    week.querySelectorAll('button').forEach(button => button.onclick = () => {
+      scope = scope === button.dataset.scope ? 'all' : button.dataset.scope!;
+      render();
+    });
+  }
+
+  function updateWeek(week: HTMLElement, matches: Reading[]) {
+    const low = matches.filter(w => w.left <= 10);
+    const visible = matches.filter(w => resetDay(w) < 7);
+    $('.reset-summary span', week).textContent = `${visible.length} reset${visible.length === 1 ? '' : 's'}`;
+    $('[data-scope="all"]', week).textContent = 'All · ' + matches.length;
+    $('[data-scope="low"]', week).textContent = 'Low · ' + low.length;
+    week.querySelectorAll<HTMLButtonElement>('.reset-days button').forEach((button, i) => {
+      const resets = visible.filter(w => resetDay(w) === i);
+      const count = resets.length;
+      button.disabled = !count;
+      button.setAttribute('aria-label', `${resetDays[i]}, Dec ${12 + i}, ${count} reset${count === 1 ? '' : 's'}`);
+      $('b', button).textContent = String(count);
+      $('i', button).style.background = count ? providers[resets[0].provider].color : '';
+    });
+    buttons('button', $(`[data-scope="${scope}"]`, week), week);
+    if (scope === 'all') return matches;
+    if (scope === 'low') return low;
+    return visible.filter(w => resetDay(w) === Number(scope));
+  }
+
   function render() {
     const query = filter?.value.trim().toLowerCase() ?? '';
-    const result = windows.filter(w => (label(w) + ' ' + w.label).toLowerCase().includes(query));
+    const matches = windows.filter(w => (label(w) + ' ' + w.label).toLowerCase().includes(query));
+    const result = week ? updateWeek(week, matches) : matches;
     result.sort((a, b) => order === 0 ? a.hours - b.hours : order === 1 ? a.left - b.left : b.left - a.left);
     $('.limit-list', root).innerHTML = result.map(w => {
       const daily = w.hours >= 24;
@@ -61,7 +96,7 @@ function initLimits(root: HTMLElement, compact: boolean) {
     render();
     trackDemo('sort_limits', button.textContent!);
   });
-  filter?.addEventListener('input', render);
+  filter?.addEventListener('input', () => { scope = 'all'; render(); });
   render();
 }
 
