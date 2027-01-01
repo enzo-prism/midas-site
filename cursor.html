@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#07070a" />
   <title>Cursor Usage Tracker for Mac | Weekly &amp; Monthly Limits | Midas</title>
-  <meta name="description" content="See Cursor usage and reset times on Mac. Find your account under Grok Bot in Midas and check whether you have a shared weekly limit or separate pools." />
+  <meta name="description" content="Track Cursor usage on Mac. See the weekly limit left, when it resets and how much Grok Build, Grok Bot and Bugbot each used in Midas." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://midas-ai.dev/cursor" />
   <!-- @include head-icons -->
@@ -21,29 +21,26 @@
       <nav class="crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/">MIDAS</a></li><li aria-current="page">CURSOR USAGE TRACKER</li></ol></nav>
       <div class="sub-hero-grid">
         <div>
-          <span class="kicker mono"><img class="preserve-color" src="/providers/grok-bot.png" alt="" />GROK BOT · CURSOR ACCOUNT</span>
+          <span class="kicker mono"><img class="preserve-color" src="/providers/grok-bot.png" alt="" />GROK BUILD &amp; BOT · CURSOR ACCOUNT</span>
           <h1 id="hero-title">Cursor usage tracker <br /><span>for your menu bar.</span></h1>
-          <p class="lede">To check Cursor usage on Mac, choose Grok Bot in Midas and sign in at cursor.com. Unified plans share one weekly limit across Cursor, Grok Bot and Bugbot. Older plans can have separate monthly pools.</p>
+          <p class="lede">Choose Grok Bot in Midas and sign in at cursor.com. On unified plans, see how much Grok Build, Grok Bot and Bugbot each used and when your shared weekly limit resets.</p>
           <nav class="guide-links" aria-label="On this page"><a href="#cursor-plans">Identify your plan ↓</a><a href="#setup-title">Connect Cursor ↓</a></nav>
           <!-- @include hero-actions -->
-          <p class="updated mono">UPDATED <time datetime="2026-12-31">DEC 31, 2026</time> · MIDAS 0.63.0</p>
+          <p class="updated mono">UPDATED <time datetime="2027-01-01">JAN 1, 2027</time> · MIDAS 0.63.1</p>
         </div>
         <figure class="pcard-wrap">
           <div class="pcard" data-nosnippet aria-hidden="true">
             <div class="panel-head"><i data-lucide="crown" class="panel-crown"></i><strong>Midas</strong><span class="glass-capsule"><i data-lucide="rotate-cw"></i><i data-lucide="settings"></i><i data-lucide="ellipsis"></i></span></div>
             <ul class="panel-rows">
               <li class="prow">
-                <div class="prow-head"><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><span>Grok Bot</span><b class="mono-digits">$42.80</b></div>
+                <div class="prow-head"><img class="preserve-color" src="/providers/grok-bot.png" alt="" /><span>Grok Build &amp; Bot</span><b class="mono-digits">64% left</b></div>
                 <div class="pbar"><span style="--fill:64%"></span></div>
-                <div class="prow-meta"><span>First-party models · 64% left</span><span>resets in 9d</span></div>
-                <div class="pbar"><span style="--fill:88%"></span></div>
-                <div class="prow-meta"><span>Other Models · 88% left</span><span>resets in 9d</span></div>
-                <div class="pbar" style="--ink:#ff7f78"><span style="--fill:9%"></span></div>
-                <div class="prow-meta"><span>Grok Bot weekly · 9% left</span><span>resets in 1d 12h</span></div>
+                <div class="prow-meta"><span>Shared weekly limit</span><span>resets in 2 days</span></div>
+                <div class="prow-meta"><span>Used · Grok Build 21% · Grok Bot 12% · Bugbot 3%</span></div>
               </li>
             </ul>
           </div>
-          <figcaption class="pcard-note mono">ILLUSTRATIVE DATA · SEPARATE POOLS</figcaption>
+          <figcaption class="pcard-note mono">ILLUSTRATIVE DATA · UNIFIED PLAN</figcaption>
         </figure>
       </div>
     </div>
@@ -52,12 +49,12 @@
   <section class="wrap sub-section" data-section="features" aria-labelledby="features-title">
     <div class="section-head"><span class="eyebrow mono">01 / WHAT YOU SEE</span><h2 id="features-title">Cursor usage <span>by plan.</span></h2></div>
     <div class="facts">
-      <article class="fact"><i data-lucide="gauge"></i><h3>One shared weekly limit</h3><p>The Orbit ring follows the shared weekly pool on unified plans. See <a href="/usage-limits">how to compare reset times</a>.</p></article>
+      <article class="fact"><i data-lucide="gauge"></i><h3>One shared weekly limit</h3><p>The ring shows what’s left. Each product’s percentage shows how much of the full weekly allowance it used. See <a href="/usage-limits">how to compare reset times</a>.</p></article>
       <article class="fact"><i data-lucide="layers"></i><h3>Legacy plans too</h3><p>Older plans show First-party models and Other Models monthly pools, plus Grok Bot’s weekly limit, each with its own reset.</p></article>
       <article class="fact"><i data-lucide="coins"></i><h3>Spend from Cursor’s usage feed</h3><p>On unified plans, tokens and billed cost come from Cursor’s daily usage feed, and plan-included usage is valued at the current week’s rate per token. Legacy plans use Cursor’s per-request usage events. <a href="/ai-spend">How estimates work</a>.</p></article>
       <article class="fact"><i data-lucide="receipt"></i><h3>Extra usage</h3><p>On legacy plans, your on-demand spend for the month appears beside your personal cap or team budget.</p></article>
       <article class="fact"><i data-lucide="history"></i><h3>Last known, labeled</h3><p>If Cursor can’t be reached, the last good reading stays visible and is labeled last known.</p></article>
-      <article class="fact"><i data-lucide="key-round"></i><h3>No API key</h3><p>Midas reads Cursor with your existing browser sign-in and keeps the session in your Keychain.</p></article>
+      <article class="fact"><i data-lucide="key-round"></i><h3>No API key</h3><p>Midas uses your existing browser sign-in. It checks the account email before replacing an expired session.</p></article>
     </div>
   </section>
 
@@ -67,7 +64,7 @@
     <table aria-labelledby="cursor-plans-title">
       <thead><tr><th scope="col">Plan</th><th scope="col">Allowance</th><th scope="col">Reset to watch</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Unified</th><td>Cursor, Grok Bot and Bugbot use the same pool.</td><td>The shared weekly reset. If the reading is missing, Midas shows it as unknown.</td></tr>
+        <tr><th scope="row">Unified</th><td>Grok Build, Grok Bot and Bugbot use the same pool.</td><td>Use the shared weekly reset. A last known reading expires at that reset.</td></tr>
         <tr><th scope="row">Separate pools</th><td>First-party models and Other Models each have a monthly pool.</td><td>Check the relevant monthly reset. A weekly bot allowance can reset separately.</td></tr>
         <tr><th scope="row">Total only</th><td>Cursor reports a combined allowance without a model split.</td><td>Use the Total row in account details. A trial end date is separate from a reset.</td></tr>
       </tbody>
@@ -79,7 +76,7 @@
       <div class="section-head"><span class="eyebrow mono">02 / HOW IT READS</span><h2 id="sources-title">Where Cursor <span>usage comes from.</span></h2></div>
       <ul class="source-list">
         <li><i data-lucide="globe"></i><b>Your browser session</b><span>Imports your cursor.com sign-in from your browser, or uses Cursor’s own sign-in flow.</span></li>
-        <li><i data-lucide="key-round"></i><b>Keychain cache</b><span>Keeps that session in your Keychain, so it isn’t re-imported on every refresh.</span></li>
+        <li><i data-lucide="key-round"></i><b>Expired session</b><span>Open the dashboard in Chrome with the same account and refresh Midas. If it can’t verify a match, reconnect in Settings.</span></li>
         <li><i data-lucide="file-text"></i><b>Usage feed</b><span>Reads tokens and cost from Cursor’s daily usage feed on unified plans, or per-request usage events on legacy plans.</span></li>
         <li><i data-lucide="settings"></i><b>Check the account</b><span>Use Grok Bot for cursor.com. Grok reads a separate grok.com account.</span></li>
       </ul>
@@ -89,7 +86,7 @@
       <ol class="step-list">
         <li><b>Download Midas</b><span>Unzip it and move it to Applications. Apple Silicon, macOS 14 or later.</span></li>
         <li><b>Choose Grok Bot</b><span>Pick Grok Bot in onboarding. Midas opens Cursor’s existing browser sign-in.</span></li>
-        <li><b>Put it in the menu bar</b><span>Open Limits and select Grok Bot to see the reset that applies to your plan.</span></li>
+        <li><b>Put it in the menu bar</b><span>Open Grok Build &amp; Bot on a unified plan. Check the weekly limit and pin it to your menu bar.</span></li>
       </ol>
     </div>
   </section>
@@ -97,17 +94,17 @@
   <section class="faq wrap sub-section" data-section="faq" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><span class="eyebrow mono">04 / QUESTIONS</span><h2 id="faq-title">Cursor usage, <br /><span>answered.</span></h2></div>
     <div class="faq-items">
-      <details><summary>Why does Cursor show 0% monthly usage but a weekly limit?<i data-lucide="plus"></i></summary><p>On unified Cursor plans the monthly summary can stay at 0% used. Cursor, Bugbot and Grok Bot draw from the same weekly allowance. Midas uses the weekly reading and shows an unknown limit if that reading is missing. It never treats the empty monthly summary as a full refill.</p></details>
+      <details><summary>Why does Cursor show 0% monthly usage but a weekly limit?<i data-lucide="plus"></i></summary><p>On unified Cursor plans the monthly summary can stay at 0% used. Midas reads the shared weekly allowance instead. If a refresh fails, it can show the last known reading for that account until the weekly reset. Without a valid reading, the limit is unknown.</p></details>
       <details><summary>Why is Cursor listed as Grok Bot in Midas?<i data-lucide="plus"></i></summary><p>Grok Bot is the current name for the existing Cursor connection in Midas. Your cursor.com sign-in and history stay together. The <a href="/providers#provider-grok">standalone Grok connection</a> reads a different account.</p></details>
       <details><summary>How do I see my Cursor usage limit on a Mac?<i data-lucide="plus"></i></summary><p>Midas shows your Cursor allowance in the Mac menu bar with the percentage left and its reset time. On unified plans that is the shared weekly pool; on legacy plans it is your monthly First-party models and Other Models pools.</p></details>
-      <details><summary>What is Cursor’s shared weekly pool?<i data-lucide="plus"></i></summary><p>On unified Cursor plans, Cursor, Grok Bot, and Bugbot draw from one weekly pool. Midas shows it as the headline limit with its weekly reset.</p></details>
+      <details><summary>What is Cursor’s shared weekly pool?<i data-lucide="plus"></i></summary><p>Grok Build, Grok Bot and Bugbot draw from one weekly allowance. For example, if they use 21%, 12% and 3% respectively, you’ve used 36% and have 64% left.</p></details>
       <details><summary>How does Midas calculate Cursor spend?<i data-lucide="plus"></i></summary><p>On unified plans, Midas reads Cursor’s daily usage feed, which reports tokens and billed cost per product, and values plan-included usage at the current week’s rate per token, so earlier days are approximate. Legacy plans use Cursor’s per-request usage events and reported costs.</p></details>
-      <details><summary>Does Midas need a Cursor API key?<i data-lucide="plus"></i></summary><p>No. Midas uses your existing cursor.com browser sign-in, cached in your Keychain. Check the selected account if the numbers differ from your dashboard.</p></details>
-      <details><summary>What happens when Cursor can’t be reached?<i data-lucide="plus"></i></summary><p>Midas keeps the last good spend reading and labels it last known, rather than showing $0.</p></details>
+      <details><summary>Does Midas need a Cursor API key?<i data-lucide="plus"></i></summary><p>No. Midas uses your existing cursor.com browser sign-in. Check the selected account if the numbers differ from your dashboard.</p></details>
+      <details><summary>What happens when Cursor can’t be reached?<i data-lucide="plus"></i></summary><p>Midas labels the last good spend reading as last known. If daily history stops updating, sign in to the same account in Chrome and refresh Midas.</p></details>
     </div>
   </section>
 
-  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.63.0-midas.1/docs/cursor.md#unified-plans-weekly-pool">Midas 0.63.0 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.63.0-midas.1">Release notes</a></p>
+  <p class="wrap guide-source">Reviewed against <a href="https://github.com/enzo-prism/midas/blob/v0.63.1-midas.1/docs/cursor.md#unified-plans-weekly-pool">Midas 0.63.1 documentation</a> · <a href="https://github.com/enzo-prism/midas/releases/tag/v0.63.1-midas.1">Release notes</a></p>
   <!-- @include related -->
   <!-- @include download -->
 </main>

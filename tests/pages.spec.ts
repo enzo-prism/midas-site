@@ -4,7 +4,7 @@ import { test, expect, type Page } from './browser';
 // with BASE_URL=https://midas-ai.dev, against production.
 const origin = 'https://midas-ai.dev';
 const indexable = ['/', '/claude', '/codex', '/cursor', '/gemini', '/providers', '/ai-spend', '/usage-limits', '/token-usage', '/multiple-accounts'];
-const download = 'https://github.com/enzo-prism/midas/releases/download/v0.63.0-midas.1/Midas-0.63.0-macos-arm64.zip';
+const download = 'https://github.com/enzo-prism/midas/releases/download/v0.63.1-midas.1/Midas-0.63.1-macos-arm64.zip';
 const canonicalOf = (path: string) => `${origin}${path}`;
 
 type Entity = Record<string, any>;
@@ -61,7 +61,7 @@ for (const path of indexable) {
     const app = entities.find(entity => entity['@type'] === 'SoftwareApplication')!;
     expect(app['@id']).toBe(`${origin}/#app`);
     expect(app.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
-    expect(app.softwareVersion).toBe('0.63.0');
+    expect(app.softwareVersion).toBe('0.63.1');
     expect(app.downloadUrl).toBe(download);
     expect(app.aggregateRating).toBeUndefined();
     expect(app.review).toBeUndefined();
@@ -193,7 +193,7 @@ test('llms.txt summarizes the product and links every page', async ({ request })
   const text = await response.text();
   expect(text.startsWith('# Midas\n')).toBe(true);
   expect(text).toMatch(/^> Midas is a free, open-source macOS menu-bar app/m);
-  expect(text).toContain('Midas 0.63.0');
+  expect(text).toContain('Midas 0.63.1');
   expect(text).toContain(download);
   for (const path of indexable) expect(text).toContain(`](${canonicalOf(path)})`);
   expect(text).toContain('never a bill');
@@ -225,6 +225,20 @@ for (const width of [390, 320]) {
     }
   });
 }
+
+test('Grok Build and Bot share one weekly limit in the Cursor example', async ({ page }) => {
+  await page.goto('/cursor');
+  const card = page.locator('.pcard-wrap');
+  await expect(card).toContainText('ILLUSTRATIVE DATA · UNIFIED PLAN');
+  await expect(card.locator('.pbar')).toHaveCount(1);
+  await expect(card.locator('.prow-head')).toContainText('Grok Build & Bot');
+  const shares = await card.locator('.prow-meta').last().innerText();
+  expect(shares).toMatch(/Grok Build [0-9]+% · Grok Bot [0-9]+% · Bugbot [0-9]+%/);
+  const used = [...shares.matchAll(/([0-9]+)%/g)].reduce((sum, match) => sum + Number(match[1]), 0);
+  await expect(card.locator('.prow-head b')).toHaveText(`${100 - used}% left`);
+  await expect(card.locator('.pbar span')).toHaveAttribute('style', `--fill:${100 - used}%`);
+  await expect(page.locator('#cursor-plans')).toContainText('last known');
+});
 
 test('provider search recognizes the shared Cursor account and restores all groups', async ({ page }) => {
   await page.goto('/providers');
